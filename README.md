@@ -10,7 +10,7 @@ Nguồn bài tập: [lhaochen118-ship-it/LeetCode](https://github.com/lhaochen11
 | 2 | `Phan_2_Ban_Do_Kien_Thuc_DSA/` | Bản đồ kiến thức DSA | ✅ |
 | 3 | `Phan_3_Danh_Sach_Bai_Trong_Diem/` | Danh sách bài trọng điểm | ✅ |
 | 4 | `Phan_4_Lo_Trinh_Chi_Tiet_7_Ngay/` | Lộ trình chi tiết 7 ngày | ✅ |
-| 5 | — | Chiến lược ôn tập và kiểm tra | ⏳ |
+| 5 | `Phan_5_Chien_Luoc_On_Tap_Va_Kiem_Tra/` | Chiến lược ôn tập và kiểm tra | ✅ |
 
 ### Phần 1 – Cơ sở khoa học
 - `1.1_Tong_Quan_Nghien_Cuu_Khoa_Hoc_Than_Kinh_Va_Hoc_Than_Toc.pdf`: tổng quan nghiên cứu (cơ chế thần kinh, 17 phương pháp có bằng chứng, yếu tố sinh lý, AI và học tập, các mô hình học cấp tốc, bảng đánh giá, 13 nguyên lý thiết kế, khoảng 130 tài liệu tham khảo).
@@ -28,6 +28,10 @@ Nguồn bài tập: [lhaochen118-ship-it/LeetCode](https://github.com/lhaochen11
 ### Phần 4 – Lộ trình chi tiết 7 ngày
 - `4.1_Tong_Quan_Lo_Trinh_Khung_Thoi_Gian_Va_On_Tap.pdf`: bản đồ 7 ngày, khung một ngày, tải từng block, lịch ôn giãn cách với bài cụ thể, mốc kiểm tra, quy tắc tự điều chỉnh, ôn sau khóa, phiên bản 14 ngày, chuẩn bị trước ngày 1.
 - `4.2_Lich_Chi_Tiet_Tung_Ngay.pdf`: từng ngày gồm kiến thức, mục tiêu đầu ra, kiến thức cũ cần ôn, lịch từng block với 101 bài, phần tùy chọn, dạy lại, ủ bài, tự kiểm tra.
+
+### Phần 5 – Chiến lược ôn tập và kiểm tra
+- `5.1_He_Thong_On_Tap_Va_Kiem_Tra.pdf`: năm chiều năng lực, sáu loại kiểm tra, thang đánh giá 10 điểm và ngưỡng theo mốc, 33 câu hỏi “nếu… thì…” có đáp án, kiểm tra 21 template, đo nhận diện và tự đánh giá, chẩn đoán và khắc phục, ghi nhớ dài hạn, thứ tự mở rộng sau khóa.
+- `5.2_Bo_De_Kiem_Tra_Va_Luyen_Nhan_Dien.pdf`: 5 đề kiểm tra (13 bài) và 5 lượt nhận diện dạng (54 đề), toàn bộ là bài chưa gặp trong lộ trình; phiếu tự chấm; đáp án.
 
 ## Mã nguồn tài liệu
 PDF được dựng từ HTML trong `_src/` bằng Chromium (Playwright). Xem `_src/README.md`.
