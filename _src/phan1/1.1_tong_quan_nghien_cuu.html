@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Khoa học thần kinh và khoa học nhận thức của việc học thần tốc</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<section class="cover">
+  <div class="top">
+    <div class="series">Lộ trình DSA cấp tốc 7 ngày · Phần 1 – Cơ sở khoa học · Tài liệu 1.1</div>
+    <h1>Khoa học thần kinh &amp; khoa học nhận thức của việc học thần tốc</h1>
+    <div class="subtitle">Tổng quan nghiên cứu, đánh giá mức độ bằng chứng và phân tích các mô hình học cấp tốc. Đây là nền móng khoa học để thiết kế lộ trình học Cấu trúc dữ liệu &amp; Giải thuật (DSA) trong 7 ngày.</div>
+  </div>
+  <div class="boxes">
+    <div class="box"><h4>Tài liệu này trả lời</h4>
+      <ul>
+        <li>Bộ não tiếp thu, củng cố và truy xuất kiến thức, kỹ năng như thế nào?</li>
+        <li>Phương pháp học nào có bằng chứng mạnh, phương pháp nào chỉ là lời khuyên phổ biến?</li>
+        <li>Các mô hình học cấp tốc trong thực tế vận hành ra sao, mạnh và yếu ở đâu?</li>
+        <li>Những gì nên tránh khi học cấp tốc một lĩnh vực rộng và đòi hỏi tư duy cao?</li>
+      </ul></div>
+    <div class="box"><h4>Thang đánh giá bằng chứng</h4>
+      <p style="margin-bottom:3pt"><span class="badge A">A</span> Nhiều phân tích tổng hợp và thử nghiệm thực tế, kết quả ổn định</p>
+      <p style="margin-bottom:3pt"><span class="badge B">B</span> Nhiều thí nghiệm có đối chứng, có điều kiện biên rõ</p>
+      <p style="margin-bottom:3pt"><span class="badge C">C</span> Bằng chứng gián tiếp, tương quan hoặc kinh nghiệm thực hành</p>
+      <p style="margin-bottom:0"><span class="badge D">D</span> Phổ biến nhưng thiếu bằng chứng hoặc bị bác bỏ</p></div>
+    <div class="box"><h4>Đọc nhanh trong 10 phút</h4>
+      <ul><li>Mục 0: 13 kết luận chính</li><li>Mục 8: Bảng tổng hợp đánh giá phương pháp</li><li>Mục 9: 13 nguyên lý thiết kế lộ trình</li></ul></div>
+    <div class="box"><h4>Đọc kèm</h4>
+      <p style="margin:0">Tài liệu 1.2: <i>Hệ thống phương pháp học thần tốc ứng dụng cho lộ trình DSA 7 ngày</i>. Tài liệu đó chuyển các kết luận ở đây thành quy trình, lịch và biểu mẫu cụ thể.</p></div>
+  </div>
+  <div class="foot">Phiên bản 1.0 · 29/11/2026 · Biên soạn: Claude (Anthropic) theo yêu cầu của người học · Ưu tiên nguồn: phân tích tổng hợp, thử nghiệm có đối chứng, tổng quan khoa học (xem Mục 10). Các con số hiệu ứng là giá trị trung bình được báo cáo trong nguồn gốc; mức hiệu quả thực tế với từng người có thể khác.</div>
+</section>
+
+<!-- ===================== TOC ===================== -->
+<section class="toc">
+  <h2>Mục lục</h2>
+  <ol id="toc-list"></ol>
+</section>
+
+<!-- ===================== 0 ===================== -->
+<h2 id="s0">0. Tóm tắt điều hành</h2>
+<p class="lead">Học cấp tốc hiệu quả không có nghĩa là “nạp” thật nhiều trong thời gian ngắn. Nó là việc sắp xếp hoạt động học sao cho khớp với cách bộ não <b>mã hóa</b>, <b>củng cố</b> và <b>truy xuất</b> thông tin. Nghiên cứu hơn một thế kỷ qua, đặc biệt là các phân tích tổng hợp trong 20 năm gần đây, cho thấy một số ít nguyên lý tạo ra phần lớn hiệu quả. Phần lớn thói quen học phổ biến (đọc lại, xem lời giải, học dồn) lại thuộc nhóm kém hiệu quả nhất.</p>
+
+<div class="box key"><span class="bt">13 kết luận quan trọng nhất cho việc học DSA cấp tốc</span>
+<ol>
+<li><b>Học là thay đổi vật lý của mạng nơ-ron và diễn ra qua 3 pha:</b> mã hóa, củng cố, truy xuất. Lộ trình phải tối ưu cả ba. Thời gian nghỉ và giấc ngủ là một phần của việc học, không phải thời gian chết.</li>
+<li><b>Truy xuất chủ động là cách ôn mạnh nhất</b> (g ≈ 0,50–0,61). Tự viết lại code, tự giải lại bài, tự giải thích đều tốt hơn nhiều so với đọc lại hay xem lại lời giải.</li>
+<li><b>Giãn cách tạo trí nhớ bền.</b> Với mục tiêu nhớ sau khoảng một tuần, khoảng cách ôn tối ưu là khoảng 1 ngày. Mỗi chủ đề cần được gặp lại ít nhất 3 lần trong 7 ngày và tiếp tục được ôn sau khóa.</li>
+<li><b>Có lược đồ thì học nhanh hơn rất nhiều.</b> Kiến thức mới khớp với một khung có sẵn được củng cố nhanh hơn hẳn. Vì vậy cần dựng bản đồ toàn cảnh DSA ngay từ đầu và gắn mọi bài mới vào bản đồ đó.</li>
+<li><b>Hỗ trợ nên giảm dần theo trình độ.</b> Với khái niệm hoàn toàn mới, học ví dụ mẫu có chia mục tiêu con hiệu quả hơn tự mày mò. Khi đã có nền, tự thử trước (có giới hạn thời gian) giúp hiểu sâu và chuyển giao tốt hơn.</li>
+<li><b>Một bài đại diện là chưa đủ để chuyển giao.</b> Cần ít nhất 2 bài khác bề mặt nhưng cùng bản chất, cộng thêm một bước so sánh tường minh. Tốt nhất là thêm một bài “trông giống nhưng khác bản chất” để học được ranh giới áp dụng.</li>
+<li><b>Nhận diện dạng bài là một kỹ năng riêng</b> và luyện được bằng học đan xen các dạng dễ nhầm (g ≈ 0,42). Chuyên gia phân loại bài theo cấu trúc sâu, người mới phân loại theo bề mặt.</li>
+<li><b>Hiểu bản chất được kiểm chứng bằng tự giải thích:</b> bất biến là gì, vì sao đúng, vì sao nhanh, khi nào thì hỏng (g ≈ 0,55).</li>
+<li><b>Lỗi sai là nhiên liệu cho việc học.</b> Thử trước rồi mới được dạy, đoán trước rồi mới kiểm tra, ghi lại sai lầm có độ tự tin cao. Những cách này kích hoạt cơ chế học từ lỗi dự đoán.</li>
+<li><b>Ngủ đủ là điều kiện bắt buộc.</b> Thức trắng làm suy giảm khả năng tạo ký ức mới. Ngủ sau khi luyện giúp kỹ năng tiến bộ dù không luyện thêm và làm tăng khả năng “bừng sáng” ra lời giải.</li>
+<li><b>Nghỉ ngắn không dùng màn hình và vận động 20–30 phút</b> giúp củng cố. Não “phát lại” kỹ năng vừa học ngay trong các quãng nghỉ khi thức.</li>
+<li><b>Cảm giác “đã hiểu” không đáng tin.</b> Chỉ tin vào bằng chứng hành vi: tự giải được bài chưa gặp, trong giới hạn thời gian, khi được đánh giá vào hôm sau.</li>
+<li><b>AI tạo sinh dùng để lấy đáp án làm giảm học thật</b> (khoảng −17% điểm kiểm tra trong một thử nghiệm thực địa). AI được thiết kế thành gia sư gợi ý, có rào chắn, lại có thể tăng hiệu quả.</li>
+</ol></div>
+
+<div class="box warn"><span class="bt">Kỳ vọng thực tế</span>
+<p>Chưa có thử nghiệm nào đo trực tiếp việc “học DSA trong 7 ngày”. Lộ trình là một <b>suy luận có căn cứ</b> từ các nguyên lý đã được kiểm chứng. Với khoảng 55–63 giờ học chất lượng cao, người đã biết lập trình cơ bản có thể dựng được lược đồ của 15–20 dạng bài cốt lõi, giải được phần lớn bài Medium phổ biến và một số bài Hard mở đầu (loại kết hợp 2 kỹ thuật quen thuộc). Kỹ năng sẽ ở giai đoạn “liên kết” (chưa tự động hoàn toàn). Muốn giữ được lâu thì <b>bắt buộc</b> phải ôn ngắt quãng sau tuần đầu.</p></div>
+
+<!-- ===================== 1 ===================== -->
+<h2 id="s1" class="newpage">1. Phạm vi, câu hỏi nghiên cứu và phương pháp tổng hợp</h2>
+<h3 id="s1-1">1.1 Câu hỏi nghiên cứu</h3>
+<ol>
+<li>Cơ chế thần kinh và nhận thức nào quyết định tốc độ tiếp thu, độ bền ghi nhớ, sự hình thành kỹ năng và năng lực giải quyết vấn đề?</li>
+<li>Những phương pháp học nào giúp người mới nắm nhanh một lĩnh vực rộng và phức tạp, và mức độ bằng chứng của từng phương pháp ra sao?</li>
+<li>Các mô hình và lộ trình học cấp tốc trong thực tế (tự học, y khoa, cờ vua, lập trình thi đấu, luyện phỏng vấn) có gì đáng học hỏi?</li>
+<li>Mỗi phương pháp vận hành theo nguyên lý nào, có ưu điểm, hạn chế và điều kiện áp dụng gì?</li>
+<li>Kết hợp các phương pháp thế nào cho phù hợp với đặc thù của DSA: ghi nhớ thuật toán, hiểu bản chất cấu trúc dữ liệu, nhận diện dạng bài và giải bài chưa từng gặp?</li>
+</ol>
+
+<h3 id="s1-2">1.2 Nguồn và tiêu chí chọn lọc</h3>
+<p>Thứ tự ưu tiên của nguồn như sau. (1) Phân tích tổng hợp (meta-analysis) và tổng quan hệ thống trên các tạp chí như <i>Psychological Bulletin, Review of Educational Research, Educational Psychology Review, Psychological Science in the Public Interest</i>. (2) Thử nghiệm ngẫu nhiên có đối chứng, trong phòng thí nghiệm và trong lớp học. (3) Nghiên cứu cơ chế thần kinh trên <i>Nature, Science, Neuron, Nature Neuroscience, Current Biology, Cell Reports, PNAS</i>. (4) Nghiên cứu giáo dục khoa học máy tính (ICER, SIGCSE, ITiCSE, Koli Calling, CHI, <i>Computer Science Education</i>). (5) Các khung thực hành (sách, khóa học, danh sách luyện phỏng vấn). Nhóm (5) <b>chỉ được dùng khi đối chiếu được với nhóm (1)–(4)</b>.</p>
+
+<h3 id="s1-3">1.3 Thang đánh giá bằng chứng</h3>
+<table>
+<thead><tr><th style="width:9%">Mức</th><th style="width:38%">Tiêu chí</th><th>Ví dụ trong tài liệu</th></tr></thead>
+<tbody>
+<tr><td><span class="badge A">A</span></td><td>Nhiều phân tích tổng hợp, hiệu ứng ổn định, đã được kiểm chứng trong bối cảnh thực (lớp học, đào tạo nghề)</td><td>Luyện truy xuất, giãn cách, ví dụ mẫu, tự giải thích, giấc ngủ, ý định thực hiện</td></tr>
+<tr><td><span class="badge B">B</span></td><td>Nhiều thí nghiệm có đối chứng, có điều kiện biên rõ, hoặc ít dữ liệu ngoài phòng thí nghiệm</td><td>Thất bại có ích, trực quan hóa thuật toán, nghỉ ngắn khi thức, vận động cấp tính, nghiên cứu riêng về học lập trình</td></tr>
+<tr><td><span class="badge C">C</span></td><td>Bằng chứng gián tiếp, tương quan, nghiên cứu đơn lẻ, hoặc khung thực hành nhất quán với nguyên lý mức A/B</td><td>Ultralearning, The First 20 Hours, Pomodoro, Feynman, danh sách Blind 75/NeetCode</td></tr>
+<tr><td><span class="badge D">D</span></td><td>Phổ biến nhưng không có bằng chứng, hoặc đã bị bác bỏ</td><td>“Phong cách học” VAK, đọc lại và tô đậm làm chiến lược chính, trò chơi luyện não, “quy tắc 10.000 giờ”</td></tr>
+</tbody></table>
+
+<h3 id="s1-4">1.4 Cách đọc độ lớn hiệu ứng</h3>
+<p>Phần lớn nghiên cứu báo cáo hiệu ứng dưới dạng chênh lệch chuẩn hóa (Cohen’s <i>d</i> hoặc Hedges’ <i>g</i>). Quy ước thường dùng là 0,2 nhỏ, 0,5 trung bình, 0,8 lớn. Có thể hình dung như sau: hiệu ứng <i>g</i> = 0,5 tương đương việc đưa một người học ở mức trung vị (bách phân vị 50) lên khoảng bách phân vị 69. Các phân tích tổng hợp thường có <b>độ dị biệt cao</b> (I² 50–90%). Nghĩa là hiệu ứng thật dao động mạnh theo vật liệu, người học và cách triển khai, nên tài liệu luôn nêu kèm <i>điều kiện áp dụng</i>.</p>
+
+<h3 id="s1-5">1.5 Giới hạn của tổng quan</h3>
+<ul>
+<li><b>Khoảng cách miền:</b> phần lớn nghiên cứu đo trí nhớ dữ kiện và khái niệm (từ vựng, văn bản, toán phổ thông). Nghiên cứu trực tiếp về giải quyết vấn đề thuật toán ít hơn, nên khi ngoại suy sang DSA cần thận trọng.</li>
+<li><b>Từ cơ chế đến liều lượng:</b> nghiên cứu thần kinh, phần nhiều trên động vật hoặc nhiệm vụ đơn giản, giải thích <i>vì sao</i> một chiến lược hiệu quả. Chúng không trực tiếp quy định “bao nhiêu phút” hay “mấy lần”.</li>
+<li><b>Quy mô nghiên cứu giáo dục tin học:</b> thường nhỏ và ngắn hạn. Tài liệu dùng chúng như bằng chứng bổ trợ đặc thù miền.</li>
+<li><b>Nguồn thứ cấp:</b> một số con số được đối chiếu qua bản tóm tắt hoặc trích dẫn thứ cấp. Nên kiểm tra lại bài gốc (Mục 10) trước khi dùng cho mục đích học thuật.</li>
+</ul>
+
+<!-- ===================== 2 ===================== -->
+<h2 id="s2" class="newpage">2. Nền tảng khoa học thần kinh của việc học</h2>
+<h3 id="s2-1">2.1 Bức tranh tổng thể: ba pha của trí nhớ</h3>
+<div class="flow">
+  <div class="fbox"><b>Chú ý</b>Vỏ não trước trán chọn lọc thông tin; trí nhớ làm việc ~4 khối</div>
+  <div class="arr">→</div>
+  <div class="fbox"><b>Mã hóa</b>Hồi hải mã liên kết các yếu tố thành vết nhớ mới (dẻo dai synapse)</div>
+  <div class="arr">→</div>
+  <div class="fbox"><b>Củng cố</b>Vài giờ (synapse) đến vài ngày, vài năm (hệ thống). Mạnh nhất khi nghỉ và khi ngủ</div>
+  <div class="arr">→</div>
+  <div class="fbox"><b>Lưu trữ dạng lược đồ</b>Vỏ não mới tích hợp vào mạng kiến thức sẵn có</div>
+  <div class="arr">⇄</div>
+  <div class="fbox"><b>Truy xuất</b>Mỗi lần nhớ lại là một lần tái củng cố, làm vết nhớ mạnh hơn và dễ truy cập hơn</div>
+</div>
+<p>Có hai hệ trí nhớ cùng tham gia khi học DSA. <b>Trí nhớ tường thuật</b> (hồi hải mã và vỏ não mới) lưu những thứ “biết rằng”, ví dụ: heap cho phép lấy phần tử nhỏ nhất trong O(log n), hay bất biến của tìm kiếm nhị phân là gì. <b>Trí nhớ thủ tục</b> (hạch nền, tiểu não, vỏ vận động) lưu những thứ “biết cách”, ví dụ viết BFS trôi chảy không cần nghĩ. Bên cạnh đó là kỹ năng <b>nhận diện mẫu</b>, tức nhìn đề và thấy ngay cấu trúc sâu. Kỹ năng này giống tri giác chuyên gia ở người chơi cờ. Một lộ trình DSA tốt phải huấn luyện cả ba.</p>
+
+<h3 id="s2-2">2.2 Chú ý và giới hạn của trí nhớ làm việc</h3>
+<p>Trí nhớ làm việc chỉ giữ được khoảng <b>4 ± 1 khối thông tin</b> cùng lúc (Cowan, 2001; con số “7 ± 2” của Miller năm 1956 là ước lượng sớm hơn). Một thuật toán mới có rất nhiều yếu tố tương tác với nhau: chỉ số, con trỏ, điều kiện dừng, bất biến, trường hợp biên. Vì vậy người mới rất dễ quá tải. Đây là cơ sở của <i>Lý thuyết tải nhận thức</i> (Mục 3.10). Khi một cụm yếu tố đã được “đóng khối” (chunk) qua luyện tập, chẳng hạn cả template tìm kiếm nhị phân, nó chỉ chiếm một ô trong trí nhớ làm việc. Phần dung lượng còn lại được dành cho những gì mới trong bài toán.</p>
+
+<h3 id="s2-3">2.3 Dẻo dai synapse và cơ sở phân tử của giãn cách</h3>
+<p>Nguyên lý Hebb (1949), “các nơ-ron cùng phóng điện thì kết nối với nhau”, và hiện tượng tăng cường dài hạn (LTP) là nền tảng tế bào của học tập. Các nghiên cứu ở mức synapse cho thấy kích thích <b>giãn cách</b> tạo ra LTP mạnh và bền hơn so với cùng lượng kích thích dồn liền (Kramár và cộng sự, 2012). Lý do là synapse cần thời gian để “sẵn sàng” trở lại cho đợt tăng cường kế tiếp. Smolen, Zhang và Byrne (2016) tổng hợp cơ chế phân tử của hiệu ứng giãn cách và đề xuất có thể tối ưu hóa lịch học dựa trên động học của các con đường tín hiệu. Đây là lời giải thích sinh học cho kết quả hành vi rất vững ở Mục 3.2.</p>
+
+<h3 id="s2-4">2.4 Củng cố: vai trò của giấc ngủ và nghỉ ngơi khi thức</h3>
+<ul>
+<li><b>Phát lại khi ngủ:</b> nơ-ron hồi hải mã của chuột “phát lại” chuỗi hoạt động của buổi khám phá ban ngày trong lúc ngủ (Wilson &amp; McNaughton, 1994). Sự phối hợp giữa dao động chậm, thoi ngủ và sóng gợn sắc của hồi hải mã giúp chuyển ký ức từ hồi hải mã sang vỏ não mới (Diekelmann &amp; Born, 2010).</li>
+<li><b>Kỹ năng tiến bộ sau giấc ngủ:</b> sau một đêm ngủ, tốc độ thực hiện chuỗi thao tác vừa luyện tăng khoảng 20% mà không cần luyện thêm. Không thấy hiệu ứng này sau cùng khoảng thời gian thức (Walker và cộng sự, 2002).</li>
+<li><b>Ngủ thúc đẩy “bừng sáng”:</b> sau khi ngủ, số người phát hiện ra quy luật ẩn trong một bài toán cao gấp hơn hai lần so với nhóm thức (khoảng 59% so với 23%; Wagner và cộng sự, 2004).</li>
+<li><b>Nghỉ ngắn khi thức cũng là củng cố:</b> trong giai đoạn đầu học kỹ năng, phần lớn tiến bộ xuất hiện <i>trong các quãng nghỉ</i> vài giây đến vài phút, chứ không phải trong lúc luyện (Bönstrup và cộng sự, 2019). Ghi điện não từ (MEG) cho thấy trong quãng nghỉ, não phát lại kỹ năng ở tốc độ nén khoảng 20 lần. Tần suất phát lại dự báo mức củng cố (Buch và cộng sự, 2021; quan hệ tương quan).</li>
+<li><b>Nghỉ tĩnh lặng sau học</b> khoảng 10 phút, không tiếp nhận thông tin mới, cải thiện khả năng nhớ, kể cả khi kiểm tra sau 7 ngày (Dewar và cộng sự, 2012).</li>
+</ul>
+
+<h3 id="s2-5">2.5 Truy xuất: nhớ lại cũng là học</h3>
+<p>Truy xuất không giống “đọc dữ liệu từ ổ cứng”. Một vết nhớ được kích hoạt lại sẽ trở nên dễ biến đổi và được <b>tái củng cố</b> (Nader, Schafe &amp; LeDoux, 2000). Lý thuyết “sức mạnh lưu trữ và sức mạnh truy xuất” (Bjork &amp; Bjork, 1992) giải thích một nghịch lý quan trọng. <b>Khi việc nhớ lại càng khó (nhưng vẫn thành công), độ bền lưu trữ tăng càng nhiều.</b> Đây là nền tảng của khái niệm “khó khăn đáng mong muốn” (desirable difficulties; Bjork, 1994). Nó giải thích cùng lúc ba hiện tượng: hiệu ứng kiểm tra, hiệu ứng giãn cách và hiệu ứng đan xen.</p>
+
+<h3 id="s2-6">2.6 Lỗi dự đoán, dopamine và sự tò mò</h3>
+<p>Nơ-ron dopamine mã hóa <b>sai số dự đoán phần thưởng</b>, tức chênh lệch giữa điều kỳ vọng và điều xảy ra. Đây là tín hiệu dạy học của não (Schultz, Dayan &amp; Montague, 1997). Trạng thái tò mò kích hoạt mạch dopamine–hồi hải mã và tăng khả năng ghi nhớ, kể cả với thông tin ngẫu nhiên xuất hiện trong lúc tò mò (Gruber, Gelman &amp; Ranganath, 2014). Sai lầm mắc phải với độ tự tin cao, khi được sửa, lại được ghi nhớ <i>tốt hơn</i> sai lầm có độ tự tin thấp. Đây gọi là hiệu ứng siêu sửa sai (Butterfield &amp; Metcalfe, 2001; Metcalfe, 2017). <b>Hàm ý:</b> nên đặt câu hỏi, dự đoán và thử trước khi xem đáp án.</p>
+
+<h3 id="s2-7">2.7 Lược đồ: vì sao người có khung kiến thức học nhanh hơn</h3>
+<p>Một thí nghiệm then chốt cho học cấp tốc là của Tse và cộng sự (2007, <i>Science</i>). Những con chuột đã có sẵn một “lược đồ” không gian học được các liên kết mới <b>chỉ sau một lần</b>. Ký ức mới đó trở nên độc lập với hồi hải mã chỉ trong khoảng 48 giờ, trong khi bình thường quá trình này mất nhiều tuần. van Kesteren và cộng sự (2012) cho thấy vỏ não trước trán giữa hỗ trợ việc mã hóa thông tin <i>phù hợp với lược đồ</i>. Từ trước đó, Ausubel (1960) đã chứng minh “tổ chức tiên hành” (advance organizer), tức một khung khái niệm được đưa ra trước bài học, giúp tiếp thu tài liệu có ý nghĩa tốt hơn.</p>
+<div class="box dsa"><span class="bt">Hàm ý cho DSA</span><p>Ngày 1 phải bắt đầu bằng <b>bản đồ toàn cảnh</b>: các họ cấu trúc dữ liệu, họ kỹ thuật và quan hệ phụ thuộc giữa chúng. Mỗi dạng bài mới cần được giới thiệu như một nút gắn vào bản đồ, kiểu “sliding window = two pointers + một điều kiện đơn điệu của cửa sổ”, chứ không phải một mẩu kiến thức rời rạc.</p></div>
+
+<h3 id="s2-8">2.8 Kỹ năng thủ tục, đóng khối và tự động hóa</h3>
+<p>Fitts và Posner (1967) mô tả ba giai đoạn hình thành kỹ năng. <b>Nhận thức:</b> hiểu cách làm, chậm và nhiều lỗi. <b>Liên kết:</b> các bước dần nối thành chuỗi, lỗi giảm. <b>Tự động:</b> làm nhanh, ít tốn chú ý. Lý thuyết ACT-R (Anderson, 1982) mô tả quá trình <i>biên dịch tri thức</i>: kiến thức tường thuật (“để tìm phần tử trong mảng đã sắp xếp thì chia đôi khoảng”) được chuyển thành các quy tắc sản xuất thủ tục qua luyện tập có phản hồi. Ở mức thần kinh, hạch nền “đóng khối” các chuỗi hành động lặp lại thành đơn vị (Graybiel, 1998). Luyện tập kéo dài cũng đi kèm thay đổi chất trắng, tức sự myelin hóa (Bengtsson và cộng sự, 2005; dữ liệu tương quan). Ở cờ vua, kiện tướng nhớ thế cờ thực vượt trội người mới, nhưng không hơn với thế cờ xếp ngẫu nhiên (Chase &amp; Simon, 1973). Nghĩa là chuyên môn chính là <b>kho mẫu hình có nghĩa</b>.</p>
+
+<h3 id="s2-9">2.9 Stress, cảm xúc và hiệu suất tư duy</h3>
+<p>Kích thích ở mức vừa phải giúp tập trung. Stress cấp tính mạnh làm suy giảm chức năng của vỏ não trước trán, nơi chịu trách nhiệm cho tư duy linh hoạt và trí nhớ làm việc (Arnsten, 2009), đồng thời cản trở truy xuất (Lupien và cộng sự, 2007). Một phát hiện có ý nghĩa thực tiễn lớn: thông tin được học bằng <b>luyện truy xuất</b> gần như “miễn nhiễm” với tác động của stress cấp tính lên khả năng nhớ lại 24 giờ sau. Thông tin học bằng đọc lại thì không (Smith, Floerke &amp; Thomas, 2016). Lợi ích này có thể đến từ việc vết nhớ mạnh hơn nói chung.</p>
+
+<h3 id="s2-10">2.10 Vận động thể chất và BDNF</h3>
+<ul>
+<li>Vận động làm tăng BDNF (yếu tố dinh dưỡng thần kinh), catecholamine và lưu lượng máu não. Đây là các yếu tố hỗ trợ dẻo dai synapse (Cotman &amp; Berchtold, 2002).</li>
+<li>Sau các đợt chạy nước rút cường độ cao, người học tiếp thu từ vựng nhanh hơn khoảng 20% so với sau vận động nhẹ (Winter và cộng sự, 2007).</li>
+<li>Phân tích tổng hợp cho thấy vận động cấp tính có lợi cho trí nhớ dài hạn, đặc biệt khi được thực hiện quanh thời điểm học (Roig và cộng sự, 2013).</li>
+<li>35 phút tập ngắt quãng cường độ cao <b>4 giờ sau khi học</b> cải thiện khả năng nhớ ở mốc 48 giờ. Tập ngay sau khi học thì không thấy hiệu ứng này (van Dongen và cộng sự, 2016).</li>
+<li>Tập aerobic trong một năm làm tăng thể tích hồi hải mã khoảng 2% ở người lớn tuổi (Erickson và cộng sự, 2011). Đây là lợi ích dài hạn, ngoài phạm vi 7 ngày, nhưng là lý do để duy trì vận động.</li>
+</ul>
+
+<h3 id="s2-11">2.11 Từ cơ chế đến chiến lược</h3>
+<table>
+<thead><tr><th style="width:28%">Cơ chế</th><th style="width:34%">Hàm ý thiết kế</th><th>Áp dụng vào DSA</th></tr></thead>
+<tbody>
+<tr><td>Trí nhớ làm việc ~4 khối</td><td>Mỗi lần chỉ học một khái niệm mới; giảm tải ngoại lai</td><td>Cố định 1 ngôn ngữ; mỗi block 1 dạng mới; template hóa phần lặp lại</td></tr>
+<tr><td>LTP mạnh hơn khi giãn cách</td><td>Ôn rải nhiều ngày thay vì dồn</td><td>Lịch giải lại D+1, D+3, D+6</td></tr>
+<tr><td>Phát lại khi ngủ và khi nghỉ</td><td>Bảo vệ giấc ngủ; nghỉ ngắn không kích thích</td><td>Ngủ 7,5–9 giờ; nghỉ 5–10 phút không điện thoại sau mỗi block</td></tr>
+<tr><td>Truy xuất là tái củng cố</td><td>Ôn bằng tự nhớ, tự làm</td><td>Viết lại code từ trang trắng; tự giải thích bằng lời</td></tr>
+<tr><td>Lỗi dự đoán, dopamine</td><td>Dự đoán và thử trước khi xem đáp án</td><td>Thử 10–25 phút trước khi xem gợi ý; ghi độ tự tin trước khi nộp</td></tr>
+<tr><td>Lược đồ tăng tốc củng cố</td><td>Dựng khung toàn cảnh trước, gắn chi tiết vào khung</td><td>Bản đồ DSA ngày 1; mỗi dạng mới gắn vào một nút cũ</td></tr>
+<tr><td>Đóng khối thủ tục</td><td>Luyện các thành phần lặp lại đến mức trôi chảy</td><td>Drill template (binary search, BFS, union-find) đến khi viết đúng trong 3–5 phút</td></tr>
+<tr><td>Stress làm suy giảm vỏ não trước trán</td><td>Luyện truy xuất; làm quen áp lực vừa phải</td><td>Mock interview có bấm giờ từ ngày 4</td></tr>
+<tr><td>Vận động tăng BDNF</td><td>Vận động 20–30 phút mỗi ngày</td><td>Tập buổi chiều, khoảng 4 giờ sau block học sáng</td></tr>
+</tbody></table>
+
+<!-- ===================== 3 ===================== -->
+<h2 id="s3" class="newpage">3. Các phương pháp học tập có bằng chứng</h2>
+<p>Mỗi phương pháp được trình bày theo cùng cấu trúc: nguyên lý, bằng chứng chính, ưu điểm và hạn chế, điều kiện áp dụng, và ý nghĩa cho DSA. Bốn năng lực mục tiêu được viết tắt như sau. <b>K1</b> là hiểu bản chất cấu trúc dữ liệu và thuật toán. <b>K2</b> là ghi nhớ thuật toán và template. <b>K3</b> là nhận diện dạng bài. <b>K4</b> là vận dụng để giải bài chưa từng gặp.</p>
+
+<div class="method">
+<h3 id="m1">3.1 Luyện truy xuất (Retrieval practice, hiệu ứng kiểm tra)</h3>
+<div class="meta"><span class="badge A">Bằng chứng A</span><span class="chip">g ≈ 0,50 (Rowland, 2014)</span><span class="chip">g ≈ 0,61 (Adesope và cs., 2017)</span><span class="chip">g ≈ 0,50 trong lớp học (Yang và cs., 2021)</span><span class="chip">Chi phí: thấp</span><span class="chip">K2 · K3 · K4</span></div>
+<p><span class="lbl">Nguyên lý.</span> Chủ động lấy thông tin ra từ trí nhớ, bằng cách tự nhớ lại, tự kiểm tra hay tự viết lại, làm ký ức bền hơn nhiều so với tiếp nhận lại thông tin (đọc lại, xem lại).</p>
+<p><span class="lbl">Bằng chứng chính.</span> Trong Roediger và Karpicke (2006), sau 1 tuần, nhóm học 1 lần rồi tự kiểm tra 3 lần nhớ được khoảng 61%. Nhóm đọc 4 lần chỉ nhớ khoảng 40%, dù nhóm đọc lại <i>tự tin hơn</i>. Karpicke và Blunt (2011) cho thấy truy xuất vượt cả phương pháp lập sơ đồ khái niệm, kể cả với câu hỏi suy luận. Yang và cộng sự (2021) tổng hợp 222 nghiên cứu lớp học với khoảng 48.000 học sinh và thấy hiệu ứng có cả với hiểu khái niệm và giải quyết vấn đề. Pan và Rickard (2018) chỉ ra truy xuất có chuyển giao sang câu hỏi khác dạng (d ≈ 0,40). Tuy nhiên chuyển giao gần như biến mất nếu lần kiểm tra đầu có kết quả quá thấp.</p>
+<div class="pc"><div class="pro"><h5>Ưu điểm</h5><ul><li>Rẻ, mạnh, bền và áp dụng được cho mọi chủ đề</li><li>Vừa là phương pháp học, vừa là công cụ chẩn đoán lỗ hổng</li><li>Bảo vệ trí nhớ trước stress (Smith và cs., 2016)</li></ul></div>
+<div class="con"><h5>Hạn chế</h5><ul><li>Yếu đi khi vật liệu có độ tương tác cao và người học chưa có nền (van Gog &amp; Sweller, 2015; còn tranh luận, xem Karpicke &amp; Aue, 2015)</li><li>Nhớ sai mà không được sửa thì lỗi sẽ được củng cố, nên cần phản hồi (Butler &amp; Roediger, 2008)</li><li>Gây cảm giác khó chịu nên người học thường né tránh</li></ul></div></div>
+<p><span class="lbl">Điều kiện áp dụng.</span> Phải có phản hồi đúng. Tỷ lệ truy xuất thành công cần đủ cao, tức độ khó vừa sức. Hình thức kiểm tra nên gần với hình thức sử dụng thật (xử lý phù hợp chuyển giao).</p>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA</span><p>Mọi hoạt động “ôn tập” đều phải ở dạng <b>tự làm</b>: viết lại template từ trang trắng, giải lại bài đã học mà không nhìn, giải thích ý tưởng bằng lời, dự đoán trạng thái khi tự chạy tay code. Với khái niệm hoàn toàn mới (ví dụ lần đầu gặp quy hoạch động), nên học ví dụ mẫu trước rồi mới truy xuất (Mục 3.5). Trình chấm của LeetCode cung cấp phản hồi tức thời về tính đúng và thời gian chạy.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m2">3.2 Giãn cách (Spacing, luyện tập phân tán)</h3>
+<div class="meta"><span class="badge A">Bằng chứng A</span><span class="chip">317 thí nghiệm (Cepeda và cs., 2006)</span><span class="chip">g ≈ 0,74 cho truy xuất giãn cách (Latimier và cs., 2021)</span><span class="chip">Chi phí: thấp</span><span class="chip">K2 · K3</span></div>
+<p><span class="lbl">Nguyên lý.</span> Cùng tổng thời gian học, chia thành nhiều lần cách nhau sẽ cho trí nhớ bền hơn so với dồn vào một lần. Hiện tượng này được Ebbinghaus mô tả từ năm 1885 và là một trong những kết quả vững nhất của tâm lý học.</p>
+<p><span class="lbl">Bằng chứng chính.</span> Cepeda và cộng sự (2008) khảo sát hơn 1.350 người với mốc kiểm tra lên tới 1 năm. Khoảng cách ôn tối ưu tăng theo thời gian cần nhớ. Với mốc kiểm tra sau khoảng 1 tuần, khoảng cách tối ưu xấp xỉ 1 ngày. Với các mốc dài hơn, tỷ lệ khoảng cách trên thời gian cần nhớ giảm dần, khoảng từ 20–30% xuống 5–10%. Ở mức tế bào, cơ chế có liên quan đến động học của LTP (Mục 2.3).</p>
+<div class="pc"><div class="pro"><h5>Ưu điểm</h5><ul><li>Hiệu ứng lớn và bền</li><li>Cộng hưởng với truy xuất: giãn cách làm truy xuất khó hơn nên học sâu hơn</li><li>Tự động hóa được bằng phần mềm (Anki/FSRS)</li></ul></div>
+<div class="con"><h5>Hạn chế</h5><ul><li>Trong ngắn hạn người học cảm thấy “quên” nên thường đánh giá thấp phương pháp</li><li>Trong 7 ngày, không gian để giãn cách bị giới hạn, nên cần tiếp tục ôn sau khóa</li><li>Khoảng cách quá dài khi chưa vững thì quên hẳn và phải học lại</li></ul></div></div>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA</span><p>Mỗi chủ đề được gặp lại ít nhất 3 lần: <b>D+1, D+3, D+6</b>, sau đó ôn tiếp sau khóa vào khoảng ngày 10, 14, 21, 30. Dùng hệ thống lặp lại ngắt quãng cho các “nguyên tử tri thức” (tín hiệu nhận diện, bất biến, độ phức tạp). Dùng việc <i>giải lại bài</i> cho kỹ năng.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m3">3.3 Học lại liên tiếp (Successive relearning)</h3>
+<div class="meta"><span class="badge A">Bằng chứng A</span><span class="chip">Rawson &amp; Dunlosky (2011); Rawson, Dunlosky &amp; Sciartelli (2013)</span><span class="chip">K2 · K4</span></div>
+<p><span class="lbl">Nguyên lý.</span> Kết hợp <i>truy xuất đến tiêu chí</i> (làm lại cho đến khi đúng) với <i>nhiều buổi học lại cách nhau</i>. Rawson và Dunlosky (2011) cho thấy đạt tiêu chí trong buổi đầu, sau đó học lại thêm 3–4 buổi giãn cách, cho mức ghi nhớ rất cao sau nhiều tuần. Tăng số lần đúng trong buổi đầu cho lợi ích giảm dần, còn thêm buổi học lại thì có lợi rõ. Các buổi sau diễn ra <b>nhanh hơn nhiều</b>, nên tổng thời gian được tiết kiệm. Hiệu ứng đã được xác nhận trên bài kiểm tra thật của sinh viên (Rawson và cs., 2013).</p>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA</span><p>Định nghĩa vận hành của “đã nắm một dạng” là: <b>giải lại đúng, không gợi ý, trong giới hạn thời gian, ở ít nhất 3 buổi khác nhau</b>. Nếu thời gian giải lại giảm dần qua các buổi, đó là dấu hiệu đóng khối thành công. Nếu thất bại thì bài được đưa lại vào hàng đợi của ngày hôm sau.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m4">3.4 Học đan xen (Interleaving)</h3>
+<div class="meta"><span class="badge AB">Bằng chứng A/B</span><span class="chip">g ≈ 0,42 (Brunmair &amp; Richter, 2019; 59 nghiên cứu)</span><span class="chip">Mạnh nhất khi các dạng dễ nhầm lẫn</span><span class="chip">K3 · K4</span></div>
+<p><span class="lbl">Nguyên lý.</span> Trộn nhiều dạng bài trong cùng một buổi thay vì làm hết dạng này rồi mới sang dạng khác (học khối).</p>
+<p><span class="lbl">Bằng chứng chính.</span> Trong Rohrer và Taylor (2007), nhóm học trộn làm bài luyện <i>kém hơn</i> (khoảng 60% so với 89%). Nhưng ở bài kiểm tra sau 1 tuần, nhóm này đạt khoảng 63%, còn nhóm học khối chỉ đạt khoảng 20%. Kornell và Bjork (2008) thấy đa số người tham gia tin rằng học khối tốt hơn, dù kết quả đo được thì ngược lại. Một thử nghiệm ngẫu nhiên ở lớp 7 (Rohrer, Dedrick &amp; Stershic, 2015) cho lợi thế lớn và lợi thế này còn tăng ở mốc 30 ngày. Theo Brunmair và Richter (2019), hiệu ứng lớn hơn khi các dạng <b>giống nhau giữa nhóm</b>, <b>đa dạng trong cùng nhóm</b> và khi vật liệu phức tạp. Ngược lại, khi các dạng rất khác nhau, học khối có thể tốt hơn (Carvalho &amp; Goldstone, 2014).</p>
+<p><span class="lbl">Cơ chế.</span> Đan xen buộc người học thực hiện bước <i>chọn chiến lược</i>, tức phân biệt các dạng. Học khối bỏ qua bước này vì người học biết trước bài thuộc dạng gì. Đan xen cũng tự nhiên tạo ra giãn cách.</p>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA</span><p>Phương pháp này rất phù hợp, vì khó khăn lớn nhất của người mới là <i>không biết dùng kỹ thuật nào</i>. Quy trình: học khối ngắn (2–3 bài) khi mới gặp một dạng để tạo lược đồ ban đầu, sau đó <b>trộn các dạng dễ nhầm</b>. Ví dụ: two pointers, sliding window và prefix sum; BFS, DFS và Dijkstra; tham lam và quy hoạch động; backtracking và quy hoạch động; stack, monotonic stack và heap. Khi luyện, <b>ẩn tên bài và tag</b>.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m5">3.5 Ví dụ mẫu, giảm dần hỗ trợ và hiệu ứng đảo ngược chuyên môn</h3>
+<div class="meta"><span class="badge A">Bằng chứng A</span><span class="chip">g ≈ 0,48 (Barbieri và cs., 2023)</span><span class="chip">Lý thuyết tải nhận thức (Sweller, 1988)</span><span class="chip">K1 · K2</span></div>
+<p><span class="lbl">Nguyên lý.</span> Với người mới, nghiên cứu một lời giải mẫu từng bước (worked example) hiệu quả hơn phải tự giải ngay. Lý do là tự giải khi chưa có lược đồ tiêu tốn trí nhớ làm việc vào việc dò dẫm thay vì xây dựng lược đồ. Khi trình độ tăng lên, lợi thế này <b>đảo ngược</b>: ví dụ mẫu trở nên thừa và tự giải hiệu quả hơn (hiệu ứng đảo ngược chuyên môn; Kalyuga và cs., 2003). Cách dung hòa là giảm dần hỗ trợ (fading; Renkl &amp; Atkinson, 2003) và dùng cặp ví dụ–bài tập (van Gog, Kester &amp; Paas, 2011). Trong lập trình LISP, xen kẽ ví dụ và bài tập cho kết quả tốt nhất (Trafton &amp; Reiser, 1993).</p>
+<p><span class="lbl">Biến thể đặc biệt cho lập trình: nhãn mục tiêu con.</span> Lời giải được chia thành các bước có tên chức năng, ví dụ “khởi tạo cửa sổ”, “mở rộng”, “co lại khi vi phạm”, “cập nhật kết quả”. Cách này cải thiện hiệu suất và chuyển giao khi học lập trình (Margulieux, Guzdial &amp; Catrambone, 2012; Morrison, Margulieux &amp; Guzdial, 2015).</p>
+<p><span class="lbl">Lưu ý từ phân tích tổng hợp.</span> Barbieri và cộng sự (2023) thấy ví dụ <i>đúng</i> cho hiệu ứng lớn hơn ví dụ sai hoặc kết hợp đúng và sai. Việc kèm thêm lời nhắc tự giải thích không phải lúc nào cũng tăng hiệu quả, có thể vì làm tăng tải nhận thức.</p>
+<div class="pc"><div class="pro"><h5>Ưu điểm</h5><ul><li>Rút ngắn mạnh thời gian tiếp cận khái niệm mới</li><li>Giảm “dò dẫm vô ích” và nản chí</li></ul></div>
+<div class="con"><h5>Hạn chế</h5><ul><li>Dễ thành thụ động: đọc lướt rồi tưởng là hiểu</li><li>Trở nên thừa, thậm chí có hại, khi người học đã có nền</li></ul></div></div>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA</span><p>Với dạng <b>hoàn toàn mới</b> (đệ quy, quy hoạch động, đồ thị), học ví dụ mẫu có nhãn mục tiêu con trước, rồi đóng lại và tự cài đặt. Với dạng <b>biến thể</b> của dạng đã biết, tự giải trước. Mức hỗ trợ giảm dần theo ngày: ngày 1–2 nhiều hỗ trợ, ngày 6–7 gần như không còn.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m6">3.6 Tự giải thích và chất vấn mở rộng</h3>
+<div class="meta"><span class="badge A">Tự giải thích: A</span><span class="badge B">Chất vấn mở rộng: B</span><span class="chip">g ≈ 0,55 (Bisra và cs., 2018)</span><span class="chip">K1 · K4</span></div>
+<p><span class="lbl">Nguyên lý.</span> Người học tự giải thích “vì sao bước này đúng, vì sao cần bước này” khi đọc ví dụ hoặc khi giải bài. Chất vấn mở rộng là tự hỏi “tại sao điều này đúng?”. Chi và cộng sự (1989) thấy học sinh giỏi môn vật lý tự giải thích nhiều hơn hẳn khi học ví dụ. Phân tích tổng hợp của Bisra và cộng sự (2018) cho g ≈ 0,55. Dunlosky và cộng sự (2013) xếp cả hai kỹ thuật ở mức “tiện ích trung bình”.</p>
+<p><span class="lbl">Cơ chế.</span> Tự giải thích giúp phát hiện khoảng trống hiểu biết, tích hợp kiến thức mới vào kiến thức sẵn có và suy ra quy tắc tổng quát từ ví dụ cụ thể. Đó chính là quá trình tạo lược đồ.</p>
+<p><span class="lbl">Hạn chế.</span> Tốn thời gian. Chất lượng lời giải thích quyết định hiệu quả. Người quá mới có thể tự giải thích sai, nên cần đối chiếu với nguồn đáng tin.</p>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA: 4 câu hỏi bắt buộc với mọi lời giải</span><p>(1) <b>Bất biến</b> là gì, tức điều gì luôn đúng ở mỗi vòng lặp? (2) Vì sao lời giải <b>đúng</b>? (3) Vì sao nó <b>nhanh</b>, độ phức tạp đến từ đâu? (4) <b>Điều kiện nào làm nó hỏng</b>, khi nào không áp dụng được? Bốn câu hỏi này cũng là cách phân biệt “hiểu bản chất” với “thuộc lời giải”.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m7">3.7 Tạo sinh, kiểm tra trước và thất bại có ích (Productive failure)</h3>
+<div class="meta"><span class="badge B">Bằng chứng B</span><span class="chip">g ≈ 0,36; 0,37–0,58 khi triển khai đúng thiết kế (Sinha &amp; Kapur, 2021; 53 nghiên cứu)</span><span class="chip">K1 · K4</span></div>
+<p><span class="lbl">Nguyên lý.</span> <i>Hiệu ứng tạo sinh:</i> thông tin do chính người học tạo ra được nhớ tốt hơn thông tin được đọc (Slamecka &amp; Graf, 1978). <i>Kiểm tra trước:</i> cố trả lời trước khi được học, kể cả khi trả lời sai, làm tăng ghi nhớ sau khi được dạy (Richland, Kornell &amp; Kao, 2009; Kornell, Hays &amp; Bjork, 2009). <i>Thất bại có ích:</i> để người học tự vật lộn giải một bài toán phong phú trước, rồi mới dạy khái niệm (PS-I). Cách này cho hiểu khái niệm và chuyển giao tốt hơn dạy trước rồi mới cho làm (Kapur, 2008, 2016). Ngược lại, PS-I tỏ ra kém hơn với trẻ nhỏ và với kỹ năng tổng quát.</p>
+<p><span class="lbl">Dung hòa với Mục 3.5.</span> (a) Thất bại có ích chủ yếu có lợi cho <i>hiểu khái niệm và chuyển giao</i>. Ví dụ mẫu có lợi cho <i>thủ tục và hiệu quả thời gian</i>. (b) Thất bại có ích cần nền tiên quyết và một bài toán mà người học có thể “chạm” tới bằng nhiều cách tiếp cận. (c) Thời gian vật lộn phải có giới hạn. Kirschner, Sweller và Clark (2006) cảnh báo rằng học khám phá với hướng dẫn tối thiểu kém hiệu quả với người mới.</p>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA</span><p>Áp dụng <b>“thử trước 10–25 phút”</b> cho các dạng có thể suy ra từ kiến thức đã có, ví dụ sliding window từ two pointers, hay tìm kiếm nhị phân trên miền đáp án từ tìm kiếm nhị phân cơ bản. Áp dụng <b>“ví dụ mẫu trước”</b> cho các khái niệm nền hoàn toàn mới. Luôn viết lời giải vét cạn (brute force) trước. Đó chính là “lời giải ngây thơ” mà thất bại có ích coi là chất liệu học: thấy rõ nút thắt rồi mới học kỹ thuật tháo nút.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m8">3.8 So sánh tình huống và mã hóa loại suy</h3>
+<div class="meta"><span class="badge AB">Bằng chứng A/B</span><span class="chip">d ≈ 0,50 (Alfieri và cs., 2013; 57 thí nghiệm)</span><span class="chip">Gick &amp; Holyoak (1980, 1983)</span><span class="chip">K3 · K4</span></div>
+<p><span class="lbl">Bằng chứng chính.</span> Gick và Holyoak (1980) cho người tham gia đọc một câu chuyện có cùng cấu trúc lời giải với bài toán “chiếu xạ khối u” của Duncker. Chỉ một phần nhỏ tự nhận ra và dùng được câu chuyện đó khi không có gợi ý. Năm 1983, khi người học đọc <b>hai câu chuyện</b> cùng cấu trúc và được yêu cầu so sánh, họ hình thành được lược đồ trừu tượng và tỷ lệ chuyển giao tăng rõ rệt. Gentner, Loewenstein và Thompson (2003) xác nhận rằng so sánh hai ví dụ tốt hơn học từng ví dụ riêng lẻ. Theo Alfieri và cộng sự (2013), so sánh hiệu quả hơn khi người học được yêu cầu tìm điểm giống nhau và khi nguyên lý được nêu <i>sau</i> bước so sánh. Thêm vào đó, các ví dụ “gần trúng” (near-miss: giống bề mặt nhưng khác bản chất) giúp xác định ranh giới của khái niệm (Winston, 1970). Các cặp tình huống tương phản cũng chuẩn bị cho việc học sau đó (Schwartz &amp; Bransford, 1998).</p>
+<div class="box key"><span class="bt">Hệ quả quan trọng cho tiêu chí chọn bài</span><p>“Học sâu một bài đại diện” là <b>cần nhưng chưa đủ</b> để chuyển giao. Bằng chứng ủng hộ việc chọn <b>bộ ba bài</b> cho mỗi dạng. <b>(1) Bài nguyên mẫu</b> dạy cơ chế với cấu trúc sạch nhất. <b>(2) Bài đồng cấu</b> khác bề mặt nhưng cùng bản chất, dùng để so sánh và trừu tượng hóa. <b>(3) Bài phân biệt</b> trông giống nhưng khác bản chất, dùng để học ranh giới áp dụng.</p></div>
+<div class="box dsa"><span class="bt">Ví dụ</span><p>Nguyên mẫu: <b>LC 3</b> Longest Substring Without Repeating Characters. Đồng cấu: <b>LC 424</b> Longest Repeating Character Replacement, cùng là cửa sổ co giãn với điều kiện hợp lệ đơn điệu. Phân biệt: <b>LC 560</b> Subarray Sum Equals K. Bài này có số âm nên điều kiện đơn điệu bị phá vỡ và sliding window thất bại; cách đúng là prefix sum kết hợp hash map. Bài kết hợp ở mức Hard mở đầu: <b>LC 76</b> Minimum Window Substring.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m9">3.9 Mã hóa kép và trực quan hóa có tương tác</h3>
+<div class="meta"><span class="badge B">Bằng chứng B</span><span class="chip">Paivio (1986); Mayer (2009)</span><span class="chip">Hundhausen và cs. (2002): phân tích 24 thí nghiệm</span><span class="chip">K1</span></div>
+<p><span class="lbl">Nguyên lý.</span> Kết hợp lời và hình tạo ra hai mã trí nhớ bổ trợ nhau (Paivio, 1986). Các nguyên tắc đa phương tiện của Mayer gồm loại bỏ chi tiết thừa, đặt chữ cạnh hình tương ứng và chia nhỏ thành đoạn. Trong khoa học máy tính, phân tích của Hundhausen, Douglas và Stasko (2002) trên 24 thí nghiệm cho thấy hiệu quả của mô phỏng thuật toán phụ thuộc chủ yếu vào <b>mức độ người học tham gia</b>: dự đoán, thay đổi dữ liệu, tự dựng mô phỏng. Chất lượng hình ảnh ít quan trọng hơn. Thang mức độ tham gia của Naps và cộng sự (2002) đi từ không xem, xem, phản hồi, thay đổi, tự xây dựng đến trình bày.</p>
+<p><span class="lbl">Hạn chế.</span> Xem hoạt hình thụ động dễ tạo ảo tưởng là đã hiểu. Vẽ quá chi tiết thì tốn thời gian.</p>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA</span><p>Tự vẽ trạng thái trên giấy trước khi code: con trỏ, cửa sổ, ngăn xếp, cây đệ quy, bảng quy hoạch động, hàng đợi BFS, rừng union-find. Khi dùng công cụ như VisuAlgo hay Python Tutor, làm ở chế độ <b>“dự đoán bước kế tiếp rồi mới bấm”</b>.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m10">3.10 Quản lý tải nhận thức và mô hình 4C/ID cho kỹ năng phức hợp</h3>
+<div class="meta"><span class="badge AB">Bằng chứng A/B</span><span class="chip">Sweller (1988); Sweller, van Merriënboer &amp; Paas (2019)</span><span class="chip">van Merriënboer &amp; Kirschner (2018)</span><span class="chip">K1 · K2 · K4</span></div>
+<p><span class="lbl">Lý thuyết tải nhận thức.</span> Tải nhận thức có ba loại. <i>Tải nội tại</i> do độ tương tác giữa các phần tử của nội dung. <i>Tải ngoại lai</i> do cách trình bày kém. <i>Tải hữu ích</i> dành cho việc xây lược đồ. Nguyên tắc là giảm tải ngoại lai (tránh phải chia chú ý giữa nhiều nguồn, tránh thông tin thừa), chia nhỏ nội dung và đi từ đơn giản đến phức tạp.</p>
+<p><span class="lbl">Mô hình 4C/ID</span> dành cho kỹ năng phức hợp và có bốn thành phần. (1) <b>Nhiệm vụ học trọn vẹn</b>, sắp theo độ phức tạp tăng dần, với hỗ trợ giảm dần trong mỗi lớp độ khó. (2) <b>Thông tin hỗ trợ</b>: mô hình tinh thần và chiến lược, giúp xử lý các khía cạnh không lặp lại. (3) <b>Thông tin thủ tục</b>: hướng dẫn cách làm, được đưa đúng lúc cần. (4) <b>Luyện tập từng phần</b>: lặp các kỹ năng con cần tự động hóa.</p>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA</span>
+<table class="compact"><thead><tr><th>Thành phần 4C/ID</th><th>Tương ứng trong DSA</th></tr></thead><tbody>
+<tr><td>Nhiệm vụ học trọn vẹn</td><td>Bài LeetCode hoàn chỉnh, sắp từ Easy đến Medium đến Hard mở đầu</td></tr>
+<tr><td>Thông tin hỗ trợ</td><td>Bản chất cấu trúc dữ liệu, các trade-off (vì sao heap phù hợp cho top-K), chiến lược nhận diện dạng</td></tr>
+<tr><td>Thông tin thủ tục</td><td>Template code, cú pháp, API thư viện (heapq, deque, …)</td></tr>
+<tr><td>Luyện tập từng phần</td><td>Drill template: tìm kiếm nhị phân, BFS/DFS, union-find, khung backtracking, bảng quy hoạch động</td></tr>
+</tbody></table>
+<p>Cố định một ngôn ngữ lập trình, chuẩn bị sẵn môi trường và mỗi block học chỉ đưa vào một khái niệm mới.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m11">3.11 Luyện tập có chủ đích, phản hồi và học đến thành thạo</h3>
+<div class="meta"><span class="badge B">Luyện tập có chủ đích: B</span><span class="badge A">Học đến thành thạo: A</span><span class="chip">Kulik và cs. (1990): ES ≈ 0,52</span><span class="chip">VanLehn (2011): gia sư người d ≈ 0,79</span><span class="chip">K2 · K4</span></div>
+<p><span class="lbl">Luyện tập có chủ đích</span> (Ericsson, Krampe &amp; Tesch-Römer, 1993) có các đặc điểm: mục tiêu cụ thể ngay ở rìa năng lực, tập trung cao độ, phản hồi tức thời, lặp lại và tinh chỉnh. Nghệ sĩ violin ưu tú trong nghiên cứu thường luyện tập trung khoảng <b>4 giờ mỗi ngày</b>, chia thành nhiều phiên và có ngủ trưa. Tuy vậy, phân tích tổng hợp của Macnamara, Hambrick và Oswald (2014) cho thấy luyện tập có chủ đích giải thích khoảng 26% chênh lệch thành tích ở trò chơi trí tuệ, 21% ở âm nhạc, 18% ở thể thao, 4% ở giáo dục và dưới 1% ở nghề nghiệp. Nó quan trọng nhưng không phải tất cả. <i>Chất lượng thiết kế</i> luyện tập quan trọng hơn số giờ thuần túy.</p>
+<p><span class="lbl">Học đến thành thạo</span> (Bloom, 1968) chỉ cho phép chuyển sang nội dung mới khi đã đạt tiêu chí, có kiểm tra định kỳ và học bổ sung khi chưa đạt. Phân tích tổng hợp cho ES ≈ 0,52 (Kulik và cs., 1990). Gia sư một kèm một cho hiệu ứng lớn (VanLehn, 2011: gia sư người d ≈ 0,79, hệ gia sư thông minh theo từng bước d ≈ 0,76). Con số “2 sigma” của Bloom (1984) nhiều khả năng cao hơn mức thường đạt được.</p>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA</span><p>Trình chấm LeetCode cho phản hồi về <i>kết quả</i>: đúng, sai, quá thời gian. Người học cần bổ sung phản hồi về <i>chất lượng tư duy</i> bằng cách so sánh với lời giải tối ưu <b>sau khi</b> đã tự giải, và ghi sổ lỗi. Tập trung luyện các dạng hay sai. Chỉ chuyển sang chủ đề phụ thuộc khi đã đạt tiêu chí của chủ đề nền, ví dụ đệ quy và cây trước quy hoạch động.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m12">3.12 Siêu nhận thức, hiệu chỉnh tự đánh giá và ảo tưởng năng lực</h3>
+<div class="meta"><span class="badge B">Bằng chứng B</span><span class="chip">Koriat &amp; Bjork (2005)</span><span class="chip">Bjork, Dunlosky &amp; Kornell (2013)</span><span class="chip">Hiệu ứng đánh giá trễ (Nelson &amp; Dunlosky, 1991)</span></div>
+<p>Người học thường đánh giá sai mức độ hiểu của chính mình. Đọc lại tạo cảm giác <b>trôi chảy</b> và cảm giác đó bị nhầm thành hiểu. Nhiều người tin học khối tốt hơn học đan xen (Kornell &amp; Bjork, 2008). Đánh giá “mình đã nắm chưa” <i>ngay sau khi học</i> kém chính xác hơn nhiều so với đánh giá sau một khoảng trễ (Nelson &amp; Dunlosky, 1991). Dunlosky và cộng sự (2013) xếp đọc lại, tô đậm và tóm tắt vào nhóm “tiện ích thấp”.</p>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA</span><p><b>“Hiểu lời giải” khác với “tự giải được”.</b> Chỉ tin vào bằng chứng hành vi: giải bài chưa gặp, có giới hạn thời gian, không gợi ý. Ghi độ tự tin (1–5) trước khi nộp bài để theo dõi độ chính xác của tự đánh giá. Chỉ đánh dấu “đã nắm” vào <i>ngày hôm sau</i>, không đánh dấu ngay sau khi học.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m13">3.13 Chiến lược giải quyết vấn đề tường minh</h3>
+<div class="meta"><span class="badge B">Bằng chứng B</span><span class="chip">Pólya (1945); Schoenfeld (1985)</span><span class="chip">Loksa và cs. (2016)</span><span class="chip">K4</span></div>
+<p>Pólya đề xuất 4 bước: hiểu bài toán, lập kế hoạch, thực hiện, nhìn lại. Schoenfeld (1985) quan sát thấy người mới thường thất bại <i>không phải vì thiếu kiến thức</i> mà vì <b>thiếu kiểm soát siêu nhận thức</b>: họ theo một hướng sai quá lâu mà không tự hỏi “mình có đang tiến triển không?”. Chuyên gia thì liên tục theo dõi và điều chỉnh. Loksa và cộng sự (2016, CHI) dạy tường minh các giai đoạn giải quyết vấn đề lập trình, kèm lời nhắc tự phản tư. Kết quả là năng suất, mức tự tin và tư duy phát triển của người học đều tăng. Trong đào tạo phỏng vấn, khung UMPIRE (Understand, Match, Plan, Implement, Review, Evaluate) của CodePath là một dạng thực hành của các nguyên lý này.</p>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA</span><p>Áp dụng một <b>giao thức cố định</b> cho mọi bài, chi tiết ở Tài liệu 1.2. Cứ khoảng 10 phút lại dừng ở một điểm kiểm soát siêu nhận thức: “Hướng hiện tại có bằng chứng tiến triển không? Mình đã thử bao nhiêu ví dụ? Ràng buộc đề bài gợi ý độ phức tạp nào?”</p></div>
+</div>
+
+<div class="method">
+<h3 id="m14">3.14 Học bằng cách dạy lại</h3>
+<div class="meta"><span class="badge B">Bằng chứng B</span><span class="chip">Nestojko và cs. (2014)</span><span class="chip">Fiorella &amp; Mayer (2013)</span><span class="chip">K1 · K2</span></div>
+<p>Chỉ riêng việc <i>chuẩn bị để dạy</i> đã giúp tổ chức kiến thức và nhớ tốt hơn (Nestojko và cs., 2014). <i>Thực sự dạy lại</i>, ví dụ giảng trước máy quay, cho lợi ích lớn hơn ở bài kiểm tra trễ (Fiorella &amp; Mayer, 2013). Kỹ thuật Feynman và “giải thích cho con vịt cao su” là các phiên bản thực hành. Chúng kết hợp tự giải thích với truy xuất.</p>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA</span><p>Cuối mỗi ngày, giải thích mỗi dạng đã học trong 3–5 phút mà không nhìn tài liệu, bằng cách nói to hoặc ghi âm, như đang trả lời người phỏng vấn. Chỗ nào bị vấp chính là lỗ hổng cần bổ sung ngay.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m15">3.15 Chuyên môn: đóng khối và nhận diện cấu trúc sâu</h3>
+<div class="meta"><span class="badge A">Mô tả hiện tượng: A</span><span class="badge B">Huấn luyện: B</span><span class="chip">Chi, Feltovich &amp; Glaser (1981)</span><span class="chip">Weiser &amp; Shertz (1983)</span><span class="chip">Soloway &amp; Ehrlich (1984)</span><span class="chip">K3</span></div>
+<ul>
+<li><b>Vật lý:</b> người mới phân loại bài theo đặc điểm bề mặt (“bài mặt phẳng nghiêng”), chuyên gia phân loại theo nguyên lý (“bài bảo toàn năng lượng”) (Chi và cs., 1981).</li>
+<li><b>Lập trình:</b> lập trình viên giỏi nhớ chương trình có nghĩa tốt hơn hẳn, nhưng lợi thế này mất đi với chương trình bị xáo trộn (McKeithen và cs., 1981). Chuyên gia nhóm các dòng code theo chức năng và thuật toán, người mới nhóm theo cú pháp (Adelson, 1981). Chuyên gia phân loại bài toán lập trình theo <b>thuật toán giải</b>, người mới theo lĩnh vực ứng dụng bề mặt (Weiser &amp; Shertz, 1983).</li>
+<li><b>Kế hoạch lập trình:</b> lập trình viên giỏi dùng các lược đồ code chuẩn (programming plans). Khi chương trình vi phạm quy ước của kế hoạch, lợi thế của chuyên gia giảm mạnh (Soloway &amp; Ehrlich, 1984).</li>
+<li><b>Huấn luyện phân loại:</b> luyện phân loại bài toán thống kê với các ví dụ đa dạng về bề mặt giúp người học phân loại theo cấu trúc tốt hơn (Quilici &amp; Mayer, 1996).</li>
+</ul>
+<div class="box dsa"><span class="bt">Hàm ý cho DSA</span><p>“Dạng bài” trong DSA chính là <b>kế hoạch lập trình ở cấp cao</b>. Kỹ năng nhận diện dạng bài là kỹ năng phân loại theo cấu trúc sâu và cần được luyện <i>tường minh</i>: đọc đề, gọi tên cấu trúc sâu, nêu các tín hiệu nhận diện, rồi mới giải. Không để kỹ năng này tự hình thành như một sản phẩm phụ của việc làm thật nhiều bài.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m16">3.16 Nghiên cứu riêng về học lập trình</h3>
+<div class="meta"><span class="badge B">Bằng chứng B</span><span class="chip">Lister và cs. (2004); Lopez và cs. (2008)</span><span class="chip">Xie và cs. (2019)</span><span class="chip">Ericson và cs. (2017)</span></div>
+<ul>
+<li><b>Đọc trước viết:</b> một nghiên cứu đa quốc gia cho thấy nhiều sinh viên năm nhất không đọc và chạy tay được đoạn code ngắn (Lister và cs., 2004). Kỹ năng đọc, chạy tay và giải thích code dự báo kỹ năng viết code (Lopez và cs., 2008).</li>
+<li><b>Lý thuyết dạy lập trình</b> của Xie và cộng sự (2019) đề xuất 4 kỹ năng theo thứ tự: đọc ngữ nghĩa (chạy tay), viết ngữ nghĩa, đọc template (nhận ra mẫu), viết template (dùng mẫu để giải bài).</li>
+<li><b>Bài Parsons</b> là dạng bài sắp xếp lại các dòng code bị xáo trộn (Parsons &amp; Haden, 2006). Hiệu quả học tương đương viết hoặc sửa code nhưng tốn ít thời gian hơn (Ericson, Margulieux &amp; Rick, 2017).</li>
+<li><b>Xen kẽ ví dụ và bài tập</b> (Trafton &amp; Reiser, 1993), <b>nhãn mục tiêu con</b> (Mục 3.5), <b>chiến lược tường minh</b> (Mục 3.13).</li>
+</ul>
+<div class="box dsa"><span class="bt">Ứng dụng cho DSA</span><p>Thứ tự học trong mỗi dạng: chạy tay lời giải mẫu trên ví dụ nhỏ, giải thích bằng lời, nhận ra template, tự viết template, rồi áp dụng vào bài mới. Bài Parsons và bài điền khuyết template là hình thức truy xuất nhanh, rất hợp cho phần ôn đầu ngày.</p></div>
+</div>
+
+<div class="method">
+<h3 id="m17">3.17 Chuyển giao: gần, xa và điều kiện để chuyển giao</h3>
+<div class="meta"><span class="badge A">Bằng chứng A (về giới hạn chuyển giao xa)</span><span class="chip">Barnett &amp; Ceci (2002)</span><span class="chip">Sala &amp; Gobet (2017)</span><span class="chip">Simons và cs. (2016)</span><span class="chip">K4</span></div>
+<p>Chuyển giao xa rất hiếm. Các chương trình “luyện não”, luyện trí nhớ làm việc hay học cờ không cải thiện năng lực tư duy chung (Simons và cs., 2016; Sala &amp; Gobet, 2017). Chuyển giao gần mạnh hơn khi người học có <b>lược đồ trừu tượng</b> (Mục 3.8), luyện tập <b>đa dạng</b> (lý thuyết lược đồ của Schmidt, 1975; hiệu ứng nhiễu ngữ cảnh của Shea &amp; Morgan, 1979), học <b>nguyên lý đi kèm ví dụ</b>, và luyện <b>truy xuất</b> (Pan &amp; Rickard, 2018).</p>
+<div class="box dsa"><span class="bt">Hàm ý cho DSA</span><p>Giải bài LeetCode mới hoặc bài phỏng vấn là <b>chuyển giao gần đến trung bình</b>: cùng miền nhưng khác bề mặt. Mục tiêu này khả thi trong 7 ngày nếu học theo lược đồ, đa dạng bề mặt và đan xen. Giải nhiều bài giống nhau về bản chất không tạo thêm chuyển giao. Cần luyện trực tiếp trên dạng nhiệm vụ mục tiêu (tính trực tiếp).</p></div>
+</div>
+
+<!-- ===================== 4 ===================== -->
+<h2 id="s4" class="newpage">4. Yếu tố sinh lý và hành vi</h2>
+
+<div class="method">
+<h3 id="s4-1">4.1 Giấc ngủ</h3>
+<div class="meta"><span class="badge A">Bằng chứng A</span><span class="chip">Diekelmann &amp; Born (2010)</span><span class="chip">Yoo và cs. (2007)</span><span class="chip">Walker và cs. (2002)</span><span class="chip">Wagner và cs. (2004)</span></div>
+<ul>
+<li><b>Ngủ trước khi học:</b> thiếu ngủ làm suy giảm rõ rệt khả năng tạo ký ức mới, kèm theo giảm hoạt động hồi hải mã khi mã hóa (Yoo và cs., 2007). Thức trắng để “học bù” là tự phá hoại.</li>
+<li><b>Ngủ sau khi học:</b> giấc ngủ củng cố cả trí nhớ tường thuật lẫn kỹ năng. Kỹ năng tiến bộ qua đêm mà không cần luyện thêm (Walker và cs., 2002). Giấc ngủ cũng thúc đẩy phát hiện quy luật ẩn (Wagner và cs., 2004).</li>
+<li><b>Ngủ trưa:</b> một giấc 60–90 phút có cả ngủ sóng chậm và ngủ REM cho lợi ích học tri giác tương đương một đêm ngủ (Mednick và cs., 2003). Kể cả một giấc rất ngắn, khoảng 6 phút, cũng cải thiện nhớ từ (Lahl và cs., 2008).</li>
+</ul>
+<div class="box dsa"><span class="bt">Ứng dụng</span><p>Ngủ 7,5–9 giờ với giờ ngủ và giờ dậy cố định. Ngủ trưa 10–20 phút, hoặc 60–90 phút nếu đêm trước ngủ thiếu. Trước khi ngủ, làm một lượt ôn nhẹ bằng truy xuất và <b>đọc đề một bài khó để “ủ” qua đêm</b>, sáng hôm sau quay lại giải.</p></div>
+</div>
+
+<div class="method">
+<h3 id="s4-2">4.2 Nghỉ ngắn, cấu trúc phiên học và hiện tượng “ủ”</h3>
+<div class="meta"><span class="badge B">Nghỉ tĩnh lặng, ủ: B</span><span class="badge C">Pomodoro: C</span><span class="chip">Dewar và cs. (2012)</span><span class="chip">Biwer và cs. (2023)</span><span class="chip">Sio &amp; Ormerod (2009)</span></div>
+<ul>
+<li>Nghỉ tĩnh lặng ngắn sau khi học giúp củng cố (Dewar và cs., 2012). Các quãng nghỉ ngắn giúp phát lại kỹ năng (Bönstrup và cs., 2019; Buch và cs., 2021).</li>
+<li>So với nghỉ tùy hứng, nghỉ <b>theo lịch cố định</b> kiểu Pomodoro giúp người học ít mệt, tập trung và có động lực hơn, và hoàn thành tương đương trong ít thời gian hơn (Biwer và cs., 2023). Một nghiên cứu năm 2025 (Smits, Wenzel &amp; de Bruin) không thấy khác biệt về mức độ hoàn thành công việc, và thấy Pomodoro làm mệt mỏi tăng nhanh hơn. Kết luận: <i>có cấu trúc nghỉ</i> là có ích, còn độ dài phiên cụ thể có thể linh hoạt.</li>
+<li>Phân tích tổng hợp về hiện tượng “ủ” cho thấy tạm rời bài toán có lợi cho việc giải, đặc biệt khi người học <b>đã chuẩn bị đủ lâu</b> trước khi nghỉ (Sio &amp; Ormerod, 2009). Đây là cơ sở bằng chứng cho “chế độ lan tỏa” mà khóa <i>Learning How to Learn</i> phổ biến.</li>
+</ul>
+<div class="box dsa"><span class="bt">Ứng dụng</span><p>Học theo block 50 phút, nghỉ 10 phút (hoặc 25/5 cho nội dung rất khó). Giờ nghỉ dành để đi bộ, nhìn xa, uống nước, <b>không dùng mạng xã hội</b>. Khi bí một bài sau 20–30 phút nỗ lực thật sự, đặt bài sang một bên rồi quay lại sau một block khác hoặc sau giấc ngủ.</p></div>
+</div>
+
+<div class="method">
+<h3 id="s4-3">4.3 Vận động thể chất</h3>
+<div class="meta"><span class="badge B">Bằng chứng B</span><span class="chip">Roig và cs. (2013)</span><span class="chip">van Dongen và cs. (2016)</span><span class="chip">Winter và cs. (2007)</span></div>
+<p>Vận động 20–35 phút cường độ vừa đến cao <b>trước</b> buổi học, hoặc khoảng <b>4 giờ sau</b> buổi học chính, có lợi cho ghi nhớ (Mục 2.10). Đi bộ 5–10 phút trong giờ nghỉ còn giúp giảm mệt mỏi do ngồi lâu.</p>
+</div>
+
+<div class="method">
+<h3 id="s4-4">4.4 Caffeine và dinh dưỡng</h3>
+<div class="meta"><span class="badge B">Caffeine và giấc ngủ: B</span><span class="badge C">Caffeine và củng cố: C</span><span class="chip">Drake và cs. (2013)</span><span class="chip">Borota và cs. (2014)</span></div>
+<p>Caffeine tăng tỉnh táo. Tuy nhiên 400 mg caffeine uống <b>6 giờ trước khi ngủ</b> vẫn làm giảm hơn 1 giờ tổng thời gian ngủ (Drake và cs., 2013). Nên ngừng caffeine sau khoảng 14 giờ nếu ngủ lúc 22–23 giờ. Một nghiên cứu đơn lẻ cho thấy 200 mg caffeine sau khi học cải thiện củng cố trí nhớ phân biệt (Borota và cs., 2014). Hiện chưa có bằng chứng mạnh về “thực phẩm tăng trí nhớ” trong ngắn hạn. Nên ăn đều bữa, uống đủ nước và tránh bữa quá no trước block học khó.</p>
+</div>
+
+<div class="method">
+<h3 id="s4-5">4.5 Đa nhiệm và môi trường học</h3>
+<div class="meta"><span class="badge AB">Bằng chứng A/B</span><span class="chip">Monsell (2003)</span><span class="chip">Stothart và cs. (2015)</span></div>
+<p>Chuyển đổi giữa các nhiệm vụ luôn có chi phí về thời gian và độ chính xác (Monsell, 2003). Chỉ cần <i>nhận</i> một thông báo điện thoại, không cần mở ra, cũng đủ làm suy giảm hiệu suất của một nhiệm vụ chú ý ở mức tương đương việc dùng điện thoại (Stothart, Mitchum &amp; Yehnert, 2015). <b>Ứng dụng:</b> để điện thoại ra khỏi phòng, chỉ mở một tab trình duyệt và chặn trang gây xao nhãng trong giờ học. Nhạc có lời gây cạnh tranh với ngôn ngữ, nên nếu nghe thì chọn nhạc không lời ở âm lượng nhỏ.</p>
+</div>
+
+<div class="method">
+<h3 id="s4-6">4.6 Động lực, duy trì và ý định thực hiện</h3>
+<div class="meta"><span class="badge A">Ý định thực hiện: A</span><span class="chip">Gollwitzer &amp; Sheeran (2006): d ≈ 0,65 (94 nghiên cứu)</span></div>
+<p>“Ý định thực hiện” là các kế hoạch dạng <i>“Nếu [tình huống X] thì tôi sẽ [hành động Y]”</i>. Chúng tăng khả năng đạt mục tiêu với hiệu ứng trung bình đến lớn (d ≈ 0,65). Chẳng hạn: “Nếu đã bí 25 phút thì tôi mở gợi ý cấp 1 chứ không mở lời giải”, hay “Nếu thấy muốn mở điện thoại thì tôi đứng dậy đi bộ 2 phút”. Thấy được tiến độ của mình (bảng theo dõi hằng ngày) và có cam kết cụ thể (lịch mock interview cố định, hẹn với bạn học) cũng giúp duy trì một tuần học cường độ cao.</p>
+</div>
+
+<!-- ===================== 5 ===================== -->
+<h2 id="s5" class="newpage">5. Học tập khi có AI tạo sinh: bằng chứng 2024–2025</h2>
+<p>Người học DSA hiện nay hầu như luôn có trợ lý AI trong tầm tay. Các nghiên cứu mới cho thấy AI có thể <b>tăng</b> hoặc <b>giảm</b> việc học, tùy vào việc nó thay thế hay hỗ trợ hoạt động tư duy của người học.</p>
+<table>
+<thead><tr><th style="width:24%">Nghiên cứu</th><th style="width:40%">Thiết kế và kết quả</th><th>Bài học</th></tr></thead>
+<tbody>
+<tr><td><b>Bastani và cs. (2025)</b>, <i>PNAS</i></td><td>Thử nghiệm thực địa với gần 1.000 học sinh trung học. Nhóm dùng GPT-4 không rào chắn làm bài luyện tốt hơn, nhưng khi không còn AI thì điểm kiểm tra <b>thấp hơn khoảng 17%</b> so với nhóm chưa từng dùng. Phiên bản “GPT Tutor” có rào chắn (chỉ gợi ý, không đưa đáp án) giảm được phần lớn tác hại.</td><td>Dùng AI để lấy đáp án biến nó thành một chiếc “nạng”: hiệu suất lúc luyện tăng nhưng việc học thật giảm.</td></tr>
+<tr><td><b>Prather và cs. (2024)</b>, ICER</td><td>Quan sát, phỏng vấn và theo dõi chuyển động mắt khi sinh viên mới học lập trình dùng AI. Người học vững dùng AI để tăng tốc phần việc mình đã định làm. Người học yếu rơi vào <b>ảo tưởng năng lực</b>, và các khó khăn siêu nhận thức của họ bị khuếch đại.</td><td>AI làm khoảng cách giữa người học vững và người học yếu rộng thêm. Người mới cần quy tắc sử dụng rõ ràng.</td></tr>
+<tr><td><b>Kestin và cs. (2025)</b>, <i>Scientific Reports</i></td><td>Thử nghiệm ngẫu nhiên trong một khóa vật lý tại Harvard. Gia sư AI được thiết kế theo nguyên lý sư phạm (từng bước, gợi ý, không đưa đáp án sớm) cho mức tiến bộ trung vị cao hơn khoảng 2 lần so với lớp học chủ động, trong ít thời gian hơn. Đây là kết quả ngắn hạn, ở một khóa học, tại một trường.</td><td>AI được thiết kế đúng có thể đóng vai gia sư một kèm một (VanLehn, 2011).</td></tr>
+</tbody></table>
+<div class="box key"><span class="bt">Kết luận</span><p>AI nên được dùng như <b>gia sư Socrates</b>: đưa gợi ý theo cấp độ, đặt câu hỏi ngược lại, tạo bài biến thể và test biên, chấm lời giải thích của người học. <b>Không</b> dùng AI để sinh lời giải trước khi đã tự thử đủ thời gian. Tắt gợi ý code tự động khi luyện. Quy tắc chi tiết nằm trong Tài liệu 1.2.</p></div>
+
+<!-- ===================== 6 ===================== -->
+<h2 id="s6" class="newpage">6. Các mô hình và lộ trình học thần tốc trong thực tế</h2>
+<p>Phần này phân tích các mô hình học cấp tốc nổi tiếng theo cùng khung: nguyên lý, điểm mạnh, hạn chế, mức bằng chứng và bài học cho DSA. Hầu hết là <i>khung thực hành</i>. Giá trị của chúng nằm ở chỗ đóng gói các nguyên lý mức A/B thành quy trình dễ làm theo.</p>
+
+<div class="method">
+<h3 id="s6-1">6.1 Ultralearning (Scott H. Young, 2019)</h3>
+<div class="meta"><span class="badge C">Bằng chứng C</span><span class="chip">Khung thực hành, nhất quán với nhiều nguyên lý mức A</span></div>
+<p><span class="lbl">9 nguyên tắc:</span> <i>Siêu học</i> (vẽ bản đồ lĩnh vực trước khi học), <i>Tập trung</i>, <i>Trực tiếp</i> (học trong đúng bối cảnh sẽ sử dụng), <i>Drill</i> (cô lập và luyện điểm yếu), <i>Truy xuất</i>, <i>Phản hồi</i>, <i>Ghi nhớ</i> (giãn cách, học quá mức), <i>Trực giác</i> (hiểu sâu, giải thích được), <i>Thử nghiệm</i>. Tác giả tự báo cáo đã tự học khoảng 33 môn của chương trình khoa học máy tính MIT trong khoảng 12 tháng.</p>
+<div class="pc"><div class="pro"><h5>Điểm mạnh</h5><ul><li>Tổng hợp thực dụng, khớp với các nguyên lý truy xuất, giãn cách và luyện tập có chủ đích</li><li>Nhấn mạnh tính trực tiếp và việc cô lập điểm yếu</li></ul></div><div class="con"><h5>Hạn chế</h5><ul><li>Bằng chứng chủ yếu là các trường hợp tự báo cáo, có thiên lệch người thành công</li><li>Cường độ cao, không phù hợp với mọi người</li></ul></div></div>
+<p><b>Bài học cho DSA:</b> Siêu học tương ứng với bản đồ kiến thức của Phần 2. Tính trực tiếp nghĩa là luyện ngay trên LeetCode với giới hạn thời gian. Drill nghĩa là luyện riêng các template và các dạng hay sai.</p>
+</div>
+
+<div class="method">
+<h3 id="s6-2">6.2 The First 20 Hours (Josh Kaufman, 2013)</h3>
+<div class="meta"><span class="badge C">Bằng chứng C</span></div>
+<p>Bốn bước: <i>phân rã kỹ năng</i> thành các kỹ năng con; <i>học vừa đủ để tự sửa sai</i>; <i>loại bỏ rào cản</i> luyện tập; <i>luyện ít nhất 20 giờ tập trung</i>. Mục tiêu là đạt mức “dùng được” nhanh, không phải trở thành chuyên gia. <b>Hạn chế:</b> con số 20 giờ là mốc ước lượng, không phải kết quả nghiên cứu. <b>Bài học:</b> 7 ngày với khoảng 8 giờ mỗi ngày là khoảng 55 giờ, nhiều hơn 20 giờ. Vì vậy mục tiêu “dùng được” cho các dạng cốt lõi là thực tế. Phần “học vừa đủ để tự sửa sai” tương ứng với việc biết tự kiểm tra bằng test biên và phân tích độ phức tạp.</p>
+</div>
+
+<div class="method">
+<h3 id="s6-3">6.3 DiSSS và CaFE (Tim Ferriss, 2012)</h3>
+<div class="meta"><span class="badge C">Bằng chứng C</span></div>
+<p><b>DiSSS</b> gồm: <i>Phân rã</i> (Deconstruction); <i>Chọn lọc</i> (Selection), tức chọn 20% nội dung tạo ra 80% kết quả; <i>Sắp thứ tự</i> (Sequencing); <i>Đặt cược</i> (Stakes), tức tạo hệ quả thật để giữ cam kết. <b>CaFE</b> gồm: <i>Nén</i> (Compression), tức tóm toàn bộ kỹ năng vào một trang; <i>Tần suất</i> (Frequency); <i>Mã hóa</i> (Encoding), tức dùng ẩn dụ và liên kết để nhớ. <b>Bài học:</b> chọn dạng bài có tần suất cao, sắp thứ tự theo quan hệ phụ thuộc, tóm mọi thứ vào một trang “cheat sheet” để tự ôn bằng truy xuất, và lên lịch mock interview cố định để có “đặt cược”.</p>
+</div>
+
+<div class="method">
+<h3 id="s6-4">6.4 Learning How to Learn (Barbara Oakley và Terrence Sejnowski)</h3>
+<div class="meta"><span class="badge C">Bằng chứng C/B</span><span class="chip">Một trong những khóa học trực tuyến mở lớn nhất thế giới</span></div>
+<p>Khóa học phổ biến các khái niệm: đóng khối (chunking), chế độ tập trung và chế độ lan tỏa, ảo tưởng năng lực, Pomodoro, luyện truy xuất, học đan xen. <b>Điểm mạnh:</b> dễ hiểu và dựa trên nghiên cứu. <b>Hạn chế:</b> “chế độ lan tỏa” là một <i>ẩn dụ sư phạm</i>. Nó tương ứng một phần với nghiên cứu về ủ (Sio &amp; Ormerod, 2009) và giấc ngủ (Wagner và cs., 2004), nhưng không phải một cơ chế thần kinh được xác lập chính xác.</p>
+</div>
+
+<div class="method">
+<h3 id="s6-5">6.5 Kỹ thuật Feynman</h3>
+<div class="meta"><span class="badge C">Bằng chứng C (gián tiếp B)</span></div>
+<p>Các bước: chọn khái niệm, giải thích bằng ngôn ngữ đơn giản như đang dạy người mới, tìm chỗ bị vấp, quay lại nguồn để bổ sung, rồi đơn giản hóa và dùng ví dụ. Chưa có thử nghiệm trực tiếp về kỹ thuật này. Tuy vậy nó là tổ hợp của tự giải thích, truy xuất và học bằng cách dạy, đều là các phương pháp có bằng chứng.</p>
+</div>
+
+<div class="method">
+<h3 id="s6-6">6.6 Học đến thành thạo và gia sư một kèm một</h3>
+<div class="meta"><span class="badge A">Bằng chứng A</span><span class="chip">Bloom (1968, 1984)</span><span class="chip">Kulik và cs. (1990)</span><span class="chip">VanLehn (2011)</span></div>
+<p>Chỉ chuyển sang nội dung mới khi đã đạt tiêu chí. Có kiểm tra định kỳ, phản hồi đúng lúc và học bổ sung có mục tiêu. <b>Bài học:</b> mỗi dạng bài cần có tiêu chí thành thạo rõ ràng (Tài liệu 1.2). Khi không có gia sư người, có thể dùng AI có rào chắn làm gia sư gợi ý.</p>
+</div>
+
+<div class="method">
+<h3 id="s6-7">6.7 Đào tạo y khoa: học đến thành thạo bằng mô phỏng và lặp lại ngắt quãng</h3>
+<div class="meta"><span class="badge AB">Bằng chứng A/B</span><span class="chip">McGaghie và cs. (2011): ES ≈ 0,71</span><span class="chip">Deng và cs. (2015)</span></div>
+<p>Phân tích tổng hợp cho thấy đào tạo bằng mô phỏng kết hợp luyện tập có chủ đích vượt trội đào tạo lâm sàng truyền thống ở các kỹ năng cụ thể (McGaghie và cs., 2011). Quy trình học đến thành thạo bằng mô phỏng (McGaghie và cs., 2014) gồm: đặt tiêu chuẩn thành thạo, kiểm tra trước, luyện tập có chủ đích kèm phản hồi, kiểm tra sau, lặp lại cho đến khi đạt. Sinh viên y khoa dùng Anki rất phổ biến. Số thẻ Anki một sinh viên đã ôn dự báo điểm thi cấp phép USMLE Step 1 (Deng và cs., 2015; quan hệ tương quan). <b>Bài học:</b> mock interview đóng vai trò “mô phỏng”, và cần có tiêu chuẩn đạt rõ ràng trước khi coi một dạng là đã xong.</p>
+</div>
+
+<div class="method">
+<h3 id="s6-8">6.8 Cờ vua: kho mẫu hình và phân tích lỗi</h3>
+<div class="meta"><span class="badge B">Bằng chứng B</span><span class="chip">Chase &amp; Simon (1973)</span><span class="chip">Gobet &amp; Simon (1996)</span><span class="chip">Charness và cs. (2005)</span></div>
+<p>Kỳ thủ phát triển trình độ qua bài tập chiến thuật (các mẫu hình lặp lại), nghiên cứu ván đấu của cao thủ và phân tích lỗi trong ván đấu của chính mình. Số giờ <i>tự học nghiêm túc một mình</i> là yếu tố dự báo mạnh cho trình độ cờ (Charness và cs., 2005). <b>Bài học:</b> bài tập “nhận diện dạng trong 60 giây” chính là phiên bản DSA của bài tập chiến thuật cờ, còn sổ lỗi là phiên bản của việc phân tích ván đấu của chính mình.</p>
+</div>
+
+<div class="method">
+<h3 id="s6-9">6.9 Lập trình thi đấu</h3>
+<div class="meta"><span class="badge C">Bằng chứng C</span></div>
+<p>Cộng đồng lập trình thi đấu có các tài nguyên được tổ chức theo chủ đề và độ khó: CSES Problem Set và sách <i>Competitive Programmer’s Handbook</i> của Antti Laaksonen, USACO Guide với các cấp Bronze, Silver, Gold, Platinum, và CP-Algorithms. Văn hóa luyện tập có hai điểm đáng chú ý. <b>“Upsolving”</b> là giải lại các bài đã trượt sau khi đọc lời giải, thực chất là truy xuất kết hợp phản hồi. <b>Thi ảo</b> là luyện dưới áp lực thời gian. <b>Hạn chế:</b> thiên về tốc độ và các thuật toán chuyên sâu (segment tree, FFT, …) vượt phạm vi mục tiêu. <b>Bài học:</b> áp dụng upsolving bắt buộc và mock có bấm giờ.</p>
+</div>
+
+<div class="method">
+<h3 id="s6-10">6.10 Các khung luyện phỏng vấn thuật toán</h3>
+<div class="meta"><span class="badge C">Bằng chứng C</span></div>
+<p>Một số khung phổ biến: <b>Blind 75</b> (danh sách 75 bài phổ biến, 2018); <b>Grind 75</b> (Yangshun Tay, có lịch theo tuần và điều chỉnh theo số giờ có); <b>NeetCode 150/250</b> (nhóm theo dạng, có cây phụ thuộc giữa các chủ đề); <b>Grokking the Coding Interview</b> (tổ chức theo khoảng 16–28 dạng bài); <b>Sean Prashad’s LeetCode Patterns</b>; <b>Tech Interview Handbook</b>.</p>
+<div class="pc"><div class="pro"><h5>Điểm mạnh</h5><ul><li>Chọn lọc theo tần suất xuất hiện trong phỏng vấn</li><li>Tổ chức theo dạng bài, khớp với lý thuyết lược đồ</li></ul></div><div class="con"><h5>Hạn chế</h5><ul><li>Không xây trên nghiên cứu khoa học học tập</li><li>Thường thiếu lịch ôn giãn cách, đan xen và kiểm tra chuyển giao</li><li>Chứa nhiều bài trùng bản chất</li></ul></div></div>
+<p><b>Bài học:</b> dùng các danh sách này như “bản đồ tần suất” để đối chiếu khi chọn bài trọng điểm ở Phần 3.</p>
+</div>
+
+<div class="method">
+<h3 id="s6-11">6.11 Hệ thống lặp lại ngắt quãng: Pimsleur, Leitner, SuperMemo, Anki, FSRS</h3>
+<div class="meta"><span class="badge A">Nguyên lý: A</span><span class="badge B">Thuật toán lập lịch: B</span><span class="chip">Pimsleur (1967)</span><span class="chip">Ye và cs. (2022)</span></div>
+<p>Pimsleur (1967) đề xuất lịch nhắc lại với khoảng cách tăng dần: 5 giây, 25 giây, 2 phút, 10 phút, 1 giờ, 5 giờ, 1 ngày, 5 ngày, 25 ngày, … Hộp Leitner (1972) là hệ thống thẻ giấy chia ngăn. SuperMemo (Wozniak, thuật toán SM-2 năm 1987) và Anki tự động hóa việc lập lịch. <b>FSRS</b> (Ye, Su &amp; Cao, 2022) mô hình hóa trí nhớ bằng ba đại lượng: độ khó, độ bền và khả năng truy xuất. Thuật toán này tối ưu lịch ôn theo “tỷ lệ nhớ mong muốn” và đã được tích hợp vào Anki từ năm 2023. Nguyên tắc soạn thẻ quan trọng nhất là <i>“thông tin tối thiểu”</i>, tức mỗi thẻ chỉ chứa một ý (Wozniak, 1999). <b>Hạn chế:</b> thẻ phù hợp với tri thức rời rạc. Kỹ năng giải bài cần được duy trì bằng cách giải lại bài.</p>
+</div>
+
+<h3 id="s6-12">6.12 Tổng hợp: điểm chung của các mô hình thành công</h3>
+<table>
+<thead><tr><th style="width:24%">Nguyên tắc chung</th><th style="width:36%">Xuất hiện ở</th><th>Cơ sở nghiên cứu</th></tr></thead>
+<tbody>
+<tr><td>Vẽ bản đồ trước khi học</td><td>Siêu học (Ultralearning), Phân rã (DiSSS, Kaufman)</td><td>Lược đồ (Tse và cs., 2007); tổ chức tiên hành (Ausubel, 1960)</td></tr>
+<tr><td>Chọn lọc 80/20</td><td>DiSSS, Blind 75, Grind 75</td><td>Giới hạn trí nhớ làm việc; ưu tiên kiến thức tạo nhiều chuyển giao</td></tr>
+<tr><td>Luyện trực tiếp trên nhiệm vụ mục tiêu</td><td>Tính trực tiếp, mô phỏng y khoa, thi ảo</td><td>Xử lý phù hợp chuyển giao; giới hạn của chuyển giao xa</td></tr>
+<tr><td>Truy xuất kèm phản hồi</td><td>Tất cả các mô hình; upsolving</td><td>Hiệu ứng kiểm tra (mức A)</td></tr>
+<tr><td>Giãn cách</td><td>Pimsleur, Anki/FSRS, phần Ghi nhớ của Ultralearning</td><td>Hiệu ứng giãn cách (mức A)</td></tr>
+<tr><td>Cô lập điểm yếu</td><td>Drill, luyện tập từng phần, bài tập chiến thuật cờ</td><td>Luyện tập có chủ đích; mô hình 4C/ID</td></tr>
+<tr><td>Tiêu chí thành thạo</td><td>Học đến thành thạo, học bằng mô phỏng trong y khoa</td><td>Kulik và cs. (1990); McGaghie và cs. (2011)</td></tr>
+<tr><td>Cam kết và áp lực vừa phải</td><td>Stakes (DiSSS), lịch mock</td><td>Ý định thực hiện; Smith và cs. (2016)</td></tr>
+<tr><td>Hiểu để giải thích được</td><td>Trực giác (Ultralearning), Feynman</td><td>Tự giải thích; học bằng cách dạy</td></tr>
+</tbody></table>
+
+<!-- ===================== 7 ===================== -->
+<h2 id="s7" class="newpage">7. Niềm tin và phương pháp thiếu bằng chứng cần tránh</h2>
+<table>
+<thead><tr><th style="width:26%">Niềm tin hoặc phương pháp</th><th style="width:40%">Thực tế nghiên cứu</th><th>Hệ quả khi học DSA</th></tr></thead>
+<tbody>
+<tr><td><span class="badge D">D</span> Học theo “phong cách” (nhìn, nghe, vận động)</td><td>Không có bằng chứng rằng dạy khớp với phong cách học giúp học tốt hơn (Pashler và cs., 2008)</td><td>Mọi người đều hưởng lợi từ việc kết hợp hình, lời và thực hành</td></tr>
+<tr><td><span class="badge D">D</span> Đọc lại, tô đậm, tóm tắt làm chiến lược chính</td><td>Tiện ích thấp (Dunlosky và cs., 2013)</td><td>Thay bằng tự viết lại code và tự giải thích</td></tr>
+<tr><td><span class="badge D">D</span> Xem video hoặc lời giải mẫu ngay khi gặp bài mới</td><td>Tạo cảm giác trôi chảy, bỏ mất lợi ích tạo sinh và lỗi dự đoán</td><td>Thử trước, xem gợi ý theo cấp độ, lời giải để cuối cùng</td></tr>
+<tr><td><span class="badge D">D</span> Học dồn, thức trắng</td><td>Hiệu quả rất ngắn hạn, quên nhanh; thiếu ngủ làm hỏng khả năng mã hóa (Yoo và cs., 2007)</td><td>Ngủ đủ là một phần của lộ trình</td></tr>
+<tr><td><span class="badge C">C</span> “Giải càng nhiều bài càng giỏi”</td><td>Khối lượng không đi kèm phản tư, đa dạng và giãn cách thì chuyển giao kém; luyện tập chỉ giải thích một phần chênh lệch thành tích (Macnamara và cs., 2014)</td><td>Ít bài nhưng chọn kỹ, học sâu, ôn đúng lịch</td></tr>
+<tr><td><span class="badge D">D</span> “Quy tắc 10.000 giờ”</td><td>Là sự phổ biến hóa sai nghiên cứu của Ericsson</td><td>Thiết kế luyện tập quan trọng hơn tổng số giờ</td></tr>
+<tr><td><span class="badge D">D</span> Ứng dụng “luyện não” để tăng trí thông minh</td><td>Không có chuyển giao xa (Simons và cs., 2016; Sala &amp; Gobet, 2017)</td><td>Thời gian đó nên dùng để luyện trực tiếp DSA</td></tr>
+<tr><td><span class="badge D">D</span> Đa nhiệm khi học</td><td>Chi phí chuyển đổi nhiệm vụ; thông báo điện thoại làm giảm chú ý (Stothart và cs., 2015)</td><td>Học theo block đơn nhiệm, điện thoại để ngoài phòng</td></tr>
+<tr><td><span class="badge D">D</span> “Não trái, não phải”, “chỉ dùng 10% bộ não”</td><td>Các huyền thoại thần kinh phổ biến (Howard-Jones, 2014)</td><td>Bỏ qua</td></tr>
+<tr><td><span class="badge D">D</span> Thuốc “tăng trí lực”, sóng binaural</td><td>Bằng chứng yếu hoặc không nhất quán, có rủi ro sức khỏe</td><td>Không dùng; ưu tiên ngủ, vận động, nghỉ</td></tr>
+<tr><td><span class="badge C">C</span> Học thuộc nguyên văn code lời giải</td><td>Giá trị nằm ở “kế hoạch” và bất biến, không nằm ở chuỗi ký tự (Soloway &amp; Ehrlich, 1984)</td><td>Ghi nhớ template kèm lý do; kiểm tra bằng câu hỏi “nếu thay đổi điều kiện X thì sao?”</td></tr>
+</tbody></table>
+
+<!-- ===================== 8 ===================== -->
+<h2 id="s8" class="newpage">8. Bảng tổng hợp đánh giá phương pháp</h2>
+<p>Các cột K1–K4 cho biết mức đóng góp của phương pháp vào từng năng lực mục tiêu: <span class="dots3">●●●</span> mạnh, <span class="dots3">●●</span> trung bình, <span class="dots3">●</span> ít. Cột “Ưu tiên” cho biết vai trò của phương pháp trong lộ trình 7 ngày.</p>
+<table class="compact">
+<thead><tr><th style="width:21%">Phương pháp</th><th class="c">Bằng chứng</th><th>Hiệu ứng điển hình</th><th class="c">Chi phí thời gian</th><th class="c">K1 Hiểu</th><th class="c">K2 Nhớ</th><th class="c">K3 Nhận diện</th><th class="c">K4 Vận dụng</th><th>Ưu tiên</th></tr></thead>
+<tbody>
+<tr><td>Luyện truy xuất</td><td class="c"><span class="badge A">A</span></td><td>g 0,50–0,61</td><td class="c">Thấp</td><td class="c dots3">●●</td><td class="c dots3">●●●</td><td class="c dots3">●●</td><td class="c dots3">●●●</td><td><b>Cốt lõi</b></td></tr>
+<tr><td>Giãn cách</td><td class="c"><span class="badge A">A</span></td><td>g ≈ 0,74*</td><td class="c">Thấp</td><td class="c dots3">●</td><td class="c dots3">●●●</td><td class="c dots3">●●</td><td class="c dots3">●●</td><td><b>Cốt lõi</b></td></tr>
+<tr><td>Học lại liên tiếp</td><td class="c"><span class="badge A">A</span></td><td>Rất lớn, tiết kiệm thời gian</td><td class="c">Thấp–TB</td><td class="c dots3">●●</td><td class="c dots3">●●●</td><td class="c dots3">●●</td><td class="c dots3">●●●</td><td><b>Cốt lõi</b></td></tr>
+<tr><td>Học đan xen</td><td class="c"><span class="badge AB">A/B</span></td><td>g ≈ 0,42</td><td class="c">Thấp</td><td class="c dots3">●</td><td class="c dots3">●●</td><td class="c dots3">●●●</td><td class="c dots3">●●●</td><td><b>Cốt lõi</b> (từ ngày 2)</td></tr>
+<tr><td>Ví dụ mẫu và giảm dần hỗ trợ</td><td class="c"><span class="badge A">A</span></td><td>g ≈ 0,48</td><td class="c">Thấp</td><td class="c dots3">●●●</td><td class="c dots3">●●</td><td class="c dots3">●</td><td class="c dots3">●●</td><td><b>Cốt lõi</b> (dạng mới)</td></tr>
+<tr><td>Nhãn mục tiêu con</td><td class="c"><span class="badge B">B</span></td><td>Tăng chuyển giao</td><td class="c">Thấp</td><td class="c dots3">●●</td><td class="c dots3">●●</td><td class="c dots3">●</td><td class="c dots3">●●</td><td>Cao</td></tr>
+<tr><td>Tự giải thích</td><td class="c"><span class="badge A">A</span></td><td>g ≈ 0,55</td><td class="c">TB</td><td class="c dots3">●●●</td><td class="c dots3">●</td><td class="c dots3">●●</td><td class="c dots3">●●●</td><td><b>Cốt lõi</b></td></tr>
+<tr><td>Thử trước, thất bại có ích</td><td class="c"><span class="badge B">B</span></td><td>g ≈ 0,36</td><td class="c">TB</td><td class="c dots3">●●●</td><td class="c dots3">●</td><td class="c dots3">●●</td><td class="c dots3">●●●</td><td>Cao (có giới hạn thời gian)</td></tr>
+<tr><td>So sánh tình huống</td><td class="c"><span class="badge AB">A/B</span></td><td>d ≈ 0,50</td><td class="c">Thấp</td><td class="c dots3">●●</td><td class="c dots3">●</td><td class="c dots3">●●●</td><td class="c dots3">●●●</td><td><b>Cốt lõi</b> (bộ ba bài)</td></tr>
+<tr><td>Trực quan hóa có tương tác</td><td class="c"><span class="badge B">B</span></td><td>Phụ thuộc mức tham gia</td><td class="c">TB</td><td class="c dots3">●●●</td><td class="c dots3">●</td><td class="c dots3">●</td><td class="c dots3">●</td><td>Cao (cấu trúc dữ liệu mới)</td></tr>
+<tr><td>Quản lý tải, 4C/ID</td><td class="c"><span class="badge AB">A/B</span></td><td>Khung thiết kế</td><td class="c">—</td><td class="c dots3">●●</td><td class="c dots3">●●</td><td class="c dots3">●</td><td class="c dots3">●●</td><td>Khung tổng thể</td></tr>
+<tr><td>Luyện tập có chủ đích, thành thạo</td><td class="c"><span class="badge AB">A/B</span></td><td>ES ≈ 0,52</td><td class="c">Cao</td><td class="c dots3">●</td><td class="c dots3">●●●</td><td class="c dots3">●●</td><td class="c dots3">●●●</td><td><b>Cốt lõi</b></td></tr>
+<tr><td>Hiệu chỉnh siêu nhận thức</td><td class="c"><span class="badge B">B</span></td><td>Giảm ảo tưởng năng lực</td><td class="c">Thấp</td><td class="c dots3">●</td><td class="c dots3">●</td><td class="c dots3">●</td><td class="c dots3">●●</td><td>Cao</td></tr>
+<tr><td>Giao thức giải bài tường minh</td><td class="c"><span class="badge B">B</span></td><td>Tăng năng suất</td><td class="c">Thấp</td><td class="c dots3">●</td><td class="c dots3">●</td><td class="c dots3">●●</td><td class="c dots3">●●●</td><td><b>Cốt lõi</b></td></tr>
+<tr><td>Dạy lại, Feynman</td><td class="c"><span class="badge B">B</span></td><td>Lợi ích ở kiểm tra trễ</td><td class="c">TB</td><td class="c dots3">●●●</td><td class="c dots3">●●</td><td class="c dots3">●</td><td class="c dots3">●</td><td>Cao (cuối ngày)</td></tr>
+<tr><td>Luyện phân loại dạng</td><td class="c"><span class="badge B">B</span></td><td>Tăng phân loại theo cấu trúc sâu</td><td class="c">Thấp</td><td class="c dots3">●</td><td class="c dots3">●</td><td class="c dots3">●●●</td><td class="c dots3">●●</td><td>Cao (từ ngày 2)</td></tr>
+<tr><td>Đọc trước viết, bài Parsons</td><td class="c"><span class="badge B">B</span></td><td>Tương đương viết code, nhanh hơn</td><td class="c">Thấp</td><td class="c dots3">●●</td><td class="c dots3">●●</td><td class="c dots3">●</td><td class="c dots3">●</td><td>Trung bình (khởi động)</td></tr>
+<tr><td>Ngủ đủ, ngủ trưa</td><td class="c"><span class="badge A">A</span></td><td>Điều kiện nền</td><td class="c">—</td><td class="c dots3">●●</td><td class="c dots3">●●●</td><td class="c dots3">●●</td><td class="c dots3">●●</td><td><b>Bắt buộc</b></td></tr>
+<tr><td>Nghỉ ngắn, vận động</td><td class="c"><span class="badge B">B</span></td><td>Tăng củng cố</td><td class="c">Thấp</td><td class="c dots3">●</td><td class="c dots3">●●</td><td class="c dots3">●</td><td class="c dots3">●</td><td>Cao</td></tr>
+<tr><td>Ý định thực hiện</td><td class="c"><span class="badge A">A</span></td><td>d ≈ 0,65</td><td class="c">Rất thấp</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td>Duy trì kỷ luật</td></tr>
+<tr><td>AI có rào chắn</td><td class="c"><span class="badge B">B</span></td><td>Không rào chắn: −17%</td><td class="c">Thấp</td><td class="c dots3">●●</td><td class="c dots3">●</td><td class="c dots3">●</td><td class="c dots3">●●</td><td>Có quy tắc</td></tr>
+</tbody></table>
+<p class="small">* Hiệu ứng của truy xuất giãn cách so với truy xuất dồn (Latimier và cs., 2021; số liệu đối chiếu qua nguồn thứ cấp).</p>
+
+<!-- ===================== 9 ===================== -->
+<h2 id="s9" class="newpage">9. Kết luận: 13 nguyên lý thiết kế lộ trình DSA 7 ngày</h2>
+<p>Mười ba nguyên lý dưới đây là cầu nối giữa nghiên cứu và lộ trình. Tài liệu 1.2 chuyển mỗi nguyên lý thành quy trình, lịch và biểu mẫu cụ thể.</p>
+<table>
+<thead><tr><th style="width:4%">#</th><th style="width:30%">Nguyên lý</th><th style="width:26%">Căn cứ</th><th>Áp dụng</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>Lược đồ trước, chi tiết sau</b></td><td>Tse và cs. (2007); Ausubel (1960); siêu học</td><td>Bản đồ toàn cảnh DSA ngày 1; mọi dạng mới gắn vào một nút cũ</td></tr>
+<tr><td>2</td><td><b>Ôn tập mặc định là truy xuất</b></td><td>Hiệu ứng kiểm tra (mức A)</td><td>Viết lại từ trang trắng, giải lại bài, giải thích bằng lời</td></tr>
+<tr><td>3</td><td><b>Mỗi chủ đề được gặp ít nhất 3 lần, cách nhau</b></td><td>Giãn cách; học lại liên tiếp</td><td>D+1, D+3, D+6, rồi ôn tiếp sau khóa</td></tr>
+<tr><td>4</td><td><b>Hỗ trợ giảm dần theo trình độ</b></td><td>Ví dụ mẫu; đảo ngược chuyên môn; thất bại có ích</td><td>Ví dụ mẫu, rồi thử trước có giới hạn, rồi tự giải hoàn toàn</td></tr>
+<tr><td>5</td><td><b>Học theo bộ ba bài và so sánh tường minh</b></td><td>Mã hóa loại suy; ví dụ gần trúng</td><td>Nguyên mẫu, đồng cấu, phân biệt (và bài kết hợp)</td></tr>
+<tr><td>6</td><td><b>Luyện nhận diện dạng như một kỹ năng riêng</b></td><td>Học đan xen; nghiên cứu chuyên gia và người mới</td><td>Bộ bài trộn không nhãn; bài tập nhận diện dạng trong 60 giây</td></tr>
+<tr><td>7</td><td><b>Hiểu bản chất qua 4 câu hỏi</b></td><td>Tự giải thích</td><td>Bất biến, tính đúng đắn, độ phức tạp, điều kiện hỏng</td></tr>
+<tr><td>8</td><td><b>Tự động hóa template để giải phóng trí nhớ làm việc</b></td><td>Tải nhận thức; ACT-R; luyện tập từng phần</td><td>Drill template đến mức viết đúng trong 3–5 phút</td></tr>
+<tr><td>9</td><td><b>Biến lỗi thành dữ liệu</b></td><td>Lỗi dự đoán; hiệu ứng siêu sửa sai</td><td>Dự đoán trước, ghi độ tự tin, sổ lỗi, giải lại</td></tr>
+<tr><td>10</td><td><b>Giao thức giải bài có điểm kiểm soát</b></td><td>Pólya; Schoenfeld; Loksa và cs. (2016)</td><td>Khung UMPIRE mở rộng; tự kiểm tra mỗi 10 phút; thang gợi ý</td></tr>
+<tr><td>11</td><td><b>Bảo vệ nền tảng sinh học</b></td><td>Giấc ngủ; nghỉ khi thức; vận động</td><td>Ngủ 7,5–9 giờ; nghỉ không màn hình; vận động 20–30 phút</td></tr>
+<tr><td>12</td><td><b>Đo bằng hành vi, không bằng cảm giác</b></td><td>Ảo tưởng năng lực; đánh giá trễ</td><td>Bài chưa gặp, có giới hạn thời gian, chấm vào hôm sau</td></tr>
+<tr><td>13</td><td><b>AI là gia sư gợi ý, không phải người giải hộ</b></td><td>Bastani và cs. (2025); Prather và cs. (2024)</td><td>Gợi ý theo cấp; không xin lời giải trước khi tự thử đủ thời gian</td></tr>
+</tbody></table>
+
+<div class="box warn"><span class="bt">Giới hạn và kỳ vọng thực tế của lộ trình 7 ngày</span>
+<div class="grid2">
+<div><b>Có thể đạt được</b> (khi đã biết lập trình cơ bản và có 55–63 giờ học chất lượng):
+<ul><li>Lược đồ của 15–20 dạng bài cốt lõi, có hiểu bản chất</li><li>Nhận diện dạng với bài chưa gặp ở mức tốt</li><li>Giải được phần lớn bài Medium phổ biến</li><li>Giải được một phần bài Hard mở đầu (loại kết hợp 2 kỹ thuật quen thuộc)</li></ul></div>
+<div><b>Chưa thể đạt được trong 7 ngày</b>:
+<ul><li>Mức tự động hóa như chuyên gia</li><li>Các chủ đề chuyên sâu: segment tree, luồng cực đại, thuật toán chuỗi nâng cao, hình học tính toán</li><li>Ghi nhớ bền lâu nếu không ôn sau khóa (bắt buộc ôn vào khoảng ngày 10, 14, 21, 30)</li></ul></div>
+</div>
+<p><b>Điều kiện tiên quyết:</b> viết được chương trình cơ bản bằng một ngôn ngữ (biến, vòng lặp, hàm, mảng, chuỗi, đệ quy đơn giản). Nếu chưa có nền này, cần thêm 3–5 ngày học lập trình cơ bản trước khi bắt đầu.</p></div>
+
+<!-- ===================== 10 ===================== -->
+<h2 id="s10" class="newpage">10. Tài liệu tham khảo</h2>
+<div class="refs">
+<h4>A. Phân tích tổng hợp và tổng quan hệ thống</h4>
+<p>Adesope, O. O., Trevisan, D. A., &amp; Sundararajan, N. (2017). Rethinking the use of tests: A meta-analysis of practice testing. <i>Review of Educational Research, 87</i>(3), 659–701.</p>
+<p>Alfieri, L., Nokes-Malach, T. J., &amp; Schunn, C. D. (2013). Learning through case comparisons: A meta-analytic review. <i>Educational Psychologist, 48</i>(2), 87–113.</p>
+<p>Barbieri, C. A., Miller-Cotto, D., Clerjuste, S. N., &amp; Chawla, K. (2023). A meta-analysis of the worked examples effect on mathematics performance. <i>Educational Psychology Review, 35</i>, Article 11. https://doi.org/10.1007/s10648-023-09745-1</p>
+<p>Barnett, S. M., &amp; Ceci, S. J. (2002). When and where do we apply what we learn? A taxonomy for far transfer. <i>Psychological Bulletin, 128</i>(4), 612–637.</p>
+<p>Bisra, K., Liu, Q., Nesbit, J. C., Salimi, F., &amp; Winne, P. H. (2018). Inducing self-explanation: A meta-analysis. <i>Educational Psychology Review, 30</i>, 703–725.</p>
+<p>Brunmair, M., &amp; Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators. <i>Psychological Bulletin, 145</i>(11), 1029–1052.</p>
+<p>Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., &amp; Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. <i>Psychological Bulletin, 132</i>(3), 354–380.</p>
+<p>Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., &amp; Willingham, D. T. (2013). Improving students’ learning with effective learning techniques. <i>Psychological Science in the Public Interest, 14</i>(1), 4–58.</p>
+<p>Gollwitzer, P. M., &amp; Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. <i>Advances in Experimental Social Psychology, 38</i>, 69–119.</p>
+<p>Hundhausen, C. D., Douglas, S. A., &amp; Stasko, J. T. (2002). A meta-study of algorithm visualization effectiveness. <i>Journal of Visual Languages &amp; Computing, 13</i>(3), 259–290.</p>
+<p>Kulik, C.-L. C., Kulik, J. A., &amp; Bangert-Drowns, R. L. (1990). Effectiveness of mastery learning programs: A meta-analysis. <i>Review of Educational Research, 60</i>(2), 265–299.</p>
+<p>Latimier, A., Peyre, H., &amp; Ramus, F. (2021). A meta-analytic review of the benefit of spacing out retrieval practice episodes on retention. <i>Educational Psychology Review, 33</i>.</p>
+<p>Macnamara, B. N., Hambrick, D. Z., &amp; Oswald, F. L. (2014). Deliberate practice and performance in music, games, sports, education, and professions: A meta-analysis. <i>Psychological Science, 25</i>(8), 1608–1618.</p>
+<p>McGaghie, W. C., Issenberg, S. B., Cohen, E. R., Barsuk, J. H., &amp; Wayne, D. B. (2011). Does simulation-based medical education with deliberate practice yield better results than traditional clinical education? A meta-analytic comparative review of the evidence. <i>Academic Medicine, 86</i>(6), 706–711.</p>
+<p>Pan, S. C., &amp; Rickard, T. C. (2018). Transfer of test-enhanced learning: Meta-analytic review and synthesis. <i>Psychological Bulletin, 144</i>(7), 710–756.</p>
+<p>Pashler, H., McDaniel, M., Rohrer, D., &amp; Bjork, R. (2008). Learning styles: Concepts and evidence. <i>Psychological Science in the Public Interest, 9</i>(3), 105–119.</p>
+<p>Roig, M., Nordbrandt, S., Geertsen, S. S., &amp; Nielsen, J. B. (2013). The effects of cardiovascular exercise on human memory: A review with meta-analysis. <i>Neuroscience &amp; Biobehavioral Reviews, 37</i>(8), 1645–1666.</p>
+<p>Rowland, C. A. (2014). The effect of testing versus restudy on retention: A meta-analytic review of the testing effect. <i>Psychological Bulletin, 140</i>(6), 1432–1463.</p>
+<p>Sala, G., &amp; Gobet, F. (2017). Does far transfer exist? Negative evidence from chess, music, and working memory training. <i>Current Directions in Psychological Science, 26</i>(6), 515–520.</p>
+<p>Simons, D. J., Boot, W. R., Charness, N., Gathercole, S. E., Chabris, C. F., Hambrick, D. Z., &amp; Stine-Morrow, E. A. L. (2016). Do “brain-training” programs work? <i>Psychological Science in the Public Interest, 17</i>(3), 103–186.</p>
+<p>Sinha, T., &amp; Kapur, M. (2021). When problem solving followed by instruction works: Evidence for productive failure. <i>Review of Educational Research, 91</i>(5), 761–798. https://doi.org/10.3102/00346543211019105</p>
+<p>Sio, U. N., &amp; Ormerod, T. C. (2009). Does incubation enhance problem solving? A meta-analytic review. <i>Psychological Bulletin, 135</i>(1), 94–120.</p>
+<p>VanLehn, K. (2011). The relative effectiveness of human tutoring, intelligent tutoring systems, and other tutoring systems. <i>Educational Psychologist, 46</i>(4), 197–221.</p>
+<p>Yang, C., Luo, L., Vadillo, M. A., Yu, R., &amp; Shanks, D. R. (2021). Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review. <i>Psychological Bulletin, 147</i>(4), 399–435. https://doi.org/10.1037/bul0000309</p>
+
+<h4>B. Khoa học thần kinh</h4>
+<p>Arnsten, A. F. T. (2009). Stress signalling pathways that impair prefrontal cortex structure and function. <i>Nature Reviews Neuroscience, 10</i>(6), 410–422.</p>
+<p>Bengtsson, S. L., Nagy, Z., Skare, S., Forsman, L., Forssberg, H., &amp; Ullén, F. (2005). Extensive piano practicing has regionally specific effects on white matter development. <i>Nature Neuroscience, 8</i>(9), 1148–1150.</p>
+<p>Bönstrup, M., Iturrate, I., Thompson, R., Cruciani, G., Censor, N., &amp; Cohen, L. G. (2019). A rapid form of offline consolidation in skill learning. <i>Current Biology, 29</i>(8), 1346–1351.</p>
+<p>Borota, D., Murray, E., Keceli, G., Chang, A., Watabe, J. M., Ly, M., Toscano, J. P., &amp; Yassa, M. A. (2014). Post-study caffeine administration enhances memory consolidation in humans. <i>Nature Neuroscience, 17</i>(2), 201–203.</p>
+<p>Buch, E. R., Claudino, L., Quentin, R., Bönstrup, M., &amp; Cohen, L. G. (2021). Consolidation of human skill linked to waking hippocampo-neocortical replay. <i>Cell Reports, 35</i>(10), 109193. https://doi.org/10.1016/j.celrep.2021.109193</p>
+<p>Cotman, C. W., &amp; Berchtold, N. C. (2002). Exercise: A behavioral intervention to enhance brain health and plasticity. <i>Trends in Neurosciences, 25</i>(6), 295–301.</p>
+<p>Diekelmann, S., &amp; Born, J. (2010). The memory function of sleep. <i>Nature Reviews Neuroscience, 11</i>(2), 114–126.</p>
+<p>Drake, C., Roehrs, T., Shambroom, J., &amp; Roth, T. (2013). Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. <i>Journal of Clinical Sleep Medicine, 9</i>(11), 1195–1200.</p>
+<p>Erickson, K. I., Voss, M. W., Prakash, R. S., et al. (2011). Exercise training increases size of hippocampus and improves memory. <i>PNAS, 108</i>(7), 3017–3022.</p>
+<p>Graybiel, A. M. (1998). The basal ganglia and chunking of action repertoires. <i>Neurobiology of Learning and Memory, 70</i>(1–2), 119–136.</p>
+<p>Gruber, M. J., Gelman, B. D., &amp; Ranganath, C. (2014). States of curiosity modulate hippocampus-dependent learning via the dopaminergic circuit. <i>Neuron, 84</i>(2), 486–496.</p>
+<p>Howard-Jones, P. A. (2014). Neuroscience and education: Myths and messages. <i>Nature Reviews Neuroscience, 15</i>(12), 817–824.</p>
+<p>Kramár, E. A., Babayan, A. H., Gavin, C. F., et al. (2012). Synaptic evidence for the efficacy of spaced learning. <i>PNAS, 109</i>(13), 5121–5126.</p>
+<p>Lahl, O., Wispel, C., Willigens, B., &amp; Pietrowsky, R. (2008). An ultra short episode of sleep is sufficient to promote declarative memory performance. <i>Journal of Sleep Research, 17</i>(1), 3–10.</p>
+<p>Lupien, S. J., Maheu, F., Tu, M., Fiocco, A., &amp; Schramek, T. E. (2007). The effects of stress and stress hormones on human cognition. <i>Brain and Cognition, 65</i>(3), 209–237.</p>
+<p>Mednick, S., Nakayama, K., &amp; Stickgold, R. (2003). Sleep-dependent learning: A nap is as good as a night. <i>Nature Neuroscience, 6</i>(7), 697–698.</p>
+<p>Nader, K., Schafe, G. E., &amp; LeDoux, J. E. (2000). Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval. <i>Nature, 406</i>, 722–726.</p>
+<p>Schultz, W., Dayan, P., &amp; Montague, P. R. (1997). A neural substrate of prediction and reward. <i>Science, 275</i>(5306), 1593–1599.</p>
+<p>Smolen, P., Zhang, Y., &amp; Byrne, J. H. (2016). The right time to learn: Mechanisms and optimization of spaced learning. <i>Nature Reviews Neuroscience, 17</i>(2), 77–88.</p>
+<p>Tse, D., Langston, R. F., Kakeyama, M., Bethus, I., Spooner, P. A., Wood, E. R., Witter, M. P., &amp; Morris, R. G. M. (2007). Schemas and memory consolidation. <i>Science, 316</i>(5821), 76–82.</p>
+<p>van Dongen, E. V., Kersten, I. H. P., Wagner, I. C., Morris, R. G. M., &amp; Fernández, G. (2016). Physical exercise performed four hours after learning improves memory retention and increases hippocampal pattern similarity during retrieval. <i>Current Biology, 26</i>(13), 1722–1727.</p>
+<p>van Kesteren, M. T. R., Ruiter, D. J., Fernández, G., &amp; Henson, R. N. (2012). How schema and novelty augment memory formation. <i>Trends in Neurosciences, 35</i>(4), 211–219.</p>
+<p>Wagner, U., Gais, S., Haider, H., Verleger, R., &amp; Born, J. (2004). Sleep inspires insight. <i>Nature, 427</i>, 352–355.</p>
+<p>Walker, M. P., Brakefield, T., Morgan, A., Hobson, J. A., &amp; Stickgold, R. (2002). Practice with sleep makes perfect: Sleep-dependent motor skill learning. <i>Neuron, 35</i>(1), 205–211.</p>
+<p>Wilson, M. A., &amp; McNaughton, B. L. (1994). Reactivation of hippocampal ensemble memories during sleep. <i>Science, 265</i>(5172), 676–679.</p>
+<p>Winter, B., Breitenstein, C., Mooren, F. C., et al. (2007). High impact running improves learning. <i>Neurobiology of Learning and Memory, 87</i>(4), 597–609.</p>
+<p>Yoo, S.-S., Hu, P. T., Gujar, N., Jolesz, F. A., &amp; Walker, M. P. (2007). A deficit in the ability to form new human memories without sleep. <i>Nature Neuroscience, 10</i>(3), 385–392.</p>
+
+<h4>C. Khoa học nhận thức và tâm lý học giáo dục</h4>
+<p>Anderson, J. R. (1982). Acquisition of cognitive skill. <i>Psychological Review, 89</i>(4), 369–406.</p>
+<p>Anderson, J. R., Corbett, A. T., Koedinger, K. R., &amp; Pelletier, R. (1995). Cognitive tutors: Lessons learned. <i>Journal of the Learning Sciences, 4</i>(2), 167–207.</p>
+<p>Ausubel, D. P. (1960). The use of advance organizers in the learning and retention of meaningful verbal material. <i>Journal of Educational Psychology, 51</i>(5), 267–272.</p>
+<p>Biwer, F., Wiradhany, W., oude Egbrink, M. G. A., &amp; de Bruin, A. B. H. (2023). Understanding effort regulation: Comparing ‘Pomodoro’ breaks and self-regulated breaks. <i>British Journal of Educational Psychology, 93</i>.</p>
+<p>Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. In J. Metcalfe &amp; A. Shimamura (Eds.), <i>Metacognition: Knowing about knowing</i> (pp. 185–205). MIT Press.</p>
+<p>Bjork, R. A., &amp; Bjork, E. L. (1992). A new theory of disuse and an old theory of stimulus fluctuation. In A. Healy, S. Kosslyn, &amp; R. Shiffrin (Eds.), <i>From learning processes to cognitive processes</i> (Vol. 2, pp. 35–67). Erlbaum.</p>
+<p>Bjork, R. A., Dunlosky, J., &amp; Kornell, N. (2013). Self-regulated learning: Beliefs, techniques, and illusions. <i>Annual Review of Psychology, 64</i>, 417–444.</p>
+<p>Bloom, B. S. (1984). The 2 sigma problem: The search for methods of group instruction as effective as one-to-one tutoring. <i>Educational Researcher, 13</i>(6), 4–16.</p>
+<p>Butler, A. C., &amp; Roediger, H. L. (2008). Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing. <i>Memory &amp; Cognition, 36</i>(3), 604–616.</p>
+<p>Butterfield, B., &amp; Metcalfe, J. (2001). Errors committed with high confidence are hypercorrected. <i>Journal of Experimental Psychology: Learning, Memory, and Cognition, 27</i>(6), 1491–1494.</p>
+<p>Carvalho, P. F., &amp; Goldstone, R. L. (2014). Putting category learning in order: Category structure and temporal arrangement affect the benefit of interleaved over blocked study. <i>Memory &amp; Cognition, 42</i>(3), 481–495.</p>
+<p>Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., &amp; Pashler, H. (2008). Spacing effects in learning: A temporal ridgeline of optimal retention. <i>Psychological Science, 19</i>(11), 1095–1102.</p>
+<p>Charness, N., Tuffiash, M., Krampe, R., Reingold, E., &amp; Vasyukova, E. (2005). The role of deliberate practice in chess expertise. <i>Applied Cognitive Psychology, 19</i>(2), 151–165.</p>
+<p>Chase, W. G., &amp; Simon, H. A. (1973). Perception in chess. <i>Cognitive Psychology, 4</i>(1), 55–81.</p>
+<p>Chi, M. T. H., Bassok, M., Lewis, M. W., Reimann, P., &amp; Glaser, R. (1989). Self-explanations: How students study and use examples in learning to solve problems. <i>Cognitive Science, 13</i>(2), 145–182.</p>
+<p>Chi, M. T. H., Feltovich, P. J., &amp; Glaser, R. (1981). Categorization and representation of physics problems by experts and novices. <i>Cognitive Science, 5</i>(2), 121–152.</p>
+<p>Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. <i>Behavioral and Brain Sciences, 24</i>(1), 87–114.</p>
+<p>Dewar, M., Alber, J., Butler, C., Cowan, N., &amp; Della Sala, S. (2012). Brief wakeful resting boosts new memories over the long term. <i>Psychological Science, 23</i>(9), 955–960.</p>
+<p>Ericsson, K. A., Krampe, R. T., &amp; Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. <i>Psychological Review, 100</i>(3), 363–406.</p>
+<p>Fiorella, L., &amp; Mayer, R. E. (2013). The relative benefits of learning by teaching and teaching expectancy. <i>Contemporary Educational Psychology, 38</i>(4), 281–288.</p>
+<p>Fitts, P. M., &amp; Posner, M. I. (1967). <i>Human performance</i>. Brooks/Cole.</p>
+<p>Gentner, D., Loewenstein, J., &amp; Thompson, L. (2003). Learning and transfer: A general role for analogical encoding. <i>Journal of Educational Psychology, 95</i>(2), 393–408.</p>
+<p>Gick, M. L., &amp; Holyoak, K. J. (1980). Analogical problem solving. <i>Cognitive Psychology, 12</i>(3), 306–355.</p>
+<p>Gick, M. L., &amp; Holyoak, K. J. (1983). Schema induction and analogical transfer. <i>Cognitive Psychology, 15</i>(1), 1–38.</p>
+<p>Gobet, F., &amp; Simon, H. A. (1996). Templates in chess memory: A mechanism for recalling several boards. <i>Cognitive Psychology, 31</i>(1), 1–40.</p>
+<p>Kalyuga, S., Ayres, P., Chandler, P., &amp; Sweller, J. (2003). The expertise reversal effect. <i>Educational Psychologist, 38</i>(1), 23–31.</p>
+<p>Kapur, M. (2008). Productive failure. <i>Cognition and Instruction, 26</i>(3), 379–424.</p>
+<p>Kapur, M. (2016). Examining productive failure, productive success, unproductive failure, and unproductive success in learning. <i>Educational Psychologist, 51</i>(2), 289–299.</p>
+<p>Karpicke, J. D., &amp; Aue, W. R. (2015). The testing effect is alive and well with complex materials. <i>Educational Psychology Review, 27</i>(2), 317–326.</p>
+<p>Karpicke, J. D., &amp; Blunt, J. R. (2011). Retrieval practice produces more learning than elaborative studying with concept mapping. <i>Science, 331</i>(6018), 772–775.</p>
+<p>Kirschner, P. A., Sweller, J., &amp; Clark, R. E. (2006). Why minimal guidance during instruction does not work. <i>Educational Psychologist, 41</i>(2), 75–86.</p>
+<p>Koriat, A., &amp; Bjork, R. A. (2005). Illusions of competence in monitoring one’s knowledge during study. <i>Journal of Experimental Psychology: Learning, Memory, and Cognition, 31</i>(2), 187–194.</p>
+<p>Kornell, N., &amp; Bjork, R. A. (2008). Learning concepts and categories: Is spacing the “enemy of induction”? <i>Psychological Science, 19</i>(6), 585–592.</p>
+<p>Kornell, N., Hays, M. J., &amp; Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. <i>Journal of Experimental Psychology: Learning, Memory, and Cognition, 35</i>(4), 989–998.</p>
+<p>Mayer, R. E. (2009). <i>Multimedia learning</i> (2nd ed.). Cambridge University Press.</p>
+<p>McGaghie, W. C., Issenberg, S. B., Barsuk, J. H., &amp; Wayne, D. B. (2014). A critical review of simulation-based mastery learning with translational outcomes. <i>Medical Education, 48</i>(4), 375–385.</p>
+<p>Metcalfe, J. (2017). Learning from errors. <i>Annual Review of Psychology, 68</i>, 465–489.</p>
+<p>Miller, G. A. (1956). The magical number seven, plus or minus two. <i>Psychological Review, 63</i>(2), 81–97.</p>
+<p>Monsell, S. (2003). Task switching. <i>Trends in Cognitive Sciences, 7</i>(3), 134–140.</p>
+<p>Nelson, T. O., &amp; Dunlosky, J. (1991). When people’s judgments of learning (JOLs) are extremely accurate at predicting subsequent recall: The “delayed-JOL effect.” <i>Psychological Science, 2</i>(4), 267–270.</p>
+<p>Nestojko, J. F., Bui, D. C., Kornell, N., &amp; Bjork, E. L. (2014). Expecting to teach enhances learning and organization of knowledge in free recall of text passages. <i>Memory &amp; Cognition, 42</i>(7), 1038–1048.</p>
+<p>Paivio, A. (1986). <i>Mental representations: A dual coding approach</i>. Oxford University Press.</p>
+<p>Pólya, G. (1945). <i>How to solve it</i>. Princeton University Press.</p>
+<p>Quilici, J. L., &amp; Mayer, R. E. (1996). Role of examples in how students learn to categorize statistics word problems. <i>Journal of Educational Psychology, 88</i>(1), 144–161.</p>
+<p>Rawson, K. A., &amp; Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning: How much is enough? <i>Journal of Experimental Psychology: General, 140</i>(3), 283–302.</p>
+<p>Rawson, K. A., Dunlosky, J., &amp; Sciartelli, S. M. (2013). The power of successive relearning: Improving performance on course exams and long-term retention. <i>Educational Psychology Review, 25</i>(4), 523–548.</p>
+<p>Renkl, A., &amp; Atkinson, R. K. (2003). Structuring the transition from example study to problem solving in cognitive skill acquisition: A cognitive load perspective. <i>Educational Psychologist, 38</i>(1), 15–22.</p>
+<p>Richland, L. E., Kornell, N., &amp; Kao, L. S. (2009). The pretesting effect: Do unsuccessful retrieval attempts enhance learning? <i>Journal of Experimental Psychology: Applied, 15</i>(3), 243–257.</p>
+<p>Roediger, H. L., &amp; Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. <i>Psychological Science, 17</i>(3), 249–255.</p>
+<p>Rohrer, D., Dedrick, R. F., &amp; Stershic, S. (2015). Interleaved practice improves mathematics learning. <i>Journal of Educational Psychology, 107</i>(3), 900–908.</p>
+<p>Rohrer, D., &amp; Taylor, K. (2007). The shuffling of mathematics problems improves learning. <i>Instructional Science, 35</i>(6), 481–498.</p>
+<p>Schmidt, R. A. (1975). A schema theory of discrete motor skill learning. <i>Psychological Review, 82</i>(4), 225–260.</p>
+<p>Schoenfeld, A. H. (1985). <i>Mathematical problem solving</i>. Academic Press.</p>
+<p>Schwartz, D. L., &amp; Bransford, J. D. (1998). A time for telling. <i>Cognition and Instruction, 16</i>(4), 475–522.</p>
+<p>Shea, J. B., &amp; Morgan, R. L. (1979). Contextual interference effects on the acquisition, retention, and transfer of a motor skill. <i>Journal of Experimental Psychology: Human Learning and Memory, 5</i>(2), 179–187.</p>
+<p>Slamecka, N. J., &amp; Graf, P. (1978). The generation effect: Delineation of a phenomenon. <i>Journal of Experimental Psychology: Human Learning and Memory, 4</i>(6), 592–604.</p>
+<p>Smith, A. M., Floerke, V. A., &amp; Thomas, A. K. (2016). Retrieval practice protects memory against acute stress. <i>Science, 354</i>(6315), 1046–1048.</p>
+<p>Smits, Wenzel, &amp; de Bruin, A. B. H. (2025). Investigating the effectiveness of self-regulated, Pomodoro, and Flowtime break-taking techniques among students. <i>Behavioral Sciences, 15</i>(7), 861.</p>
+<p>Stothart, C., Mitchum, A., &amp; Yehnert, C. (2015). The attentional cost of receiving a cell phone notification. <i>Journal of Experimental Psychology: Human Perception and Performance, 41</i>(4), 893–897.</p>
+<p>Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <i>Cognitive Science, 12</i>(2), 257–285.</p>
+<p>Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive architecture and instructional design: 20 years later. <i>Educational Psychology Review, 31</i>(2), 261–292.</p>
+<p>Trafton, J. G., &amp; Reiser, B. J. (1993). The contributions of studying examples and solving problems to skill acquisition. <i>Proceedings of the 15th Annual Conference of the Cognitive Science Society</i>, 1017–1022.</p>
+<p>van Gog, T., Kester, L., &amp; Paas, F. (2011). Effects of worked examples, example-problem, and problem-example pairs on novices’ learning. <i>Contemporary Educational Psychology, 36</i>(3), 212–218.</p>
+<p>van Gog, T., &amp; Sweller, J. (2015). Not new, but nearly forgotten: The testing effect decreases or even disappears as the complexity of learning materials increases. <i>Educational Psychology Review, 27</i>(2), 247–264.</p>
+<p>van Merriënboer, J. J. G., &amp; Kirschner, P. A. (2018). <i>Ten steps to complex learning</i> (3rd ed.). Routledge.</p>
+<p>Winston, P. H. (1970). <i>Learning structural descriptions from examples</i> (Doctoral dissertation). MIT.</p>
+
+<h4>D. Giáo dục khoa học máy tính</h4>
+<p>Adelson, B. (1981). Problem solving and the development of abstract categories in programming languages. <i>Memory &amp; Cognition, 9</i>(4), 422–433.</p>
+<p>Ericson, B. J., Margulieux, L. E., &amp; Rick, J. (2017). Solving Parsons problems versus fixing and writing code. <i>Proceedings of Koli Calling ’17</i>, 20–29. https://doi.org/10.1145/3141880.3141895</p>
+<p>Lister, R., Adams, E. S., Fitzgerald, S., et al. (2004). A multi-national study of reading and tracing skills in novice programmers. <i>ACM SIGCSE Bulletin, 36</i>(4), 119–150.</p>
+<p>Loksa, D., Ko, A. J., Jernigan, W., Oleson, A., Mendez, C. J., &amp; Burnett, M. M. (2016). Programming, problem solving, and self-awareness: Effects of explicit guidance. <i>Proceedings of CHI ’16</i>, 1449–1461.</p>
+<p>Lopez, M., Whalley, J., Robbins, P., &amp; Lister, R. (2008). Relationships between reading, tracing and writing skills in introductory programming. <i>Proceedings of ICER ’08</i>, 101–112.</p>
+<p>Margulieux, L. E., Guzdial, M., &amp; Catrambone, R. (2012). Subgoal-labeled instructional material improves performance and transfer in learning to develop mobile applications. <i>Proceedings of ICER ’12</i>, 71–78.</p>
+<p>McKeithen, K. B., Reitman, J. S., Rueter, H. H., &amp; Hirtle, S. C. (1981). Knowledge organization and skill differences in computer programmers. <i>Cognitive Psychology, 13</i>(3), 307–325.</p>
+<p>Morrison, B. B., Margulieux, L. E., &amp; Guzdial, M. (2015). Subgoals, context, and worked examples in learning computing problem solving. <i>Proceedings of ICER ’15</i>, 21–29.</p>
+<p>Naps, T. L., Rößling, G., Almstrum, V., et al. (2002). Exploring the role of visualization and engagement in computer science education. <i>ACM SIGCSE Bulletin, 35</i>(2), 131–152.</p>
+<p>Parsons, D., &amp; Haden, P. (2006). Parson’s programming puzzles: A fun and effective learning tool for first programming courses. <i>Proceedings of ACE ’06</i>, 157–163.</p>
+<p>Soloway, E., &amp; Ehrlich, K. (1984). Empirical studies of programming knowledge. <i>IEEE Transactions on Software Engineering, SE-10</i>(5), 595–609.</p>
+<p>Weiser, M., &amp; Shertz, J. (1983). Programming problem representation in novice and expert programmers. <i>International Journal of Man-Machine Studies, 19</i>(4), 391–398.</p>
+<p>Xie, B., Loksa, D., Nelson, G. L., Davidson, M. J., Dong, D., Kwik, H., Tan, A. H., Hwa, L., Li, M., &amp; Ko, A. J. (2019). A theory of instruction for introductory programming skills. <i>Computer Science Education, 29</i>(2–3), 205–253.</p>
+
+<h4>E. AI tạo sinh và học tập</h4>
+<p>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <i>PNAS, 122</i>(26), e2422633122. https://doi.org/10.1073/pnas.2422633122</p>
+<p>Kestin, G., Miller, K., et al. (2025). AI tutoring outperforms in-class active learning: An RCT introducing a novel research-based design in an authentic educational setting. <i>Scientific Reports, 15</i>.</p>
+<p>Prather, J., et al. (2024). The widening gap: The benefits and harms of generative AI for novice programmers. <i>Proceedings of ICER ’24</i>. arXiv:2405.17739.</p>
+
+<h4>F. Mô hình học cấp tốc và tài nguyên thực hành</h4>
+<p>Brown, P. C., Roediger, H. L., &amp; McDaniel, M. A. (2014). <i>Make it stick: The science of successful learning</i>. Belknap Press.</p>
+<p>Deng, F., Gluckstein, J. A., &amp; Larsen, D. P. (2015). Student-directed retrieval practice is a predictor of medical licensing examination performance. <i>Perspectives on Medical Education, 4</i>(6), 308–313.</p>
+<p>Ferriss, T. (2012). <i>The 4-hour chef</i>. Houghton Mifflin Harcourt.</p>
+<p>Kaufman, J. (2013). <i>The first 20 hours: How to learn anything... fast</i>. Portfolio/Penguin.</p>
+<p>Laaksonen, A. (2020). <i>Guide to competitive programming</i> (2nd ed.). Springer. CSES Problem Set: cses.fi/problemset</p>
+<p>Oakley, B. (2014). <i>A mind for numbers</i>. TarcherPerigee. Oakley, B., &amp; Sejnowski, T. <i>Learning How to Learn</i> (khóa học trực tuyến, Coursera).</p>
+<p>Pimsleur, P. (1967). A memory schedule. <i>The Modern Language Journal, 51</i>(2), 73–75.</p>
+<p>Wozniak, P. (1999). <i>Effective learning: Twenty rules of formulating knowledge</i>. SuperMemo.</p>
+<p>Ye, J., Su, J., &amp; Cao, Y. (2022). A stochastic shortest path algorithm for optimizing spaced repetition scheduling. <i>Proceedings of KDD ’22</i>.</p>
+<p>Young, S. H. (2019). <i>Ultralearning: Master hard skills, outsmart the competition, and accelerate your career</i>. Harper Business.</p>
+<p>Tài nguyên luyện phỏng vấn: Blind 75; Grind 75 và Tech Interview Handbook (Yangshun Tay); NeetCode 150/250 (neetcode.io); USACO Guide (usaco.guide); CP-Algorithms (cp-algorithms.com); khung UMPIRE (CodePath).</p>
+</div>
+
+</body>
+</html>
