@@ -9,7 +9,7 @@ Nguồn bài tập: [lhaochen118-ship-it/LeetCode](https://github.com/lhaochen11
 | 1 | `Phan_1_Co_So_Khoa_Hoc_Hoc_Than_Toc/` | Cơ sở khoa học và phương pháp học thần tốc | ✅ |
 | 2 | `Phan_2_Ban_Do_Kien_Thuc_DSA/` | Bản đồ kiến thức DSA | ✅ |
 | 3 | `Phan_3_Danh_Sach_Bai_Trong_Diem/` | Danh sách bài trọng điểm | ✅ |
-| 4 | — | Lộ trình chi tiết 7 ngày | ⏳ |
+| 4 | `Phan_4_Lo_Trinh_Chi_Tiet_7_Ngay/` | Lộ trình chi tiết 7 ngày | ✅ |
 | 5 | — | Chiến lược ôn tập và kiểm tra | ⏳ |
 
 ### Phần 1 – Cơ sở khoa học
@@ -24,6 +24,10 @@ Nguồn bài tập: [lhaochen118-ship-it/LeetCode](https://github.com/lhaochen11
 - `3.1_Phuong_Phap_Chon_Bai_Va_Danh_Muc_Tong_Hop.pdf`: quy trình và tiêu chí chọn bài, ba tầng ưu tiên, danh sách 140 bài trọng điểm theo ngày, 14 bài tổng hợp, thống kê, bài thay thế cho bài Premium.
 - `3.2_Ho_So_Chi_Tiet_Bai_Trong_Diem_Theo_Nut.pdf`: 36 thẻ nút (bài nguyên mẫu với dạng bài, lý do chọn, ý then chốt, tiên quyết, vai trò; bài đồng cấu, phân biệt, kết hợp; 162 bài luyện thêm chia củng cố, biến thể, nâng cao).
 - Bảng tính: `_src/data/phan3_danh_sach_bai.csv` (302 bài).
+
+### Phần 4 – Lộ trình chi tiết 7 ngày
+- `4.1_Tong_Quan_Lo_Trinh_Khung_Thoi_Gian_Va_On_Tap.pdf`: bản đồ 7 ngày, khung một ngày, tải từng block, lịch ôn giãn cách với bài cụ thể, mốc kiểm tra, quy tắc tự điều chỉnh, ôn sau khóa, phiên bản 14 ngày, chuẩn bị trước ngày 1.
+- `4.2_Lich_Chi_Tiet_Tung_Ngay.pdf`: từng ngày gồm kiến thức, mục tiêu đầu ra, kiến thức cũ cần ôn, lịch từng block với 101 bài, phần tùy chọn, dạy lại, ủ bài, tự kiểm tra.
 
 ## Mã nguồn tài liệu
 PDF được dựng từ HTML trong `_src/` bằng Chromium (Playwright). Xem `_src/README.md`.

@@ -210,3 +210,12 @@ table.roles .rcol { width: 17%; } table.roles .pcol { width: 31%; }
 .prac3 ul { margin: 0; padding-left: 11pt; }
 .prac3 li { margin-bottom: 1.5pt; text-align: left; }
 .small-card { page-break-inside: avoid; }
+
+/* ---------- Part 4: schedules ---------- */
+.rl.R { background: #6b7487; } .rl.X { background: #0f7c86; } .rl.Mk { background: #a12a2a; }
+ul.plain { list-style: none; padding-left: 0; margin: 0; }
+ul.plain li { margin-bottom: 2.5pt; text-align: left; }
+ul.plain li.txt { font-style: italic; color: #39414f; }
+ul.inline li { display: inline-block; margin-right: 12pt; }
+table.sched td { vertical-align: top; }
+table.sched td:first-child { white-space: nowrap; }

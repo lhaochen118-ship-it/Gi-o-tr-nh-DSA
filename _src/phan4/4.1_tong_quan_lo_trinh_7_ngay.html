@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lộ trình 7 ngày: tổng quan, khung thời gian và hệ thống ôn tập</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="top">
+    <div class="series">Lộ trình DSA cấp tốc 7 ngày · Phần 4 – Lộ trình chi tiết · Tài liệu 4.1</div>
+    <h1>Lộ trình 7 ngày: tổng quan, khung thời gian và hệ thống ôn tập</h1>
+    <div class="subtitle">Bức tranh toàn tuần: mỗi ngày học gì, phân bổ thời lượng và tải từng block, lịch ôn giãn cách với bài cụ thể, các mốc kiểm tra, quy tắc tự điều chỉnh, kế hoạch duy trì sau khóa và việc cần chuẩn bị trước ngày 1.</div>
+  </div>
+  <div class="boxes">
+    <div class="box"><h4>Con số chính</h4>
+      <ul>
+        <li>7 ngày · 36 nút kiến thức · 101 bài trong lịch chính</li>
+        <li>Khoảng 8,5–9 giờ học mỗi ngày (chưa tính giờ nghỉ), ngủ 8 giờ</li>
+        <li>Mỗi chủ đề được gặp lại ít nhất 3 lần: D+1, D+3, rồi sau khóa</li>
+        <li>5 lượt luyện nhận diện dạng, 1 mock giữa khóa, 1 bài kiểm tra cuối khóa</li>
+        <li>6 buổi ôn sau khóa, từ ngày 8 đến ngày 60</li>
+      </ul></div>
+    <div class="box"><h4>Cơ sở</h4>
+      <ul>
+        <li>Phương pháp: Phần 1 (vòng lặp 7 bước, UMPIRE+, giãn cách, đan xen)</li>
+        <li>Thứ tự chủ đề: Phần 2 (bản đồ phụ thuộc, DP ở ngày 5)</li>
+        <li>Bài: Phần 3 (bộ P, I, D, C, T)</li>
+        <li>Kiểm tra: Phần 5</li>
+      </ul></div>
+    <div class="box"><h4>Đọc nhanh</h4>
+      <ul><li>Mục 1: bản đồ 7 ngày</li><li>Mục 3: tải từng block</li><li>Mục 4: lịch ôn với bài cụ thể</li><li>Mục 8: chuẩn bị trước ngày 1</li></ul></div>
+    <div class="box"><h4>Đọc kèm</h4>
+      <p style="margin:0">Tài liệu 4.2: <i>Lịch chi tiết từng ngày</i>, gồm mục tiêu đầu ra, kiến thức cũ cần ôn, lịch từng block với bài cụ thể, phần tùy chọn và tiêu chí tự kiểm tra.</p></div>
+  </div>
+  <div class="foot">Phiên bản 1.0 · 29/11/2026 · Biên soạn: Claude (Anthropic) theo yêu cầu của người học · Các bảng được sinh từ <code>_src/scripts/phan4_plan.py</code>; thời lượng là ước tính theo độ khó và vai trò của bài (Mục 3.1).</div>
+</section>
+
+<section class="toc">
+  <h2>Mục lục</h2>
+  <ol id="toc-list"></ol>
+</section>
+
+<h2 id="s0">0. Tóm tắt lộ trình</h2>
+<div class="box key"><span class="bt">Lộ trình trong 7 dòng</span>
+<ol>
+<li><b>Ngày 1, nền tảng:</b> hash, two pointers, prefix sum, cùng các nút nhẹ (mảng, sắp xếp, bit). Mục tiêu: đi từ O(n²) xuống O(n).</li>
+<li><b>Ngày 2, tính đơn điệu:</b> sliding window, binary search (trên chỉ số và trên miền đáp án), stack và monotonic stack.</li>
+<li><b>Ngày 3, đệ quy:</b> linked list, cây nhị phân (DFS, BFS), BST, giới thiệu memoization.</li>
+<li><b>Ngày 4, các cách “chọn”:</b> backtracking, heap, greedy, khoảng, thiết kế CTDL. Có <b>mock giữa khóa</b>.</li>
+<li><b>Ngày 5, quy hoạch động:</b> 1 chiều, lưới, knapsack, chuỗi, LIS.</li>
+<li><b>Ngày 6, đồ thị:</b> DFS/BFS trên lưới và đồ thị, BFS ngắn nhất, tô-pô, union-find, Dijkstra.</li>
+<li><b>Ngày 7, tổng hợp:</b> không học dạng mới; bài Hard mở đầu kết hợp nhiều kỹ thuật, <b>bài kiểm tra chuyển giao</b>, lập kế hoạch duy trì.</li>
+</ol></div>
+<p>Mỗi ngày dùng cùng một khung (Mục 2). Buổi sáng học dạng mới khi tỉnh táo nhất. Buổi trưa giải lại bài của hôm trước. Buổi chiều luyện có chủ đích và làm bộ bài trộn. Buổi tối làm bài thử thách, dạy lại, “ủ” một bài khó rồi đi ngủ. Ba thứ không bao giờ cắt bớt: <b>khởi động truy xuất buổi sáng, giải lại D+1, và giấc ngủ</b>.</p>
+
+<h2 id="s1" class="newpage">1. Bản đồ 7 ngày</h2>
+<!--#include file="gen/overview.html"-->
+<h3 id="s1-1">1.1 Logic sắp xếp</h3>
+<ul>
+<li><b>Theo quan hệ phụ thuộc</b> (Tài liệu 2.2): nền tảng → kỹ thuật trên dãy → đệ quy và cây → chọn lựa (backtracking, heap, greedy) → quy hoạch động → đồ thị.</li>
+<li><b>Gom các dạng dễ nhầm vào cùng ngày hoặc ngày liền kề</b> để đan xen sớm: two pointers, sliding window và prefix sum (ngày 1–2); greedy và heap (ngày 4); DP và greedy (ngày 5, với bài 322 làm phản ví dụ).</li>
+<li><b>Xem trước để giãn cách:</b> memoization được giới thiệu ở ngày 3, hai ngày trước ngày DP; BFS trên cây ở ngày 3, ba ngày trước ngày đồ thị.</li>
+<li><b>Giảm dần hỗ trợ:</b> ngày 1–2 có nhiều nút nhẹ và bài Easy làm nguyên mẫu; từ ngày 4 có mock; ngày 7 không còn ví dụ mẫu.</li>
+</ul>
+
+<h2 id="s2" class="newpage">2. Khung một ngày học</h2>
+<table class="tl compact">
+<thead><tr><th style="width:13%">Giờ</th><th style="width:9%">Cường độ</th><th style="width:26%">Hoạt động</th><th>Mục đích và cơ sở (Phần 1)</th></tr></thead>
+<tbody>
+<tr><td>06:30–07:00</td><td><span class="int rest">NGHỈ</span></td><td>Thức dậy, ánh sáng, vận động nhẹ</td><td>Giờ giấc cố định giúp giấc ngủ ổn định</td></tr>
+<tr><td>07:00–07:30</td><td><span class="int md">VỪA</span></td><td>Khởi động truy xuất</td><td>Xả trí nhớ, Anki, viết template từ trang trắng, ôn D+3: luyện truy xuất và giãn cách</td></tr>
+<tr><td>07:30–09:20</td><td><span class="int hi">CAO</span></td><td>Block 1: học dạng mới</td><td>Vòng lặp 7 bước với bài P và I: ví dụ mẫu, tự giải thích, so sánh tình huống</td></tr>
+<tr><td>09:20–09:40</td><td><span class="int rest">NGHỈ</span></td><td>Nghỉ tĩnh lặng</td><td>Củng cố khi nghỉ, không dùng màn hình</td></tr>
+<tr><td>09:40–11:30</td><td><span class="int hi">CAO</span></td><td>Block 2: học dạng mới</td><td>Như block 1</td></tr>
+<tr><td>11:30–12:00</td><td><span class="int md">VỪA</span></td><td>Giải lại D+1</td><td>Học lại liên tiếp: giải lại bài P của hôm qua từ trang trắng</td></tr>
+<tr><td>12:00–13:30</td><td><span class="int rest">NGHỈ</span></td><td>Ăn trưa, ngủ trưa 10–20′</td><td>Ngủ ngắn hỗ trợ củng cố</td></tr>
+<tr><td>13:30–15:20</td><td><span class="int hi">CAO</span></td><td>Block 3: học dạng mới, luyện có chủ đích</td><td>Bài I và D; giảm dần hỗ trợ</td></tr>
+<tr><td>15:20–16:00</td><td><span class="int rest">NGHỈ</span></td><td>Vận động 25–35′</td><td>Khoảng 4 giờ sau block 1</td></tr>
+<tr><td>16:00–17:30</td><td><span class="int md">VỪA</span></td><td>Block 4: bộ bài trộn</td><td>Nhận diện dạng 60 giây, đan xen bài của nhiều nút, ẩn tag</td></tr>
+<tr><td>17:30–19:00</td><td><span class="int rest">NGHỈ</span></td><td>Ăn tối, nghỉ</td><td>—</td></tr>
+<tr><td>19:00–20:00</td><td><span class="int hi">CAO</span></td><td>Block 5: thử thách hoặc mock</td><td>Bài C (Hard mở đầu); luyện truy xuất dưới áp lực vừa phải</td></tr>
+<tr><td>20:00–20:40</td><td><span class="int lo">NHẸ</span></td><td>Đóng gói và dạy lại</td><td>Thẻ dạng bài, Anki, sổ lỗi; học bằng cách dạy</td></tr>
+<tr><td>20:40–21:00</td><td><span class="int lo">NHẸ</span></td><td>Ủ bài</td><td>Đọc đề bài khó của ngày mai; giấc ngủ thúc đẩy “bừng sáng”</td></tr>
+<tr><td>22:30–06:30</td><td><span class="int rest">NGỦ</span></td><td>Ngủ 8 giờ</td><td>Phát lại và củng cố trí nhớ khi ngủ</td></tr>
+</tbody></table>
+
+<h2 id="s3" class="newpage">3. Phân bổ thời lượng và tải từng block</h2>
+<h3 id="s3-1">3.1 Quy tắc ước tính</h3>
+<table class="compact">
+<thead><tr><th>Vai trò của bài trong lịch</th><th class="c">Easy</th><th class="c">Medium</th><th class="c">Hard</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td>P nguyên mẫu (vòng lặp 7 bước)</td><td class="c">25′</td><td class="c">40′</td><td class="c">50′</td><td>Gồm mồi, thử, ví dụ mẫu, tự giải thích, viết lại, đóng gói</td></tr>
+<tr><td>P của nút nhẹ</td><td class="c">15′</td><td class="c">25′</td><td class="c">35′</td><td>Bỏ bước thử trước, rút gọn ví dụ mẫu</td></tr>
+<tr><td>I đồng cấu · D phân biệt</td><td class="c">15′</td><td class="c">25′</td><td class="c">35′</td><td>Theo UMPIRE+, so sánh với P</td></tr>
+<tr><td>C kết hợp · T tổng hợp</td><td class="c">—</td><td class="c">40–45′</td><td class="c">45′</td><td>Giới hạn thời gian; dừng ở gợi ý cấp 4 nếu quá giờ</td></tr>
+<tr><td>R giải lại D+1</td><td class="c">8′</td><td class="c">12′</td><td class="c">20′</td><td>Từ trang trắng, không xem lời giải</td></tr>
+<tr><td>X bài trộn chưa gặp</td><td class="c">12′</td><td class="c">22′</td><td class="c">35′</td><td>Ẩn tag; ghi dạng đoán trước khi giải</td></tr>
+</tbody></table>
+<h3 id="s3-2">3.2 Tải ước tính theo ngày (phút đã xếp / sức chứa)</h3>
+<!--#include file="gen/load.html"-->
+<p class="small">Sức chứa ghi dưới tên block; con số in đỏ nếu vượt quá 110% sức chứa. Ba ô đỏ là phần giải lại D+1 của ngày 5–7 (36′ trên 30′): nếu không kịp, chuyển bài thứ ba sang khởi động sáng hôm sau. “Tổng học có bài” không gồm 30′ khởi động và 60′ đóng gói, ủ bài. Cột “Mới” đếm bài P và I; “Ôn” đếm bài giải lại và bài trộn.</p>
+<div class="box warn"><span class="bt">Đọc đúng con số</span><p>Thời lượng là ước tính cho người đã biết lập trình cơ bản. Ngày đầu thường chậm hơn 20–30%. Khi chậm, cắt theo thứ tự ở Mục 6, không kéo dài giờ học vào buổi tối, không cắt giấc ngủ.</p></div>
+
+<h2 id="s4" class="newpage">4. Hệ thống ôn tập trong khóa</h2>
+<p>Ma trận ôn ở Tài liệu 1.2 (Mục 7) được áp vào bài cụ thể. Mỗi nút được gặp: (1) ngày học, kèm viết lại buổi tối; (2) D+1, giải lại bài P lúc 11:30; (3) D+3, trong khởi động sáng hoặc trong bộ bài trộn; (4) ngày 7 hoặc các buổi ôn sau khóa.</p>
+<!--#include file="gen/spaced.html"-->
+<ul>
+<li><b>Tiêu chí “đạt” khi giải lại:</b> đúng, không gợi ý, trong thời gian chuẩn (Easy 10′, Medium 20′, Hard 35′). Bài “đỏ” (không đạt) được đưa vào khởi động sáng hôm sau.</li>
+<li><b>Bài trộn</b> được chọn từ danh sách luyện thêm của Phần 3 và các bài D, ưu tiên các nhóm dễ nhầm. Không mở “Topics”; ghi dạng đoán được và tín hiệu trước khi viết code.</li>
+<li><b>Anki</b> 10–15′ mỗi sáng, 5–10′ mỗi tối; 20–30 thẻ mới mỗi ngày, soạn sau khi giải bài.</li>
+</ul>
+
+<h2 id="s5" class="newpage">5. Các mốc kiểm tra trong khóa</h2>
+<table class="compact">
+<thead><tr><th style="width:18%">Mốc</th><th style="width:15%">Khi nào</th><th style="width:34%">Nội dung</th><th>Ngưỡng tham chiếu</th></tr></thead>
+<tbody>
+<tr><td>Giải lại D+1</td><td>11:30 mỗi ngày từ ngày 2</td><td>Bài P của hôm qua</td><td>Ngày 4: ≥ 75% đạt · ngày 7: ≥ 85% đạt</td></tr>
+<tr><td>Nhận diện dạng 60 giây</td><td>Block 4, ngày 2–6 (5 lượt)</td><td>10–15 đề hỗn hợp, chỉ đọc đề và ràng buộc</td><td>≥ 70% ngày 3 · ≥ 80% ngày 5 · ≥ 90% ngày 7</td></tr>
+<tr><td>Mock giữa khóa</td><td>Ngày 4, 19:00</td><td>2 bài chưa gặp (1004, 236), 60′, nói to cách nghĩ</td><td>≥ 1/2 bài đúng</td></tr>
+<tr><td>Bài thử thách (C)</td><td>Block 5 các ngày</td><td>Bài Hard mở đầu của nút trong ngày</td><td>Không bắt buộc giải xong; ghi lại ý tưởng còn thiếu</td></tr>
+<tr><td>Bài tổng hợp (T)</td><td>Ngày 7</td><td>5 bài rating 1.900–2.150</td><td>≥ 3/5 bài, tối đa gợi ý cấp 1</td></tr>
+<tr><td>Kiểm tra chuyển giao</td><td>Ngày 7, 16:00</td><td>Đề ở Phần 5: bài chưa gặp, bấm giờ</td><td>Theo thang đánh giá ở Phần 5</td></tr>
+</tbody></table>
+
+<h2 id="s6">6. Quy tắc tự điều chỉnh</h2>
+<table class="compact">
+<thead><tr><th style="width:40%">Tình huống</th><th>Điều chỉnh</th></tr></thead>
+<tbody>
+<tr><td>Một block bị trễ</td><td>Cắt theo thứ tự: (1) phần “nếu còn thời gian”; (2) bài D trong block, chuyển sang bộ bài trộn hôm sau; (3) bài C ở block 5. Không cắt khởi động sáng, giải lại D+1 và giấc ngủ.</td></tr>
+<tr><td>Tỷ lệ giải lại dưới 70%</td><td>Hôm sau bớt một nút nhẹ hoặc mở rộng; dùng block 5 để giải lại các bài đỏ.</td></tr>
+<tr><td>Nhận diện dạng dưới 70%</td><td>Thêm một lượt nhận diện 60 giây ở khởi động sáng; tăng bài trộn, giảm bài cùng nút.</td></tr>
+<tr><td>Trên 40% bài phải dùng gợi ý cấp 3 trở lên</td><td>Quay lại ví dụ mẫu đầy đủ cho nút đó; rút ngắn thời gian thử trước.</td></tr>
+<tr><td>Ngủ dưới 6,5 giờ</td><td>Buổi sáng chỉ ôn và làm bài I của hôm qua; học dạng mới chuyển sang chiều; ngủ trưa 60–90′.</td></tr>
+<tr><td>Chậm hơn kế hoạch một ngày</td><td>Dời các nút mở rộng (M, K, D7, S5, G5) sang sau khóa; giữ trục chính. Nếu vẫn chậm, chuyển sang phiên bản 14 ngày (Mục 7.3).</td></tr>
+<tr><td>Kiệt sức hai ngày liền</td><td>Nửa ngày nhẹ: chỉ khởi động, giải lại, vận động, ngủ.</td></tr>
+</tbody></table>
+
+<h2 id="s7" class="newpage">7. Sau khóa: duy trì và mở rộng</h2>
+<h3 id="s7-1">7.1 Lịch ôn sau khóa</h3>
+<!--#include file="gen/maintain.html"-->
+<p class="small">Ngoài các buổi trên: Anki 10–15′ mỗi ngày. Mỗi buổi bắt đầu bằng giải lại các bài “đỏ” trong sổ lỗi.</p>
+<h3 id="s7-2">7.2 Ngân hàng bài nâng cao sau khóa</h3>
+<p>Các bài kết hợp (C) của Phần 3 chưa được xếp vào lịch 7 ngày. Dùng cho các buổi ôn sau khóa khi đã vững tầng A và B:</p>
+<!--#include file="gen/bank.html"-->
+<h3 id="s7-3">7.3 Phiên bản 14 ngày (4–5 giờ mỗi ngày)</h3>
+<p>Mỗi ngày của lộ trình 7 ngày được tách thành hai ngày, giữ nguyên thứ tự:</p>
+<ul>
+<li><b>Ngày lẻ (A):</b> khởi động truy xuất (20′), block 1 và block 2 (học dạng mới), giải lại D+1 của ngày A trước đó.</li>
+<li><b>Ngày chẵn (B):</b> khởi động (20′), block 3, bộ bài trộn (block 4), block 5 nếu còn sức, đóng gói và dạy lại.</li>
+</ul>
+<p>Ôn giãn cách vẫn tính theo <i>ngày lịch</i>: D+1 là ngày hôm sau, D+3 là ba ngày sau. Như vậy phiên bản 14 ngày có khoảng giãn cách tốt hơn bản 7 ngày.</p>
+
+<h2 id="s8" class="newpage">8. Chuẩn bị trước ngày 1</h2>
+<div class="grid2">
+<div class="card"><h5>Môi trường và công cụ</h5><ul>
+<li>Tài khoản LeetCode (miễn phí là đủ: lộ trình không có bài Premium)</li>
+<li>Một ngôn ngữ cố định (khuyến nghị Python 3); biết <code>dict</code>, <code>set</code>, <code>collections</code>, <code>heapq</code>, <code>bisect</code>, <code>functools.cache</code></li>
+<li>Anki đã cài, bật FSRS</li>
+<li>Bảng tính tiến độ từ <code>phan3_danh_sach_bai.csv</code>; mẫu sổ lỗi và nhật ký ngày (Tài liệu 1.2, Mục 12)</li>
+<li>Giấy hoặc bảng để vẽ; đồng hồ bấm giờ</li>
+<li>Tắt gợi ý code tự động; chuẩn bị prompt gia sư có rào chắn (Tài liệu 1.2, Mục 13)</li>
+</ul></div>
+<div class="card"><h5>Điều kiện tiên quyết và thói quen</h5><ul>
+<li>Tự kiểm tra: viết được hàm đảo chuỗi, đếm tần suất bằng dict, đệ quy tính giai thừa trong 15 phút. Nếu chưa được, học lập trình cơ bản 3–5 ngày trước.</li>
+<li>Đặt giờ ngủ 22:30–06:30 từ 2–3 ngày trước khi bắt đầu</li>
+<li>Thông báo lịch với người xung quanh; điện thoại để ngoài phòng trong giờ học</li>
+<li>Viết ý định thực hiện cho 3 tình huống: bí bài, muốn mở điện thoại, chậm tiến độ</li>
+<li>Đọc lướt Tài liệu 1.2 (Mục 4, 5, 6) và bản đồ ở Tài liệu 2.2</li>
+</ul></div>
+</div>
+
+</body>
+</html>
