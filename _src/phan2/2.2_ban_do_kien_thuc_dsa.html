@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bản đồ kiến thức DSA: hệ thống hóa và quan hệ phụ thuộc</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="top">
+    <div class="series">Lộ trình DSA cấp tốc 7 ngày · Phần 2 – Bản đồ kiến thức DSA · Tài liệu 2.2</div>
+    <h1>Bản đồ kiến thức DSA: hệ thống hóa và quan hệ phụ thuộc</h1>
+    <div class="subtitle">35 nút kiến thức chia thành 5 tầng, kèm bản chất, tín hiệu nhận diện, kiến thức tiên quyết, các dạng dễ nhầm và số liệu từ 3.711 bài. Tài liệu còn gồm 8 họ tư duy xuyên suốt, bảng tín hiệu nhận diện đầy đủ và thứ tự học theo quan hệ phụ thuộc.</div>
+  </div>
+  <div class="boxes">
+    <div class="box"><h4>Tài liệu này trả lời</h4>
+      <ul>
+        <li>Cần nắm những cấu trúc dữ liệu, thuật toán, kỹ thuật, dạng bài nào?</li>
+        <li>Cái gì phải học trước cái gì, và vì sao?</li>
+        <li>Những dạng nào dùng chung một tư duy?</li>
+        <li>Nhìn đề thế nào thì biết dùng kỹ thuật gì?</li>
+        <li>Phần nào bỏ qua được trong 7 ngày?</li>
+      </ul></div>
+    <div class="box"><h4>Ký hiệu</h4>
+      <p style="margin-bottom:3pt"><span class="tier core">Cốt lõi</span> phải nắm trong 7 ngày</p>
+      <p style="margin-bottom:3pt"><span class="tier ext">Mở rộng</span> học nhẹ nếu còn thời gian</p>
+      <p style="margin-bottom:3pt"><span class="tier out">Ngoài phạm vi</span> để sau khóa học</p>
+      <p style="margin:0">Mã nút: <b>F</b> nền tảng · <b>A</b> kỹ thuật trên dãy · <b>S</b> cấu trúc dữ liệu · <b>B/G</b> tìm kiếm và đồ thị · <b>D</b> quy hoạch động · <b>X</b> ngoài phạm vi</p></div>
+    <div class="box"><h4>Số liệu trong thẻ nút</h4>
+      <p style="margin:0">Mỗi thẻ ghi: số bài trong repository mang các nhãn của nút (tỷ lệ trên 3.711 bài), phân bố Easy/Medium/Hard, rating trung vị, số bài có notebook tiếng Việt. Cách tính và các giới hạn xem ở Tài liệu 2.1.</p></div>
+    <div class="box"><h4>Liên kết</h4>
+      <ul><li>Tài liệu 2.1: phân tích dữ liệu làm căn cứ</li><li>Phần 1: phương pháp học áp lên bản đồ này</li><li>Phần 3: mỗi nút cốt lõi sẽ có bộ bài P, I, D, C</li></ul></div>
+  </div>
+  <div class="foot">Phiên bản 1.0 · 29/11/2026 · Biên soạn: Claude (Anthropic) theo yêu cầu của người học · Số liệu: repository lhaochen118-ship-it/LeetCode (3.711 bài DSA) ghép với nhãn và rating của doocs/leetcode.</div>
+</section>
+
+<section class="toc">
+  <h2>Mục lục</h2>
+  <ol id="toc-list"></ol>
+</section>
+
+<!-- 0 -->
+<h2 id="s0">0. Toàn cảnh bản đồ</h2>
+<p class="lead">DSA trong phạm vi mục tiêu được tổ chức thành <b>5 tầng</b>, mỗi tầng xây trên tầng dưới. Sơ đồ dưới đây vẽ quan hệ phụ thuộc giữa các <i>họ</i> kiến thức. Mũi tên A → B nghĩa là “nên học A trước B”, vì B dùng lại khái niệm, cấu trúc hoặc template của A. Đáy sơ đồ là mục tiêu cuối khóa: bài Hard mở đầu (rating khoảng 1.900–2.200), loại bài kết hợp 2–3 kỹ thuật.</p>
+<div style="max-width:600px;margin:0 auto 6pt auto">
+<!--#include file="charts/c6_dependency.svg"-->
+</div>
+<table class="compact">
+<thead><tr><th style="width:14%">Tầng</th><th style="width:30%">Nội dung</th><th>Vai trò nhận thức</th></tr></thead>
+<tbody>
+<tr><td><b>0 · Nền tảng</b></td><td>Độ phức tạp, mảng/chuỗi/ma trận, hash, sắp xếp, toán và bit cơ bản, đệ quy</td><td>“Ngôn ngữ” của đề bài; cần trôi chảy để giải phóng trí nhớ làm việc cho phần tư duy</td></tr>
+<tr><td><b>1 · Kỹ thuật trên dãy</b></td><td>Two pointers, sliding window, prefix sum, binary search, stack/monotonic, khoảng, greedy</td><td>Khai thác <i>tính đơn điệu</i> và <i>tiền xử lý</i> để giảm O(n²) xuống O(n) hoặc O(n log n)</td></tr>
+<tr><td><b>2 · Cấu trúc dữ liệu</b></td><td>Linked list, cây nhị phân, BST, heap, trie, union-find, thiết kế CTDL</td><td>Tổ chức dữ liệu để thao tác cần thiết trở nên rẻ</td></tr>
+<tr><td><b>3 · Tìm kiếm và đồ thị</b></td><td>Backtracking, DFS/BFS trên đồ thị và lưới, BFS ngắn nhất, topo sort, Dijkstra, MST</td><td>Duyệt <i>không gian trạng thái</i> một cách có hệ thống</td></tr>
+<tr><td><b>4 · Quy hoạch động</b></td><td>Memoization, DP 1D, DP lưới, knapsack, DP chuỗi, LIS, DP trên cây</td><td>Định nghĩa trạng thái và tận dụng bài toán con chồng lặp</td></tr>
+</tbody></table>
+
+<!-- 1 -->
+<h2 id="s1" class="newpage">1. Danh mục nút kiến thức</h2>
+<p>Bảng tổng hợp 35 nút trong phạm vi, kèm kiến thức tiên quyết và số liệu repository. “—” nghĩa là nút không có nhãn LeetCode tương ứng (ví dụ phân tích độ phức tạp, DP 1 chiều). Số đếm của các nút có nhãn chi tiết (đệ quy, memoization, knapsack, LIS) là <i>giới hạn dưới</i>, vì nhãn thường bị gán thiếu.</p>
+<table class="compact">
+<thead><tr><th style="width:6%">Mã</th><th style="width:24%">Nút</th><th style="width:9%">Mức</th><th style="width:21%">Tiên quyết</th><th class="c">Số bài</th><th class="c">E / M / H</th><th class="c">Rating TV</th><th class="c">Notebook</th></tr></thead>
+<tbody>
+<tr><td>F1</td><td>Độ phức tạp, ước lượng từ ràng buộc</td><td><span class="tier core">Cốt lõi</span></td><td>—</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+<tr><td>F2</td><td>Mảng, chuỗi, ma trận, mô phỏng</td><td><span class="tier core">Cốt lõi</span></td><td>F1</td><td class="c">2.937</td><td class="c">653/1.533/751</td><td class="c">1.658</td><td class="c">1.939</td></tr>
+<tr><td>F3</td><td>Hash map/set, đếm tần suất</td><td><span class="tier core">Cốt lõi</span></td><td>F2</td><td class="c">871</td><td class="c">204/491/176</td><td class="c">1.606</td><td class="c">581</td></tr>
+<tr><td>F4</td><td>Sắp xếp, khóa so sánh tùy biến</td><td><span class="tier core">Cốt lõi</span></td><td>F2</td><td class="c">548</td><td class="c">99/311/138</td><td class="c">1.638</td><td class="c">333</td></tr>
+<tr><td>F5</td><td>Toán và bit cơ bản</td><td><span class="tier core">Cốt lõi</span>/<span class="tier ext">MR</span></td><td>F2</td><td class="c">944</td><td class="c">215/441/288</td><td class="c">1.674</td><td class="c">608</td></tr>
+<tr><td>F6</td><td>Đệ quy, ngăn xếp lời gọi</td><td><span class="tier core">Cốt lõi</span></td><td>F2</td><td class="c">≥ 51</td><td class="c">11/24/16</td><td class="c">1.662</td><td class="c">44</td></tr>
+<tr><td>A1</td><td>Two pointers</td><td><span class="tier core">Cốt lõi</span></td><td>F2, F4</td><td class="c">261</td><td class="c">71/154/36</td><td class="c">1.563</td><td class="c">190</td></tr>
+<tr><td>A2</td><td>Sliding window</td><td><span class="tier core">Cốt lõi</span></td><td>A1, F3</td><td class="c">176</td><td class="c">20/102/54</td><td class="c">1.758</td><td class="c">104</td></tr>
+<tr><td>A3</td><td>Prefix sum, mảng hiệu</td><td><span class="tier core">Cốt lõi</span></td><td>F2, F3</td><td class="c">274</td><td class="c">21/166/87</td><td class="c">1.898</td><td class="c">156</td></tr>
+<tr><td>A4</td><td>Binary search (chỉ số và miền đáp án)</td><td><span class="tier core">Cốt lõi</span></td><td>F2, F4</td><td class="c">350</td><td class="c">31/187/132</td><td class="c">1.972</td><td class="c">208</td></tr>
+<tr><td>A5</td><td>Stack, monotonic stack/queue</td><td><span class="tier core">Cốt lõi</span></td><td>F2</td><td class="c">206</td><td class="c">24/114/68</td><td class="c">1.876</td><td class="c">140</td></tr>
+<tr><td>A6</td><td>Khoảng (intervals), quét sự kiện</td><td><span class="tier core">Cốt lõi</span></td><td>F4, A7</td><td class="c">≈ 38*</td><td class="c">4/21/13</td><td class="c">1.869</td><td class="c">36</td></tr>
+<tr><td>A7</td><td>Greedy</td><td><span class="tier core">Cốt lõi</span></td><td>F4</td><td class="c">479</td><td class="c">51/326/102</td><td class="c">1.704</td><td class="c">272</td></tr>
+<tr><td>S1</td><td>Linked list</td><td><span class="tier core">Cốt lõi</span></td><td>F2</td><td class="c">82</td><td class="c">16/59/7</td><td class="c">1.428</td><td class="c">73</td></tr>
+<tr><td>S2</td><td>Heap / priority queue</td><td><span class="tier core">Cốt lõi</span></td><td>F4, S3</td><td class="c">222</td><td class="c">17/120/85</td><td class="c">1.845</td><td class="c">122</td></tr>
+<tr><td>S3</td><td>Cây nhị phân (DFS, BFS trên cây)</td><td><span class="tier core">Cốt lõi</span></td><td>F6</td><td class="c">272</td><td class="c">40/161/71</td><td class="c">1.912</td><td class="c">207</td></tr>
+<tr><td>S4</td><td>Cây tìm kiếm nhị phân (BST)</td><td><span class="tier core">Cốt lõi</span></td><td>S3, A4</td><td class="c">43</td><td class="c">10/28/5</td><td class="c">1.562</td><td class="c">38</td></tr>
+<tr><td>S5</td><td>Trie</td><td><span class="tier ext">Mở rộng</span></td><td>S3, F3</td><td class="c">61</td><td class="c">6/28/27</td><td class="c">1.836</td><td class="c">40</td></tr>
+<tr><td>S6</td><td>Union-Find (DSU)</td><td><span class="tier core">Cốt lõi</span></td><td>F2, S3</td><td class="c">97</td><td class="c">1/50/46</td><td class="c">2.007</td><td class="c">54</td></tr>
+<tr><td>S7</td><td>Thiết kế CTDL</td><td><span class="tier core">Cốt lõi</span></td><td>F3, S1, S2</td><td class="c">133</td><td class="c">16/85/32</td><td class="c">1.663</td><td class="c">102</td></tr>
+<tr><td>B1</td><td>Backtracking</td><td><span class="tier core">Cốt lõi</span></td><td>F6</td><td class="c">114</td><td class="c">3/77/34</td><td class="c">1.820</td><td class="c">84</td></tr>
+<tr><td>G1</td><td>Đồ thị và lưới: DFS/BFS, liên thông</td><td><span class="tier core">Cốt lõi</span></td><td>S3, F3</td><td class="c">289</td><td class="c">7/158/124</td><td class="c">1.954</td><td class="c">173</td></tr>
+<tr><td>G2</td><td>BFS đường ngắn nhất, đa nguồn</td><td><span class="tier core">Cốt lõi</span></td><td>G1</td><td class="c">—</td><td class="c">(trong G1)</td><td class="c">—</td><td class="c">—</td></tr>
+<tr><td>G3</td><td>Sắp xếp tô-pô</td><td><span class="tier core">Cốt lõi</span></td><td>G1</td><td class="c">40</td><td class="c">0/14/26</td><td class="c">2.126</td><td class="c">22</td></tr>
+<tr><td>G4</td><td>Dijkstra (đường ngắn nhất có trọng số)</td><td><span class="tier core">Cốt lõi</span></td><td>G2, S2</td><td class="c">47</td><td class="c">0/26/21</td><td class="c">2.077</td><td class="c">22</td></tr>
+<tr><td>G5</td><td>Cây khung nhỏ nhất (MST)</td><td><span class="tier ext">Mở rộng</span></td><td>S6, F4</td><td class="c">6</td><td class="c">0/2/4</td><td class="c">2.069</td><td class="c">3</td></tr>
+<tr><td>D1</td><td>Memoization (đệ quy có nhớ)</td><td><span class="tier core">Cốt lõi</span></td><td>F6, F3, B1</td><td class="c">≥ 44</td><td class="c">3/12/29</td><td class="c">2.249</td><td class="c">23</td></tr>
+<tr><td>D2</td><td>DP 1 chiều</td><td><span class="tier core">Cốt lõi</span></td><td>D1</td><td class="c" rowspan="1">683**</td><td class="c">15/331/337</td><td class="c">2.071</td><td class="c">363</td></tr>
+<tr><td>D3</td><td>DP lưới / 2 chiều</td><td><span class="tier core">Cốt lõi</span></td><td>D2, F2</td><td class="c">61</td><td class="c">0/31/30</td><td class="c">2.001</td><td class="c">33</td></tr>
+<tr><td>D4</td><td>Knapsack (0/1, không giới hạn)</td><td><span class="tier core">Cốt lõi</span></td><td>D2</td><td class="c">≥ 21</td><td class="c">0/14/7</td><td class="c">1.879</td><td class="c">13</td></tr>
+<tr><td>D5</td><td>DP trên chuỗi (LCS, edit distance, palindrome)</td><td><span class="tier core">Cốt lõi</span></td><td>D3</td><td class="c">144</td><td class="c">3/64/77</td><td class="c">2.062</td><td class="c">77</td></tr>
+<tr><td>D6</td><td>Dãy con tăng dài nhất (LIS)</td><td><span class="tier core">Cốt lõi</span></td><td>D2, A4</td><td class="c">≥ 14</td><td class="c">2/5/7</td><td class="c">2.171</td><td class="c">10</td></tr>
+<tr><td>D7</td><td>DP trên cây, DP khoảng</td><td><span class="tier ext">Mở rộng</span></td><td>D3, S3</td><td class="c">≥ 31</td><td class="c">2/20/9</td><td class="c">1.911</td><td class="c">24</td></tr>
+<tr><td>K</td><td>Chia để trị (merge sort, quickselect)</td><td><span class="tier ext">Mở rộng</span></td><td>F6, F4</td><td class="c">71</td><td class="c">5/34/32</td><td class="c">2.087</td><td class="c">—</td></tr>
+<tr><td>M</td><td>Monotonic queue (deque)</td><td><span class="tier ext">Mở rộng</span></td><td>A5, A2</td><td class="c">26</td><td class="c">0/8/18</td><td class="c">2.164</td><td class="c">—</td></tr>
+</tbody></table>
+<p class="small">* A6 được đếm theo từ khóa trong tên bài (interval, meeting room, overlap) và nhãn Sweep Line, nên chỉ là ước lượng. ** Dòng D2 ghi số liệu của toàn bộ nhãn Dynamic Programming, vì LeetCode không tách DP 1 chiều thành nhãn riêng. “Rating TV” là rating trung vị.</p>
+
+<!-- 2 -->
+<h2 id="s2" class="newpage">2. Tám họ tư duy xuyên suốt</h2>
+<p>Bản đồ phụ thuộc cho biết thứ tự học. Họ tư duy cho biết <b>các nút liên hệ với nhau ra sao</b>: nhiều kỹ thuật nhìn khác nhau nhưng dùng chung một ý tưởng. Học theo họ tư duy giúp chuyển giao. Khi gặp bài lạ, người học có thể đi ngược từ <i>ý tưởng</i> đến <i>kỹ thuật</i>, thay vì phải nhớ từng dạng riêng lẻ. Mỗi họ có một “câu hỏi kích hoạt”, dùng ở bước M (khớp dạng) của giao thức UMPIRE+.</p>
+<table>
+<thead><tr><th style="width:18%">Họ tư duy</th><th style="width:30%">Ý tưởng cốt lõi</th><th style="width:24%">Xuất hiện ở các nút</th><th>Câu hỏi kích hoạt</th></tr></thead>
+<tbody>
+<tr><td><b>1. Tính đơn điệu</b></td><td>Nếu một đại lượng chỉ thay đổi theo một chiều khi ta di chuyển, có thể loại bỏ cả một vùng tìm kiếm mà không cần xét từng phần tử</td><td>A1, A2, A4, A5, A7, M, D6</td><td>“Khi tôi tăng hay dịch X, đại lượng Y có luôn tăng (hoặc luôn giảm) không?”</td></tr>
+<tr><td><b>2. Tiền xử lý để truy vấn nhanh</b></td><td>Đổi bộ nhớ lấy thời gian: tính trước một lần, dùng lại nhiều lần</td><td>F3, F4, A3, S5, D1</td><td>“Có phép tính nào đang lặp lại mà có thể tính trước, hoặc lưu lại được không?”</td></tr>
+<tr><td><b>3. Bất biến</b></td><td>Duy trì một tính chất luôn đúng sau mỗi bước; tính đúng đắn của thuật toán dựa vào đó</td><td>A4 (khoảng [lo, hi)), A2 (cửa sổ hợp lệ), A5 (stack đơn điệu), S2, S4, S6, D (định nghĩa trạng thái)</td><td>“Sau mỗi vòng lặp, điều gì phải luôn đúng?”</td></tr>
+<tr><td><b>4. Phân rã đệ quy</b></td><td>Lời giải của bài lớn được ghép từ lời giải của các bài con có cùng dạng</td><td>F6, S3, S4, B1, K, D1, D7</td><td>“Nếu đã biết đáp án cho cây con hoặc tiền tố nhỏ hơn, tôi ghép lại thế nào?”</td></tr>
+<tr><td><b>5. Không gian trạng thái</b></td><td>Mô hình hóa bài toán thành các trạng thái (đỉnh) và bước chuyển (cạnh), rồi duyệt có hệ thống</td><td>B1, G1, G2, G3, G4, D (DP = duyệt DAG trạng thái)</td><td>“Trạng thái là gì? Bước chuyển là gì? Cần đường đi ngắn nhất, mọi lời giải, hay chỉ cần biết có tồn tại?”</td></tr>
+<tr><td><b>6. Bài toán con chồng lặp</b></td><td>Cùng một trạng thái được tính nhiều lần; nhớ lại thì bài toán từ hàm mũ trở thành đa thức</td><td>D1–D7; liên hệ B1 (cây đệ quy)</td><td>“Cây đệ quy có các nhánh trùng nhau không? Trạng thái có thể mô tả bằng vài số không?”</td></tr>
+<tr><td><b>7. Chọn phần tử tốt nhất hiện tại</b></td><td>Liên tục lấy lựa chọn tốt nhất cục bộ; heap làm việc lấy đó trở nên rẻ</td><td>A7, A6, S2, G4 (Dijkstra = tham lam + heap), G5</td><td>“Chọn cái tốt nhất ngay bây giờ có bao giờ làm hỏng tương lai không? Có tìm được phản ví dụ không?”</td></tr>
+<tr><td><b>8. Mô hình hóa lại</b></td><td>Biến bài lạ thành bài quen bằng cách đổi cách biểu diễn</td><td>Mọi nút. Ví dụ: lưới thành đồ thị, tổng đoạn thành hiệu tiền tố, đáp án thành vị từ đơn điệu, khoảng thành sự kiện, chuỗi thành bảng đếm</td><td>“Bài này ‘thực ra’ là bài quen thuộc nào?”</td></tr>
+</tbody></table>
+<div class="box dsa"><span class="bt">Ví dụ: cùng một họ, nhiều kỹ thuật</span><p>Họ <b>tính đơn điệu</b> nối 5 kỹ thuật tưởng như khác nhau:</p>
+<ul>
+<li>Two pointers: tổng của hai đầu tăng khi dịch con trỏ trái.</li>
+<li>Sliding window: cửa sổ không hợp lệ thì mở rộng thêm vẫn không hợp lệ.</li>
+<li>Binary search trên đáp án: nếu làm được với X thì cũng làm được với mọi giá trị lớn hơn X.</li>
+<li>Monotonic stack: phần tử bị che sẽ không bao giờ là đáp án nữa.</li>
+<li>LIS O(n log n): mảng “đuôi nhỏ nhất” luôn tăng dần.</li>
+</ul>
+<p>Hiểu họ tư duy này thì khi gặp bài có tính đơn điệu, người học sẽ thử cả năm công cụ thay vì chỉ một.</p></div>
+
+<!-- 3 -->
+<h2 id="s3" class="newpage">3. Tầng 0 · Nền tảng</h2>
+<div class="node"><div class="nh"><span class="code">F1</span><span class="nm">Độ phức tạp và ước lượng từ ràng buộc</span><span class="tier core">Cốt lõi</span></div>
+<div class="nb">
+<div>Bản chất</div><div>Đo số phép tính và lượng bộ nhớ theo kích thước đầu vào n. Từ ràng buộc của đề suy ra độ phức tạp cần đạt, trước khi nghĩ thuật toán.</div>
+<div>Kiến thức chính</div><div>O(1), O(log n), O(n), O(n log n), O(n²), O(2<sup>n</sup>), O(n!); quy tắc khoảng 10<sup>7</sup>–10<sup>8</sup> phép tính mỗi giây; độ phức tạp trung bình (amortized) của mảng động và hash; độ phức tạp của đệ quy (số nút × việc mỗi nút).</div>
+<div>Bảng ràng buộc</div><div>n ≤ 12: O(n!) · n ≤ 20–25: O(2<sup>n</sup>) · n ≤ 500: O(n³) · n ≤ 5·10<sup>3</sup>: O(n²) · n ≤ 10<sup>6</sup>: O(n log n) hoặc O(n) · giá trị ≤ 10<sup>9</sup>: O(log V) (binary search trên đáp án).</div>
+<div>Bẫy</div><div>Quên chi phí của thao tác “ẩn”: cắt chuỗi, <code>in</code> trên list, nối chuỗi trong vòng lặp, sắp xếp lại nhiều lần.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">F2</span><span class="nm">Mảng, chuỗi, ma trận, mô phỏng</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">2.937 bài (79,1%) · E 653 / M 1.533 / H 751 · rating TV 1.658 · 1.939 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Truy cập theo chỉ số O(1), lưu liên tiếp trong bộ nhớ. Đây là “mặt bằng” để mọi kỹ thuật khác thao tác trên đó.</div>
+<div>Kiến thức chính</div><div>Duyệt xuôi và ngược; xử lý tại chỗ (in-place) bằng con trỏ đọc và con trỏ ghi; hoán đổi; đảo đoạn; duyệt ma trận theo hàng, cột, đường chéo, xoắn ốc; chuỗi bất biến trong Python (dùng list rồi <code>join</code>); mã ký tự (<code>ord</code>/<code>chr</code>).</div>
+<div>Tín hiệu</div><div>Hầu như mọi đề. Bài thuần mô phỏng thì có lời mô tả quy trình từng bước.</div>
+<div>Bẫy</div><div>Lệch chỉ số (off-by-one), sửa mảng trong khi duyệt, tràn biên ma trận.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">F3</span><span class="nm">Hash map/set và đếm tần suất</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">871 bài (23,5%) · E 204 / M 491 / H 176 · rating TV 1.606 · 581 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Tra cứu, thêm, xóa trung bình O(1) theo khóa. Dùng để biến “tìm kiếm lại” O(n) thành O(1).</div>
+<div>Kiến thức chính</div><div><code>dict</code>, <code>set</code>, <code>Counter</code>, <code>defaultdict</code>; mẫu “đã thấy gì trước đó” (Two Sum); nhóm theo khóa chuẩn hóa (anagram: chuỗi đã sắp xếp hoặc bộ đếm 26 ký tự làm khóa); đếm tần suất.</div>
+<div>Tín hiệu</div><div>“Có tồn tại…”, “đếm số lần”, “nhóm các phần tử giống nhau”, “trùng lặp”, cần chỉ số mà mảng chưa sắp xếp.</div>
+<div>Dễ nhầm với</div><div>A1 two pointers: nếu mảng đã sắp xếp và cần bộ nhớ O(1) thì dùng two pointers thay cho hash.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">F4</span><span class="nm">Sắp xếp và khóa so sánh tùy biến</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">548 bài (14,8%) · E 99 / M 311 / H 138 · rating TV 1.638 · 333 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Sắp xếp tạo ra <i>thứ tự</i>, tức tạo ra tính đơn điệu, nền cho two pointers, binary search, greedy và khoảng. Chi phí O(n log n) thường chấp nhận được.</div>
+<div>Kiến thức chính</div><div><code>sorted(key=…)</code>, sắp theo nhiều khóa, sắp ổn định; counting sort và bucket sort khi miền giá trị nhỏ; ý tưởng merge sort và quickselect (xem nút K).</div>
+<div>Tín hiệu</div><div>Thứ tự ban đầu không quan trọng; cần ghép cặp, gộp khoảng, chọn theo hạn chót; “lớn thứ k”.</div>
+<div>Bẫy</div><div>Sắp xếp làm mất chỉ số gốc (cần lưu cặp (giá trị, chỉ số)); sắp xếp khi đề yêu cầu giữ thứ tự.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">F5</span><span class="nm">Toán và bit cơ bản</span><span class="tier core">Cốt lõi</span><span class="tier ext">phần mẹo bit: Mở rộng</span></div>
+<div class="stats">944 bài (25,4%) · E 215 / M 441 / H 288 · rating TV 1.674 · 608 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Các công cụ số học xuất hiện như “phụ kiện” trong bài thuật toán.</div>
+<div>Kiến thức chính</div><div>Chia lấy dư và phép modulo 10<sup>9</sup>+7; GCD (Euclid); kiểm tra nguyên tố, sàng Eratosthenes; tách chữ số; tràn số. Bit: AND/OR/XOR, dịch bit, <code>x &amp; (x−1)</code>, XOR khử cặp (Single Number), duyệt tập con bằng mask khi n ≤ 20.</div>
+<div>Tín hiệu</div><div>“Modulo 10<sup>9</sup>+7”, “chia hết”, “ước chung”, “xuất hiện đúng một lần”, “lũy thừa của 2”.</div>
+<div>Ranh giới</div><div>Tổ hợp, nghịch đảo modulo, định lý Fermat, DP bitmask thuộc nhóm ngoài phạm vi (X3, X4).</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">F6</span><span class="nm">Đệ quy và ngăn xếp lời gọi</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">≥ 51 bài mang nhãn (nhãn bị gán thiếu; thực tế đệ quy có mặt ở hầu hết bài cây, backtracking, DP top-down)</div>
+<div class="nb">
+<div>Bản chất</div><div>Hàm gọi chính nó trên bài toán nhỏ hơn. Cần trường hợp cơ sở và bước tiến về trường hợp cơ sở. Máy dùng ngăn xếp lời gọi để nhớ “đang ở đâu”.</div>
+<div>Kiến thức chính</div><div>Ba câu hỏi khi viết đệ quy: hàm trả về gì, trường hợp cơ sở là gì, ghép kết quả con thế nào; vẽ cây đệ quy; độ sâu tối đa (giới hạn đệ quy của Python, <code>sys.setrecursionlimit</code>); chuyển đệ quy thành vòng lặp với stack.</div>
+<div>Là cầu nối tới</div><div>S3 (cây), B1 (backtracking), D1 (memoization), K (chia để trị).</div>
+<div>Bẫy</div><div>Thiếu trường hợp cơ sở; dùng chung đối tượng mutable giữa các nhánh mà không hoàn tác.</div>
+</div></div>
+
+<!-- 4 -->
+<h2 id="s4" class="newpage">4. Tầng 1 · Kỹ thuật trên dãy</h2>
+<div class="node"><div class="nh"><span class="code">A1</span><span class="nm">Two pointers</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">261 bài (7,0%) · E 71 / M 154 / H 36 · rating TV 1.563 · 190 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Hai chỉ số di chuyển có quy tắc. Mỗi bước loại bỏ ít nhất một ứng viên, nên tổng số bước là O(n) thay vì O(n²).</div>
+<div>Ba biến thể</div><div>(1) <b>Đối đầu</b> từ hai đầu mảng đã sắp xếp (2Sum, 3Sum, Container With Most Water). (2) <b>Cùng chiều</b>: con trỏ đọc và con trỏ ghi (xóa trùng tại chỗ). (3) <b>Nhanh–chậm</b> trên danh sách liên kết (xem S1).</div>
+<div>Tín hiệu</div><div>Mảng đã sắp xếp (hoặc có thể sắp xếp); tìm cặp hoặc bộ ba; palindrome; sửa mảng tại chỗ với bộ nhớ O(1).</div>
+<div>Bất biến</div><div>Mọi cặp nằm ngoài [L, R] đã được xét hoặc đã chắc chắn không phải đáp án.</div>
+<div>Dễ nhầm với</div><div>F3 hash (mảng chưa sắp xếp, cần chỉ số gốc); A2 sliding window (đoạn liên tiếp với điều kiện cửa sổ).</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">A2</span><span class="nm">Sliding window</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">176 bài (4,7%) · E 20 / M 102 / H 54 · rating TV 1.758 · 104 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Two pointers cùng chiều trên một <i>đoạn liên tiếp</i>, kèm trạng thái của cửa sổ (tổng, bảng đếm). Mở rộng bên phải, co bên trái khi vi phạm điều kiện.</div>
+<div>Biến thể</div><div>Cửa sổ cố định kích thước k; cửa sổ co giãn tìm dài nhất (cập nhật đáp án sau vòng co) hoặc ngắn nhất (cập nhật bên trong vòng co); đếm số đoạn bằng hiệu: at_most(k) − at_most(k−1).</div>
+<div>Tín hiệu</div><div>“Đoạn con hoặc chuỗi con liên tiếp dài nhất, ngắn nhất, đếm số đoạn… sao cho…”, với điều kiện <b>đơn điệu</b>.</div>
+<div>Điều kiện hỏng</div><div>Điều kiện không đơn điệu (ví dụ tổng có số âm). Khi đó dùng A3 prefix sum kết hợp hash.</div>
+<div>Kết hợp thường gặp</div><div>+ hash/bộ đếm (F3); + monotonic deque để lấy max/min cửa sổ (M); + binary search trên độ dài.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">A3</span><span class="nm">Prefix sum và mảng hiệu</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">274 bài (7,4%) · E 21 / M 166 / H 87 · rating TV 1.898 · 156 có notebook · đang tăng trong đề mới</div>
+<div class="nb">
+<div>Bản chất</div><div>P[i] = tổng a[0..i−1], nên tổng đoạn [l, r) = P[r] − P[l] tính trong O(1). “Đoạn con có tính chất X” trở thành “cặp tiền tố có hiệu thỏa X”.</div>
+<div>Biến thể</div><div>Prefix sum kết hợp hash map đếm (Subarray Sum Equals K); prefix theo modulo; prefix sum 2D; mảng hiệu để cộng đoạn nhiều lần trong O(1) rồi cộng dồn; prefix XOR, prefix đếm.</div>
+<div>Tín hiệu</div><div>Nhiều truy vấn tổng đoạn; đếm đoạn có tổng hoặc trung bình bằng k; mảng có số âm; “cộng v vào đoạn [l, r]” nhiều lần.</div>
+<div>Bẫy</div><div>Quên tiền tố rỗng P[0] = 0 (khởi tạo <code>{0: 1}</code> trong bảng đếm); lệch chỉ số giữa P và a.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">A4</span><span class="nm">Binary search: trên chỉ số và trên miền đáp án</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">350 bài (9,4%) · E 31 / M 187 / H 132 · rating TV 1.972 · 208 có notebook · có mặt ở 19% dải Hard mở đầu</div>
+<div class="nb">
+<div>Bản chất</div><div>Tìm ranh giới của một <b>vị từ đơn điệu</b> (F F F T T T) trong O(log n). Mảng đã sắp xếp chỉ là một trường hợp riêng.</div>
+<div>Template</div><div><code>lo, hi = 0, n</code> · <code>while lo &lt; hi: mid = (lo+hi)//2; if ok(mid): hi = mid else: lo = mid+1</code> · trả về <code>lo</code> là vị trí T đầu tiên. Bất biến: mọi chỉ số &lt; lo là F, mọi chỉ số ≥ hi là T.</div>
+<div>Biến thể</div><div>lower_bound và upper_bound (<code>bisect</code>); mảng xoay; tìm đỉnh; <b>binary search trên đáp án</b>: “giá trị nhỏ nhất X sao cho làm được” (Koko, chia mảng, giao hàng trong D ngày); tìm trên số thực.</div>
+<div>Tín hiệu</div><div>Mảng đã sắp xếp; “nhỏ nhất của giá trị lớn nhất” hoặc “lớn nhất của giá trị nhỏ nhất”; giá trị đáp án tới 10<sup>9</sup>; có hàm kiểm tra “làm được với X không” dễ viết.</div>
+<div>Kết hợp</div><div>+ greedy (hàm kiểm tra), + prefix sum, + DP (LIS O(n log n)), + sliding window.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">A5</span><span class="nm">Stack, monotonic stack (và monotonic queue)</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">206 bài (5,6%) · E 24 / M 114 / H 68 · rating TV 1.876 · 140 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Stack (LIFO) xử lý cấu trúc lồng nhau. <b>Monotonic stack</b> giữ các phần tử theo thứ tự tăng hoặc giảm. Phần tử bị pop là phần tử “bị che vĩnh viễn”, và lúc bị pop chính là lúc tìm ra đáp án cho nó. Mỗi phần tử vào và ra một lần nên tổng là O(n).</div>
+<div>Biến thể</div><div>Ngoặc hợp lệ, tính biểu thức, giải mã chuỗi lồng; phần tử lớn hơn hoặc nhỏ hơn kế tiếp; nhiệt độ hằng ngày; hình chữ nhật lớn nhất trong histogram; đóng góp min/max của mọi đoạn con. Monotonic <b>deque</b>: max của mọi cửa sổ cỡ k (nút M, mở rộng).</div>
+<div>Tín hiệu</div><div>“Gần nhất bên trái/phải mà lớn hơn/nhỏ hơn”; cấu trúc lồng nhau; xử lý theo thứ tự ngược lại thứ tự vào.</div>
+<div>Dễ nhầm với</div><div>Heap (S2): cần min/max của <i>toàn bộ</i> tập động chứ không phải phần tử gần nhất.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">A6</span><span class="nm">Khoảng (intervals) và quét sự kiện</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">≈ 38 bài theo từ khóa tên bài (ước lượng) · rating TV 1.869 · phổ biến trong phỏng vấn</div>
+<div class="nb">
+<div>Bản chất</div><div>Sắp xếp các khoảng theo điểm đầu hoặc điểm cuối rồi quét một lượt. Hoặc tách mỗi khoảng thành hai sự kiện (+1 khi mở, −1 khi đóng) và quét theo thời gian.</div>
+<div>Biến thể</div><div>Gộp khoảng (sắp theo điểm đầu); chọn nhiều khoảng không chồng nhất (sắp theo điểm cuối, tham lam); số phòng họp tối thiểu (heap các điểm kết thúc, hoặc quét sự kiện); chèn khoảng.</div>
+<div>Tín hiệu</div><div>Danh sách [start, end]; lịch họp; “chồng lấn”; “ít nhất bao nhiêu phòng hoặc mũi tên”.</div>
+<div>Bẫy</div><div>Khoảng chạm nhau ở đầu mút có tính là chồng lấn không (đọc kỹ đề); sắp theo sai đầu mút.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">A7</span><span class="nm">Greedy (tham lam)</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">479 bài (12,9%) · E 51 / M 326 / H 102 · rating TV 1.704 · 272 có notebook · đi cùng Sorting ở 178 bài</div>
+<div class="nb">
+<div>Bản chất</div><div>Ở mỗi bước chọn lựa chọn tốt nhất cục bộ và không quay lại. Chỉ đúng khi chứng minh được (lập luận hoán đổi: đổi lời giải tối ưu bất kỳ sang lựa chọn tham lam mà không làm tệ đi).</div>
+<div>Biến thể</div><div>Sắp xếp rồi chọn (theo hạn chót hoặc điểm kết thúc); tham lam kết hợp heap (luôn lấy rẻ nhất hoặc lớn nhất hiện tại); với tới xa nhất (Jump Game); phân phối hai lượt trái sang phải rồi phải sang trái (Candy).</div>
+<div>Tín hiệu</div><div>“Ít nhất”, “nhiều nhất” với lựa chọn đơn giản; có thể sắp xếp theo một khóa tự nhiên; ràng buộc n lớn (10<sup>5</sup>) không cho phép DP O(n²).</div>
+<div>Dễ nhầm với</div><div>DP (cặp đồng xuất hiện 67 bài): <b>luôn thử tìm phản ví dụ</b> cho lựa chọn tham lam. Nếu tìm được thì chuyển sang DP.</div>
+</div></div>
+
+<!-- 5 -->
+<h2 id="s5" class="newpage">5. Tầng 2 · Cấu trúc dữ liệu</h2>
+<div class="node"><div class="nh"><span class="code">S1</span><span class="nm">Linked list</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">82 bài (2,2%) · E 16 / M 59 / H 7 · rating TV 1.428 · 73 có notebook · chủ đề “rẻ”, học nhanh</div>
+<div class="nb">
+<div>Bản chất</div><div>Các nút nối bằng con trỏ. Chèn và xóa O(1) khi đã có con trỏ tới vị trí; không truy cập ngẫu nhiên được.</div>
+<div>Kỹ thuật</div><div>Nút giả (dummy) đầu danh sách; đảo danh sách (prev/curr/next); nhanh–chậm: tìm giữa, phát hiện chu trình và điểm vào chu trình (Floyd); trộn hai danh sách đã sắp xếp; khoảng cách k giữa hai con trỏ.</div>
+<div>Tín hiệu</div><div>Đầu vào là <code>ListNode</code>; “chu trình”; “phần tử thứ k từ cuối”; “đảo theo nhóm k”.</div>
+<div>Bẫy</div><div>Mất con trỏ khi nối lại; quên xử lý danh sách rỗng hoặc một nút.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">S3</span><span class="nm">Cây nhị phân: DFS và BFS trên cây</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">272 bài (7,3%) · E 40 / M 161 / H 71 · rating TV 1.912 · 207 có notebook · Tree đi cùng DFS ở 218 bài</div>
+<div class="nb">
+<div>Bản chất</div><div>Mỗi cây con lại là một cây, nên bài trên cây là bài đệ quy tự nhiên. Hai kiểu tư duy: <b>từ trên xuống</b> (truyền tham số xuống con) và <b>từ dưới lên</b> (con trả về thông tin, cha tổng hợp, theo thứ tự hậu tự).</div>
+<div>Kỹ thuật</div><div>Duyệt tiền tự, trung tự, hậu tự (đệ quy và dùng stack); BFS theo tầng (queue, xử lý theo <code>len(q)</code>); chiều cao, đường kính, đường đi có tổng; cây đối xứng; tổ tiên chung thấp nhất (LCA); dựng cây từ hai phép duyệt; tuần tự hóa cây.</div>
+<div>Tín hiệu</div><div><code>TreeNode</code>; “theo từng tầng” (BFS); “đường đi”, “chiều cao”, “cân bằng” (DFS từ dưới lên).</div>
+<div>Là nền cho</div><div>S2 heap, S4 BST, S5 trie, S6 union-find (rừng), G1 đồ thị, D7 DP trên cây.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">S4</span><span class="nm">Cây tìm kiếm nhị phân (BST)</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">43 bài (1,2%) · E 10 / M 28 / H 5 · rating TV 1.562 · 38 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Bất biến: trái &lt; nút &lt; phải với <i>mọi</i> nút. Hệ quả: duyệt trung tự cho dãy tăng; tìm kiếm theo một nhánh như binary search.</div>
+<div>Kỹ thuật</div><div>Kiểm tra BST hợp lệ (truyền khoảng [min, max] xuống); phần tử nhỏ thứ k (duyệt trung tự); tìm, chèn, xóa; LCA trên BST; dựng BST cân bằng từ mảng đã sắp xếp.</div>
+<div>Bẫy</div><div>Chỉ so sánh nút với hai con trực tiếp khi kiểm tra BST, thay vì so với cả khoảng giá trị.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">S2</span><span class="nm">Heap / priority queue</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">222 bài (6,0%) · E 17 / M 120 / H 85 · rating TV 1.845 · 122 có notebook · 10,6% dải Hard mở đầu</div>
+<div class="nb">
+<div>Bản chất</div><div>Cây nhị phân đầy đủ lưu trong mảng, cha ≤ con (min-heap). Lấy min O(1), đẩy vào và lấy ra O(log n), heapify O(n).</div>
+<div>Kỹ thuật</div><div><code>heapq</code> (min-heap; dùng giá trị âm cho max-heap; tuple để kèm khóa phụ); top-K bằng heap kích thước k; trộn k danh sách; hai heap cho trung vị của dòng dữ liệu; lập lịch với heap thời điểm kết thúc; xóa trễ (lazy deletion).</div>
+<div>Tín hiệu</div><div>“k lớn nhất / nhỏ nhất / gần nhất”, “liên tục lấy phần tử nhỏ nhất”, dòng dữ liệu, gộp nhiều nguồn đã sắp xếp.</div>
+<div>Kết hợp</div><div>+ greedy (64 bài), + đồ thị (Dijkstra), + khoảng (phòng họp).</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">S5</span><span class="nm">Trie (cây tiền tố)</span><span class="tier ext">Mở rộng</span></div>
+<div class="stats">61 bài (1,6%) · E 6 / M 28 / H 27 · rating TV 1.836 · 40 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Cây mà mỗi cạnh là một ký tự, nên các chuỗi chung tiền tố dùng chung đường đi. Tìm theo tiền tố mất O(độ dài).</div>
+<div>Kỹ thuật</div><div>Cài đặt bằng dict lồng nhau; đánh dấu kết thúc từ; Trie kết hợp DFS trên lưới (Word Search II); Trie nhị phân cho bài XOR lớn nhất.</div>
+<div>Tín hiệu</div><div>Nhiều từ, tiền tố chung, tự động gợi ý, “từ có trong từ điển”.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">S6</span><span class="nm">Union-Find (Disjoint Set Union)</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">97 bài (2,6%) · E 1 / M 50 / H 46 · rating TV 2.007 · 54 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Rừng các cây cha. Mỗi tập có một đại diện. <code>find</code> có nén đường đi và <code>union</code> theo kích thước gần như O(1) mỗi thao tác.</div>
+<div>Template</div><div><code>def find(x): while p[x] != x: p[x] = p[p[x]]; x = p[x]; return x</code> · <code>union(a, b)</code>: nối gốc nhỏ vào gốc lớn, trả về False nếu đã cùng tập (dùng để phát hiện chu trình hoặc cạnh thừa).</div>
+<div>Tín hiệu</div><div>Kết nối được thêm dần; đếm nhóm hoặc thành phần; “cạnh thừa”; gộp tài khoản; câu hỏi “có cùng nhóm không” xen kẽ với thao tác gộp.</div>
+<div>Dễ nhầm với</div><div>G1 DFS/BFS: khi đồ thị tĩnh thì cả hai đều được; khi cạnh được thêm dần thì union-find thắng.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">S7</span><span class="nm">Thiết kế cấu trúc dữ liệu</span><span class="tier core">Cốt lõi (mức cơ bản)</span></div>
+<div class="stats">133 bài (3,6%) · E 16 / M 85 / H 32 · rating TV 1.663 · 102 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Ghép các cấu trúc cơ bản để mỗi thao tác của một API đạt độ phức tạp yêu cầu.</div>
+<div>Bài kinh điển</div><div>LRU Cache (hash map + danh sách liên kết đôi); Min Stack (stack lưu kèm min); Queue bằng hai stack; Median Finder (hai heap); Implement Trie; iterator.</div>
+<div>Tín hiệu</div><div>“Thiết kế lớp với các phương thức… mỗi thao tác O(1) hoặc O(log n)”.</div>
+</div></div>
+
+<!-- 6 -->
+<h2 id="s6" class="newpage">6. Tầng 3 · Tìm kiếm và đồ thị</h2>
+<div class="node"><div class="nh"><span class="code">B1</span><span class="nm">Backtracking (quay lui)</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">114 bài (3,1%) · E 3 / M 77 / H 34 · rating TV 1.820 · 84 có notebook · phổ biến ở bài kinh điển (ID thấp)</div>
+<div class="nb">
+<div>Bản chất</div><div>DFS trên cây quyết định: chọn, đệ quy, <b>hoàn tác</b>. Liệt kê mọi lời giải; cắt nhánh khi biết chắc nhánh đó không dẫn tới lời giải.</div>
+<div>Template</div><div><code>def bt(i, path): if xong: res.append(path[:]); return · for c in lựa_chọn(i): path.append(c); bt(…); path.pop()</code></div>
+<div>Biến thể</div><div>Tập con, hoán vị, tổ hợp (có hoặc không có phần tử trùng: sắp xếp rồi bỏ qua phần tử trùng ở cùng tầng); tổng tổ hợp; N-Queens; Sudoku; tìm từ trên lưới; chia chuỗi palindrome.</div>
+<div>Tín hiệu</div><div>“Liệt kê tất cả…”, “mọi cách…”; n nhỏ (≤ 10–20); độ phức tạp đầu ra là hàm mũ.</div>
+<div>Dễ nhầm với</div><div>DP: nếu chỉ cần <i>đếm</i> hoặc tối ưu (không cần liệt kê) và có bài toán con trùng thì dùng memo hoặc DP.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">G1</span><span class="nm">Đồ thị và lưới: biểu diễn, DFS/BFS, thành phần liên thông</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">289 bài (7,8%; các bài DFS/BFS/Graph không phải cây) · E 7 / M 158 / H 124 · rating TV 1.954 · 173 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Đỉnh và cạnh. Lưới là đồ thị ngầm với 4 (hoặc 8) hướng. Duyệt cần tập <code>visited</code> để không thăm lại đỉnh.</div>
+<div>Kỹ thuật</div><div>Danh sách kề từ danh sách cạnh; đếm đảo và loang (flood fill); thành phần liên thông; phát hiện chu trình (vô hướng: cha; có hướng: ba màu); tô hai màu (đồ thị hai phía); sao chép đồ thị.</div>
+<div>Tín hiệu</div><div>Danh sách cạnh hoặc quan hệ; lưới ký tự hoặc số; “đảo”, “vùng”, “kết nối”, “có đường đi không”.</div>
+<div>Bẫy</div><div>Đánh dấu thăm muộn (sau khi pop) làm một đỉnh vào hàng đợi nhiều lần; đệ quy quá sâu trên lưới lớn.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">G2</span><span class="nm">BFS đường ngắn nhất và BFS đa nguồn</span><span class="tier core">Cốt lõi</span></div>
+<div class="nb">
+<div>Bản chất</div><div>Khi mọi cạnh cùng chi phí, BFS duyệt theo khoảng cách tăng dần. Lần đầu chạm tới một đỉnh chính là đường ngắn nhất tới đỉnh đó.</div>
+<div>Biến thể</div><div>BFS từ một nguồn; <b>đa nguồn</b> (đẩy mọi nguồn vào hàng đợi ban đầu: cam thối, khoảng cách tới số 0 gần nhất); BFS trên không gian trạng thái (Word Ladder, Open the Lock); 0-1 BFS (mở rộng).</div>
+<div>Tín hiệu</div><div>“Số bước ít nhất”, “thời gian ngắn nhất để lan truyền”, “biến A thành B với ít phép nhất”.</div>
+<div>Dễ nhầm với</div><div>DFS (không cho đường ngắn nhất); Dijkstra (khi cạnh có trọng số khác nhau).</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">G3</span><span class="nm">Sắp xếp tô-pô</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">40 bài (1,1%) · E 0 / M 14 / H 26 · rating TV 2.126 · 22 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Thứ tự tuyến tính của đồ thị có hướng không chu trình (DAG) sao cho mọi cạnh u → v có u đứng trước v. Thuật toán Kahn: lần lượt lấy các đỉnh có bậc vào bằng 0.</div>
+<div>Biến thể</div><div>Course Schedule I/II (phát hiện chu trình có hướng, xuất thứ tự); thứ tự chữ cái của ngôn ngữ ngoài hành tinh; DP trên DAG theo thứ tự tô-pô (đường đi dài nhất).</div>
+<div>Tín hiệu</div><div>“Điều kiện tiên quyết”, “phụ thuộc”, “thứ tự thực hiện”, “có thể hoàn thành tất cả không”.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">G4</span><span class="nm">Dijkstra: đường ngắn nhất có trọng số</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">47 bài (1,3%) · E 0 / M 26 / H 21 · rating TV 2.077 · 22 có notebook · cặp Graph + Heap phổ biến nhất trong Hard ≤ 2.200</div>
+<div class="nb">
+<div>Bản chất</div><div>BFS tổng quát cho trọng số không âm: luôn mở rộng đỉnh có khoảng cách tạm nhỏ nhất (tham lam kết hợp heap). Độ phức tạp O((V + E) log V).</div>
+<div>Template</div><div><code>dist = {src: 0}; pq = [(0, src)]</code> · <code>while pq: d, u = heappop(pq); if d &gt; dist[u]: continue; for v, w in g[u]: if d + w &lt; dist.get(v, inf): dist[v] = d + w; heappush(pq, (d + w, v))</code></div>
+<div>Biến thể</div><div>Network Delay Time; đường đi ít nỗ lực nhất trên lưới (trọng số = chênh lệch độ cao); trạng thái mở rộng (đỉnh, số lần dừng); Bellman-Ford khi có trọng số âm (chỉ cần biết tên và điều kiện dùng).</div>
+<div>Điều kiện hỏng</div><div>Cạnh có trọng số âm.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">G5</span><span class="nm">Cây khung nhỏ nhất (MST)</span><span class="tier ext">Mở rộng</span></div>
+<div class="stats">6 bài mang nhãn · rating TV 2.069</div>
+<div class="nb">
+<div>Bản chất</div><div>Nối mọi đỉnh với tổng trọng số nhỏ nhất. Kruskal: sắp xếp cạnh rồi dùng union-find; Prim: dùng heap.</div>
+<div>Tín hiệu</div><div>“Nối tất cả các điểm với chi phí nhỏ nhất” (Min Cost to Connect All Points).</div>
+</div></div>
+
+<!-- 7 -->
+<h2 id="s7" class="newpage">7. Tầng 4 · Quy hoạch động</h2>
+<div class="box key"><span class="bt">Vì sao DP chiếm thời lượng lớn nhất</span><p>DP chiếm 18,4% repository, ổn định qua mọi giai đoạn ra đề. Tỷ lệ DP tăng từ 16% ở dải rating 1.400–1.900 lên 34% ở dải Hard mở đầu (Tài liệu 2.1, Mục 6). Mọi bài DP đều theo cùng một quy trình 5 bước: (1) định nghĩa trạng thái <code>dp[...]</code> bằng lời; (2) công thức chuyển; (3) trường hợp cơ sở; (4) thứ tự tính; (5) đáp án nằm ở đâu. Thường đi theo lộ trình <b>đệ quy → memoization → bảng → tối ưu bộ nhớ</b>.</p></div>
+
+<div class="node"><div class="nh"><span class="code">D1</span><span class="nm">Memoization: đệ quy có nhớ</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">≥ 44 bài mang nhãn (gán thiếu nhiều) · rating TV 2.249 (nhãn chủ yếu được gán cho bài khó)</div>
+<div class="nb">
+<div>Bản chất</div><div>Viết lời giải đệ quy tự nhiên, rồi lưu kết quả theo tham số để không tính lại (<code>@cache</code>). Cầu nối giữa backtracking và DP dạng bảng.</div>
+<div>Nhận biết</div><div>Vẽ cây đệ quy và thấy cùng một bộ tham số xuất hiện nhiều lần.</div>
+<div>Bẫy</div><div>Tham số không băm được (list), nên chuyển sang chỉ số hoặc tuple; tham số thừa làm số trạng thái bùng nổ.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">D2</span><span class="nm">DP 1 chiều (dãy tuyến tính)</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">Thuộc nhóm DP: 683 bài (18,4%) · E 15 / M 331 / H 337 · rating TV 2.071 · 363 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div><code>dp[i]</code> là đáp án cho tiền tố hoặc vị trí i, tính từ vài trạng thái trước đó.</div>
+<div>Bài kinh điển</div><div>Leo cầu thang; House Robber (chọn hoặc bỏ); Maximum Subarray (Kadane); Decode Ways; Word Break; Coin Change (chuyển sang D4); mua bán cổ phiếu (máy trạng thái: đang giữ hoặc không giữ).</div>
+<div>Tín hiệu</div><div>“Số cách”, “lớn nhất/nhỏ nhất” trên dãy, mà lựa chọn ở bước i phụ thuộc vài bước trước.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">D3</span><span class="nm">DP lưới và 2 chiều</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">61 bài mang DP + Matrix · E 0 / M 31 / H 30 · rating TV 2.001</div>
+<div class="nb">
+<div>Bản chất</div><div><code>dp[i][j]</code> theo hai chỉ số: ô lưới, hoặc cặp (vị trí, trạng thái phụ).</div>
+<div>Bài kinh điển</div><div>Unique Paths (có vật cản); Minimum Path Sum; hình vuông lớn nhất toàn 1; tam giác; tối ưu bộ nhớ bằng một hàng.</div>
+<div>Tín hiệu</div><div>Lưới chỉ đi sang phải hoặc xuống dưới; “đếm đường đi”, “tổng nhỏ nhất” trên lưới.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">D4</span><span class="nm">Knapsack: 0/1 và không giới hạn</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">≥ 21 bài theo nhãn và từ khóa (thực tế nhiều hơn) · rating TV 1.879</div>
+<div class="nb">
+<div>Bản chất</div><div><code>dp[s]</code> theo tổng hoặc sức chứa. 0/1 (mỗi món dùng một lần): duyệt s <b>giảm dần</b>. Không giới hạn: duyệt s <b>tăng dần</b>.</div>
+<div>Bài kinh điển</div><div>Partition Equal Subset Sum; Target Sum; Coin Change (ít đồng xu nhất); Coin Change II (số cách: vòng ngoài là đồng xu để không đếm trùng hoán vị); Last Stone Weight II.</div>
+<div>Tín hiệu</div><div>Chọn tập con với giới hạn tổng; “có thể tạo ra tổng S không”, “bao nhiêu cách tạo ra S”.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">D5</span><span class="nm">DP trên chuỗi</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">144 bài mang DP + String · E 3 / M 64 / H 77 · rating TV 2.062 · 77 có notebook</div>
+<div class="nb">
+<div>Bản chất</div><div>Hai chuỗi: <code>dp[i][j]</code> cho hai tiền tố (LCS, Edit Distance). Một chuỗi: <code>dp[l][r]</code> cho đoạn con (palindrome).</div>
+<div>Bài kinh điển</div><div>Longest Common Subsequence; Edit Distance; Longest Palindromic Substring (mở rộng từ tâm hoặc DP); Longest Palindromic Subsequence; Distinct Subsequences; khớp mẫu có ký tự đại diện (Hard mở đầu).</div>
+<div>Tín hiệu</div><div>Hai chuỗi và “biến đổi”, “chung”, “khớp”; palindrome trên đoạn con.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">D6</span><span class="nm">Dãy con tăng dài nhất (LIS)</span><span class="tier core">Cốt lõi</span></div>
+<div class="stats">≥ 14 bài theo nhãn và từ khóa · rating TV 2.171</div>
+<div class="nb">
+<div>Bản chất</div><div>O(n²): <code>dp[i]</code> = độ dài LIS kết thúc tại i. O(n log n): mảng “đuôi nhỏ nhất” luôn tăng, dùng binary search để thay thế phần tử. Đây là giao điểm của DP với họ tư duy tính đơn điệu.</div>
+<div>Biến thể</div><div>Đếm số LIS; Russian Doll Envelopes (sắp theo chiều rộng tăng, chiều cao giảm, rồi tìm LIS); chuỗi cặp dài nhất.</div>
+</div></div>
+
+<div class="node"><div class="nh"><span class="code">D7</span><span class="nm">DP trên cây và DP khoảng</span><span class="tier ext">Mở rộng</span></div>
+<div class="stats">Tree DP ≥ 31 bài · rating TV 1.911</div>
+<div class="nb">
+<div>Bản chất</div><div>DP trên cây: mỗi nút trả về một bộ trạng thái (ví dụ chọn hoặc không chọn nút) theo thứ tự hậu tự (House Robber III, Binary Tree Maximum Path Sum). DP khoảng: <code>dp[l][r]</code> chọn điểm chia k (Burst Balloons). Dạng này thường ở mức Hard trên 2.200, nên chỉ học khi còn thời gian.</div>
+</div></div>
+
+<!-- 8 -->
+<h2 id="s8" class="newpage">8. Ngoài phạm vi 7 ngày: học sau khóa</h2>
+<p>Các chủ đề dưới đây tập trung ở dải rating trên 2.200 hoặc cần kiến thức chuyên biệt dài (Tài liệu 2.1, Mục 5). Biết <i>tên</i> và <i>tín hiệu</i> của chúng vẫn có ích: khi gặp, người học nhận ra đây là bài cần công cụ chưa học, thay vì mất thời gian cố giải bằng công cụ sai.</p>
+<table class="compact">
+<thead><tr><th style="width:5%">Mã</th><th style="width:21%">Chủ đề</th><th class="c">Số bài</th><th class="c">Rating TV</th><th style="width:30%">Tín hiệu nhận biết</th><th>Khi nào học</th></tr></thead>
+<tbody>
+<tr><td>X1</td><td>Segment Tree, Fenwick (BIT)</td><td class="c">96</td><td class="c">2.320</td><td>Nhiều truy vấn đoạn <i>xen kẽ</i> với cập nhật điểm hoặc đoạn</td><td>Sau khóa, khi đã vững prefix sum</td></tr>
+<tr><td>X2</td><td>Ordered Set (SortedList)</td><td class="c">80</td><td class="c">2.136</td><td>Cần tìm phần tử kế trước hoặc kế sau trong tập động</td><td>Sau khóa; Python dùng <code>sortedcontainers</code> (repository có kèm bản cài đặt)</td></tr>
+<tr><td>X3</td><td>DP bitmask, DP trạng thái</td><td class="c">56</td><td class="c">2.336</td><td>n ≤ 16–20 và cần tối ưu trên tập con đã chọn</td><td>Sau khi vững D1–D5</td></tr>
+<tr><td>X4</td><td>Tổ hợp, số học modulo nâng cao</td><td class="c">161</td><td class="c">2.069</td><td>Đếm cấu hình lớn modulo 10<sup>9</sup>+7, C(n, k), nghịch đảo modulo</td><td>Khi luyện thi đấu</td></tr>
+<tr><td>X5</td><td>So khớp chuỗi (KMP, Z, rolling hash, suffix array)</td><td class="c">72</td><td class="c">2.081</td><td>Tìm mẫu trong văn bản dài, so sánh nhiều chuỗi con nhanh</td><td>Sau khóa (KMP là ưu tiên đầu tiên)</td></tr>
+<tr><td>X6</td><td>Lý thuyết trò chơi</td><td class="c">30</td><td class="c">2.000</td><td>Hai người chơi tối ưu, ai thắng</td><td>Phần minimax đơn giản học được bằng DP</td></tr>
+<tr><td>X7</td><td>Hình học tính toán</td><td class="c">50</td><td class="c">1.707</td><td>Điểm, đường thẳng, đa giác, bao lồi</td><td>Khi cần</td></tr>
+<tr><td>X8</td><td>Đồ thị nâng cao (luồng, SCC, cầu, LCA/binary lifting)</td><td class="c">31</td><td class="c">2.099</td><td>Ghép cặp, thành phần liên thông mạnh, tổ tiên thứ k</td><td>Khi luyện thi đấu</td></tr>
+<tr><td>X9</td><td>Bài tương tác, ngẫu nhiên, xác suất</td><td class="c">43</td><td class="c">1.827</td><td>API ẩn, lấy mẫu, kỳ vọng</td><td>Khi cần</td></tr>
+</tbody></table>
+
+<!-- 9 -->
+<h2 id="s9" class="newpage">9. Bảng tín hiệu nhận diện đầy đủ</h2>
+<p>Bảng này dùng ở bước M của UMPIRE+ và làm nguồn cho thẻ Anki loại “tín hiệu → dạng” (Tài liệu 1.2, Mục 10). Tín hiệu luôn cần được <b>kiểm chứng</b> bằng câu hỏi ở cột cuối, vì một tín hiệu có thể dẫn tới nhiều dạng.</p>
+<h3 id="s9-1">9.1 Đầu vào là mảng hoặc chuỗi</h3>
+<table class="compact">
+<thead><tr><th style="width:44%">Tín hiệu trong đề</th><th style="width:22%">Nút ứng viên</th><th>Câu hỏi kiểm chứng</th></tr></thead>
+<tbody>
+<tr><td>Tìm hai phần tử có tổng bằng target, mảng <b>chưa</b> sắp xếp, cần chỉ số</td><td>F3 hash map</td><td>Đã thấy phần bù target − x chưa?</td></tr>
+<tr><td>Tìm cặp hoặc bộ ba thỏa tổng, mảng <b>đã</b> sắp xếp hoặc được phép sắp xếp</td><td>A1 two pointers đối đầu</td><td>Dịch con trỏ có làm tổng đổi một chiều không?</td></tr>
+<tr><td>Xóa hoặc dồn phần tử tại chỗ, bộ nhớ O(1)</td><td>A1 đọc/ghi cùng chiều</td><td>Con trỏ ghi luôn đứng sau con trỏ đọc?</td></tr>
+<tr><td>Đoạn con liên tiếp dài nhất hoặc ngắn nhất thỏa điều kiện</td><td>A2 sliding window</td><td>Điều kiện có đơn điệu khi mở rộng hoặc co lại không?</td></tr>
+<tr><td>Đếm đoạn con có tổng bằng k, mảng có số âm</td><td>A3 prefix + hash</td><td>Đáp án có viết được thành P[j] − P[i] = k không?</td></tr>
+<tr><td>Nhiều truy vấn tổng đoạn trên mảng không đổi</td><td>A3 prefix sum</td><td>Mảng có bị cập nhật xen giữa không? (nếu có: X1)</td></tr>
+<tr><td>Cộng giá trị vào nhiều đoạn rồi hỏi kết quả cuối</td><td>A3 mảng hiệu</td><td>Có thể cộng dồn một lần ở cuối không?</td></tr>
+<tr><td>Vị trí chèn, phần tử đầu tiên ≥ x, mảng đã sắp xếp</td><td>A4 lower_bound</td><td>Vị từ “a[i] ≥ x” có dạng F…F T…T không?</td></tr>
+<tr><td>“Nhỏ nhất có thể của giá trị lớn nhất”, “có làm được trong D ngày không”</td><td>A4 trên miền đáp án</td><td>Làm được với X thì có làm được với X + 1 không?</td></tr>
+<tr><td>Phần tử lớn hơn hoặc nhỏ hơn gần nhất; nhiệt độ ấm hơn kế tiếp; histogram</td><td>A5 monotonic stack</td><td>Phần tử nào bị che vĩnh viễn?</td></tr>
+<tr><td>Max hoặc min của mọi cửa sổ cỡ k</td><td>M monotonic deque</td><td>Phần tử cũ nào không bao giờ còn là max?</td></tr>
+<tr><td>Ngoặc, biểu thức, chuỗi lồng nhau, undo</td><td>A5 stack</td><td>Có cần xử lý phần tử vào sau trước không?</td></tr>
+<tr><td>Danh sách khoảng [start, end], họp, chồng lấn</td><td>A6 intervals</td><td>Sắp theo điểm đầu hay điểm cuối?</td></tr>
+<tr><td>k phần tử lớn nhất, phổ biến nhất, gần nhất</td><td>S2 heap (hoặc bucket)</td><td>k có nhỏ so với n không? Dữ liệu có đến theo luồng không?</td></tr>
+<tr><td>Anagram, nhóm theo đặc trưng, tần suất</td><td>F3 đếm và khóa chuẩn hóa</td><td>Khóa chuẩn hóa là gì?</td></tr>
+<tr><td>Xuất hiện một lần, lũy thừa của 2, mọi tập con khi n ≤ 20</td><td>F5 bit</td><td>XOR có khử được các cặp không?</td></tr>
+<tr><td>Dãy 1..n có phần tử lặp, xem dãy như hàm next</td><td>S1 nhanh–chậm (Floyd)</td><td>Có thể coi a[i] là con trỏ tới chỉ số khác không?</td></tr>
+<tr><td>Nhiều từ, tiền tố chung, từ điển</td><td>S5 trie</td><td>Có truy vấn theo tiền tố không?</td></tr>
+</tbody></table>
+<h3 id="s9-2">9.2 Đầu vào là cây, đồ thị hoặc lưới</h3>
+<table class="compact">
+<thead><tr><th style="width:44%">Tín hiệu trong đề</th><th style="width:22%">Nút ứng viên</th><th>Câu hỏi kiểm chứng</th></tr></thead>
+<tbody>
+<tr><td>Chiều cao, đường kính, đường đi có tổng, cây cân bằng</td><td>S3 DFS từ dưới lên</td><td>Mỗi cây con cần trả về thông tin gì cho cha?</td></tr>
+<tr><td>Theo từng tầng, nhìn từ bên phải, nút gần gốc nhất</td><td>S3 BFS theo tầng</td><td>Có cần biết ranh giới giữa các tầng không?</td></tr>
+<tr><td>BST: phần tử nhỏ thứ k, kiểm tra hợp lệ, khoảng giá trị</td><td>S4 duyệt trung tự</td><td>Duyệt trung tự cho dãy tăng?</td></tr>
+<tr><td>Đếm đảo, vùng, loang màu trên lưới</td><td>G1 DFS/BFS (hoặc S6)</td><td>Cần đánh dấu visited ở đâu?</td></tr>
+<tr><td>Số bước ít nhất, đồ thị hoặc lưới không trọng số</td><td>G2 BFS</td><td>Mọi bước có cùng chi phí không?</td></tr>
+<tr><td>Lan truyền đồng thời từ nhiều nguồn</td><td>G2 BFS đa nguồn</td><td>Có thể đẩy mọi nguồn vào hàng đợi từ đầu không?</td></tr>
+<tr><td>Biến chuỗi hoặc khóa A thành B với ít phép biến đổi nhất</td><td>G2 BFS trạng thái</td><td>Trạng thái là gì, các bước chuyển là gì?</td></tr>
+<tr><td>Điều kiện tiên quyết, thứ tự thực hiện, phụ thuộc</td><td>G3 topo sort</td><td>Có chu trình có hướng không?</td></tr>
+<tr><td>Đường đi chi phí nhỏ nhất, trọng số không âm</td><td>G4 Dijkstra</td><td>Có trọng số âm không?</td></tr>
+<tr><td>Kết nối thêm dần; cạnh thừa; gộp tài khoản</td><td>S6 union-find</td><td>Thao tác gộp có xen kẽ với truy vấn không?</td></tr>
+<tr><td>Chia thành hai nhóm không xung đột</td><td>G1 tô hai màu</td><td>Có chu trình độ dài lẻ không?</td></tr>
+<tr><td>Nối mọi điểm với chi phí nhỏ nhất</td><td>G5 MST</td><td>Cần cây khung hay đường đi?</td></tr>
+</tbody></table>
+<h3 id="s9-3">9.3 Đề hỏi liệt kê, đếm, tối ưu hoặc thiết kế</h3>
+<table class="compact">
+<thead><tr><th style="width:44%">Tín hiệu trong đề</th><th style="width:22%">Nút ứng viên</th><th>Câu hỏi kiểm chứng</th></tr></thead>
+<tbody>
+<tr><td>Liệt kê <i>tất cả</i> tập con, hoán vị, tổ hợp, cách chia; n nhỏ</td><td>B1 backtracking</td><td>Đầu ra có kích thước hàm mũ không?</td></tr>
+<tr><td>Đếm số cách hoặc tìm max/min; lựa chọn ở mỗi bước ảnh hưởng tương lai</td><td>D1/D2 DP</td><td>Trạng thái gồm những gì? Có bài toán con trùng không?</td></tr>
+<tr><td>Chọn tập con với giới hạn tổng hoặc sức chứa</td><td>D4 knapsack</td><td>Mỗi món dùng một lần hay không giới hạn?</td></tr>
+<tr><td>Hai chuỗi: chung, biến đổi, khớp</td><td>D5 DP chuỗi</td><td><code>dp[i][j]</code> nghĩa là gì?</td></tr>
+<tr><td>Dãy con tăng dài nhất, lồng các phong bì</td><td>D6 LIS</td><td>Cần O(n log n) không?</td></tr>
+<tr><td>Lưới chỉ đi sang phải hoặc xuống dưới</td><td>D3 DP lưới</td><td>Ô (i, j) phụ thuộc những ô nào?</td></tr>
+<tr><td>Không chọn hai phần tử kề nhau</td><td>D2 (House Robber)</td><td>Có hai trạng thái chọn và không chọn?</td></tr>
+<tr><td>Lựa chọn đơn giản, sắp xếp theo hạn chót hoặc điểm kết thúc, n đến 10<sup>5</sup></td><td>A7 greedy</td><td>Có phản ví dụ cho lựa chọn tham lam không?</td></tr>
+<tr><td>Thiết kế lớp có get/put O(1), loại bỏ ít dùng gần nhất</td><td>S7 (hash + danh sách liên kết đôi)</td><td>Thao tác nào cần O(1)?</td></tr>
+<tr><td>Trung vị của dòng dữ liệu</td><td>S7 hai heap</td><td>Giữ hai nửa cân bằng thế nào?</td></tr>
+</tbody></table>
+<h3 id="s9-4">9.4 Tín hiệu từ ràng buộc</h3>
+<table class="compact">
+<thead><tr><th style="width:30%">Ràng buộc</th><th>Gợi ý về họ lời giải</th></tr></thead>
+<tbody>
+<tr><td>n ≤ 10–12</td><td>Hoán vị, vét cạn (B1)</td></tr>
+<tr><td>n ≤ 20–25</td><td>Backtracking cắt nhánh, duyệt tập con bằng bit (F5); DP bitmask (X3, ngoài phạm vi)</td></tr>
+<tr><td>n ≤ 100–500</td><td>DP O(n³), DP khoảng (D7)</td></tr>
+<tr><td>n ≤ 1.000–5.000</td><td>DP O(n²) (D2–D6), duyệt mọi cặp</td></tr>
+<tr><td>n ≤ 10<sup>5</sup>–10<sup>6</sup></td><td>Sắp xếp, heap, two pointers, sliding window, prefix sum, binary search, monotonic stack, BFS/DFS, union-find, greedy</td></tr>
+<tr><td>Giá trị đến 10<sup>9</sup> trở lên, đề hỏi min-max</td><td>Binary search trên đáp án (A4), toán</td></tr>
+</tbody></table>
+
+<!-- 10 -->
+<h2 id="s10" class="newpage">10. Thứ tự học theo quan hệ phụ thuộc</h2>
+<p>Thứ tự dưới đây là một cách sắp xếp tô-pô của bản đồ, có hiệu chỉnh theo dữ liệu. So với dự thảo ở Tài liệu 1.2 (Mục 15.3), <b>quy hoạch động được đưa lên ngày 5, đồ thị chuyển sang ngày 6</b>. Có ba lý do: (1) DP là kỹ thuật chiếm nhiều nhất trong dải Hard mở đầu; (2) DP cần nhiều lần ôn giãn cách nhất, học sớm thì có thêm một lần ôn trong khóa; (3) theo Tài liệu 2.1 Mục 8, đổi thứ tự làm độ bao phủ Hard ≤ 2.200 ở cuối ngày 5 tăng từ 33% lên 52%. Đồ thị vẫn có đủ nền (cây ở ngày 3, heap ở ngày 4).</p>
+<table class="compact">
+<thead><tr><th style="width:8%">Ngày</th><th style="width:34%">Nút cốt lõi (theo thứ tự)</th><th style="width:16%">Mở rộng nếu còn thời gian</th><th>Lý do sắp xếp và liên kết với ngày trước</th></tr></thead>
+<tbody>
+<tr><td><b>1</b></td><td>F1 → F2 → F3 → F4 → F5 (cơ bản) → A1 → A3</td><td>—</td><td>Nền tảng cho mọi thứ; hash là tiền đề của prefix sum dạng đếm; sắp xếp là tiền đề của two pointers</td></tr>
+<tr><td><b>2</b></td><td>A2 → A4 (chỉ số, rồi miền đáp án) → A5</td><td>M (monotonic deque)</td><td>Sliding window phát triển từ two pointers; A2, A3, A4 dễ nhầm với nhau nên cần học gần nhau để đan xen; cả ba cùng thuộc họ tính đơn điệu</td></tr>
+<tr><td><b>3</b></td><td>F6 → S1 → S3 (DFS, BFS trên cây) → S4 → D1 (giới thiệu memoization)</td><td>—</td><td>Đệ quy là cầu nối; linked list rẻ nên ghép vào ngày này; xem trước memo để DP ở ngày 5 có thêm một lần gặp</td></tr>
+<tr><td><b>4</b></td><td>B1 → S2 → A7 → A6 → S7 (LRU, Min Stack)</td><td>K (chia để trị)</td><td>Backtracking dùng đệ quy của ngày 3; heap là cây lưu trong mảng; greedy kết hợp với sắp xếp và heap; thiết kế ghép hash, linked list và heap</td></tr>
+<tr><td><b>5</b></td><td>D2 → D3 → D4 → D5 → D6</td><td>D7</td><td>Đi từ memo (ngày 3) và cây đệ quy của backtracking (ngày 4); LIS dùng lại binary search (ngày 2)</td></tr>
+<tr><td><b>6</b></td><td>G1 → G2 → G3 → S6 → G4</td><td>S5 (trie), G5 (MST), F5 (mẹo bit)</td><td>Đồ thị tổng quát hóa cây (ngày 3); Dijkstra cần BFS và heap (ngày 4); union-find là phương án thay thế DFS/BFS</td></tr>
+<tr><td><b>7</b></td><td>Tích hợp: bài kết hợp ở dải 1.900–2.200</td><td>—</td><td>Ôn toàn bộ bằng truy xuất; các tổ hợp ưu tiên: Graph + Heap, DP + Prefix Sum / Binary Search / Greedy, Binary Search + Greedy / Prefix Sum, Topo Sort, Union-Find, Monotonic Stack</td></tr>
+</tbody></table>
+<div class="box info"><span class="bt">Ghi chú</span><p>Phân bổ thời lượng chi tiết từng giờ, bài cụ thể và lịch ôn sẽ được xây dựng ở Phần 4. Phần 3 sẽ chọn bộ bài P, I, D, C cho từng nút cốt lõi theo tiêu chí ở Tài liệu 2.1, Mục 9.2.</p></div>
+
+<!-- 11 -->
+<h2 id="s11">11. Tóm tắt</h2>
+<div class="box key"><span class="bt">Những điều cần mang theo sang Phần 3</span>
+<ul>
+<li><b>35 nút trong phạm vi</b>, gồm 30 nút cốt lõi và 5 nút mở rộng, chia thành 5 tầng. Thêm 9 nhóm ngoài phạm vi, để học sau khóa.</li>
+<li><b>Tám họ tư duy</b> nối các nút với nhau. Đây là công cụ để chuyển giao sang bài lạ.</li>
+<li><b>Bảng tín hiệu nhận diện</b> có kèm câu hỏi kiểm chứng. Dùng ở bước M của UMPIRE+ và làm thẻ Anki.</li>
+<li><b>Thứ tự học đã hiệu chỉnh</b>: quy hoạch động ở ngày 5, đồ thị ở ngày 6.</li>
+<li>Mỗi nút cốt lõi cần một bộ bài <b>P, I, D</b> (và <b>C</b> cho các tổ hợp Hard mở đầu). Ưu tiên bài kinh điển có notebook tiếng Việt cho vai trò P và I, bài mới có rating cho các bài kiểm tra.</li>
+</ul></div>
+
+</body>
+</html>

@@ -2,7 +2,10 @@
 
 - `style.css`: stylesheet dùng chung (A4, font Be Vietnam Pro – giấy phép SIL OFL, xem `fonts/be-vietnam-pro/LICENSE-OFL.txt`).
 - `build_pdf.js`: dựng HTML thành PDF, mục lục có số trang thật (dựng 2 lượt, đọc outline của lượt 1 bằng `pypdf`).
-- `phan1/`: nguồn HTML của Phần 1.
+- `phan1/`, `phan2/`: nguồn HTML của từng phần. Chỉ thị `<!--#include file="charts/x.svg"-->` nhúng biểu đồ SVG khi dựng.
+- `data/dsa_3711_tags.csv`: 3.711 bài DSA của repository bài tập, ghép với nhãn chủ đề, độ khó hiện tại và rating thi đấu từ doocs/leetcode (snapshot 26/11/2026), kèm thông tin notebook.
+- `data/node_stats.json`, `data/coverage_by_day.json`: số liệu theo nút kiến thức và độ bao phủ theo ngày.
+- `scripts/`: `build_dataset.py` (ghép dữ liệu; tham số: đường dẫn clone doocs, file CSV ra), `analyze.py`, `nodes.py`, `make_charts.py`, `make_depgraph.py` (tạo các biểu đồ trong `phan2/charts/`).
 
 Dựng lại (cần Node + Playwright + Chromium, Python + pypdf):
 

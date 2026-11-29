@@ -39,10 +39,22 @@ const pdfOpts = (p) => ({
 const norm = (s) => s.toLowerCase().replace(/\s+/g, '').normalize('NFC');
 
 (async () => {
+  // Inline <!--#include file="..."--> directives (e.g. SVG charts) so that the
+  // included markup inherits the page fonts. The expanded page is written next
+  // to the source so relative links keep working, and removed afterwards.
+  const srcDir = path.dirname(path.resolve(input));
+  const html = fs.readFileSync(input, 'utf8').replace(
+    /<!--#include file="([^"]+)"-->/g,
+    (_, f) => fs.readFileSync(path.join(srcDir, f), 'utf8'),
+  );
+  const built = path.join(srcDir, `.built-${process.pid}-${path.basename(input)}`);
+  fs.writeFileSync(built, html);
+
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  await page.goto('file://' + path.resolve(input), { waitUntil: 'load' });
+  await page.goto('file://' + built, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
+  fs.unlinkSync(built);
 
   // Build the TOC from h2/h3 headings that carry an id.
   const entries = await page.evaluate(() => {

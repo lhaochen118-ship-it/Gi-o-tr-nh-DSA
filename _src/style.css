@@ -165,3 +165,19 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 10pt 0; }
 .schema .row { grid-template-columns: 24% 76%; }
 .schema pre { font-size: 8pt; }
 .box.dsa ul, .box.bad ul { text-align: left; }
+
+/* ---------- Knowledge-map node cards (Part 2) ---------- */
+.node { border: 1px solid var(--line); border-radius: 6pt; margin: 0 0 8pt 0; page-break-inside: avoid; overflow: hidden; }
+.node .nh { display: flex; align-items: center; gap: 6pt; background: var(--zebra); padding: 4pt 9pt; border-bottom: 1px solid var(--line); }
+.node .code { font-weight: 800; color: #fff; background: var(--navy); border-radius: 4pt; padding: 1pt 5pt; font-size: 8.4pt; }
+.node .nm { font-weight: 700; color: var(--navy); font-size: 10.3pt; flex: 1; }
+.tier { font-size: 7.6pt; font-weight: 700; padding: 1pt 6pt; border-radius: 6pt; color: #fff; white-space: nowrap; }
+.tier.core { background: #257de0; } .tier.ext { background: #f47230; } .tier.out { background: #00a888; }
+.node .stats { font-size: 7.8pt; color: var(--muted); padding: 2.5pt 9pt; border-bottom: 1px solid #eef0f4; background: #fff; }
+.node .nb { display: grid; grid-template-columns: 18% 82%; font-size: 8.8pt; line-height: 1.42; }
+.node .nb > div { padding: 2.5pt 9pt; border-top: 1px solid #f0f2f6; text-align: left; }
+.node .nb > div:nth-child(odd) { color: var(--navy); font-weight: 650; background: #fbfcfe; }
+.node .nb > div:nth-child(1), .node .nb > div:nth-child(2) { border-top: 0; }
+.node code { font-size: 8pt; }
+table.dense { font-size: 8.1pt; line-height: 1.3; }
+table.dense td, table.dense th { padding: 2.2pt 5pt; }
