@@ -1,0 +1,1 @@
+{'main': 140, 'prac': 162, 'nodes': 36, 'synth': 14, 'P': 36, 'I': 34, 'D': 30, 'C': 26, 'T': 14, 'E': 16, 'M': 94, 'H': 30, 'nb': 127, 'nbpct': '91%', 'rated': 28, 'med': '1.985', 'top30cov': 28, 'top30missing': ['Enumeration', 'Number Theory'], 'bands': {'1900-2200': 21, '1400-1900': 7}, 'premium': 0, 'uniq': 302}

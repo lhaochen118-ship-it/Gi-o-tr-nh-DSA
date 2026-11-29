@@ -66,7 +66,7 @@ const norm = (s) => s.toLowerCase().replace(/\s+/g, '').normalize('NFC');
       const li = document.createElement('li');
       li.className = h.tagName === 'H2' ? 'l2' : 'l3';
       li.innerHTML = `<span class="t"></span><span class="dots"></span><span class="pg">00</span>`;
-      li.querySelector('.t').textContent = h.textContent.trim();
+      li.querySelector('.t').textContent = (h.dataset.toc || h.textContent).trim();
       li.dataset.target = h.id;
       list.appendChild(li);
       out.push({ id: h.id, text: h.textContent.trim() });

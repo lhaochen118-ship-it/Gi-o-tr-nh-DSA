@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Danh sách bài trọng điểm: phương pháp chọn và danh mục tổng hợp</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="top">
+    <div class="series">Lộ trình DSA cấp tốc 7 ngày · Phần 3 – Danh sách bài trọng điểm · Tài liệu 3.1</div>
+    <h1>Danh sách bài trọng điểm: phương pháp chọn và danh mục tổng hợp</h1>
+    <div class="subtitle">140 bài trọng điểm cho 36 nút kiến thức, sắp theo ngày và vai trò (nguyên mẫu, đồng cấu, phân biệt, kết hợp, tổng hợp), cùng 162 bài luyện thêm. Mọi bài đều có trong repository, không có bài Premium, và đã được kiểm tra trùng lặp tự động.</div>
+  </div>
+  <div class="boxes">
+    <div class="box"><h4>Con số chính</h4>
+      <ul>
+        <li>140 bài trọng điểm: 36 P · 34 I · 30 D · 26 C · 14 T</li>
+        <li>Độ khó: 16 Easy · 94 Medium · 30 Hard</li>
+        <li>127/140 bài (91%) có notebook tiếng Việt trong repository</li>
+        <li>162 bài luyện thêm; tổng 302 bài khác nhau, không bài nào lặp lại</li>
+        <li>0 bài Premium</li>
+      </ul></div>
+    <div class="box"><h4>Ký hiệu vai trò</h4>
+      <p style="margin-bottom:3pt"><span class="rl P">P</span> Nguyên mẫu: học kiến thức mới</p>
+      <p style="margin-bottom:3pt"><span class="rl I">I</span> Đồng cấu: củng cố</p>
+      <p style="margin-bottom:3pt"><span class="rl D">D</span> Phân biệt / biến thể: mở rộng vận dụng</p>
+      <p style="margin-bottom:3pt"><span class="rl C">C</span> Kết hợp: nâng cao</p>
+      <p style="margin:0"><span class="rl T">T</span> Tổng hợp cuối khóa (ngày 7)</p></div>
+    <div class="box"><h4>Đọc nhanh</h4>
+      <ul><li>Mục 1: cách chọn bài và ba tầng ưu tiên</li><li>Mục 3: danh sách theo ngày (bảng chính)</li><li>Mục 6: bài thay thế cho các bài Premium nổi tiếng</li></ul></div>
+    <div class="box"><h4>Đọc kèm</h4>
+      <p style="margin:0">Tài liệu 3.2: <i>Hồ sơ chi tiết bài trọng điểm theo nút</i>. Mỗi nút có lý do chọn, ý then chốt, kiến thức tiên quyết và danh sách luyện thêm chia ba loại.</p></div>
+  </div>
+  <div class="foot">Phiên bản 1.0 · 29/11/2026 · Biên soạn: Claude (Anthropic) theo yêu cầu của người học · Tên bài, độ khó, rating, trạng thái Premium và liên kết lấy tự động từ bộ dữ liệu của Phần 2 (<code>_src/data/dsa_3711_tags.csv</code>). Danh sách đầy đủ ở dạng bảng tính: <code>_src/data/phan3_danh_sach_bai.csv</code>. Tên bài và số ID là liên kết bấm được tới LeetCode; chữ “có” ở cột Notebook là liên kết tới notebook tiếng Việt trong repository.</div>
+</section>
+
+<section class="toc">
+  <h2>Mục lục</h2>
+  <ol id="toc-list"></ol>
+</section>
+
+<!-- 0 -->
+<h2 id="s0">0. Tóm tắt</h2>
+<div class="box key"><span class="bt">Kết quả chọn bài</span>
+<ol>
+<li><b>Mỗi nút kiến thức cốt lõi có một bộ bài 4 vai trò</b> theo nguyên lý mã hóa loại suy (Phần 1). <b>P</b> nguyên mẫu dạy cơ chế; <b>I</b> đồng cấu khác bề mặt, cùng bản chất; <b>D</b> phân biệt cho thấy ranh giới áp dụng; <b>C</b> kết hợp với kỹ thuật khác. Ba vai trò sau tương ứng ba loại bài ôn luyện người học yêu cầu: củng cố, biến thể và nâng cao.</li>
+<li><b>Tổng cộng 140 bài trọng điểm</b> cho 36 nút. Ngày 1–6 mỗi ngày 16–24 bài; ngày 7 có 14 bài tổng hợp. Ngoài ra có 162 bài luyện thêm, dùng cho bộ bài trộn và ôn sau khóa.</li>
+<li><b>Bài nguyên mẫu ưu tiên bài kinh điển</b>: ID trung vị của các bài P là 206, và 100% bài P, I, D có notebook tiếng Việt. <b>Bài kết hợp và bài tổng hợp lấy từ các cuộc thi</b>, có rating. 21/28 bài có rating nằm trong dải Hard mở đầu 1.900–2.200.</li>
+<li><b>Danh sách phủ 28/30 nhãn chủ đề phổ biến nhất</b> của repository. Hai nhãn không có là Enumeration (nhãn nền, không phải kỹ thuật riêng) và Number Theory (phần nâng cao nằm ngoài phạm vi).</li>
+<li><b>Không có bài Premium.</b> Các bài Premium nổi tiếng trong những danh sách phỏng vấn (Meeting Rooms II, Alien Dictionary, Graph Valid Tree, Walls and Gates, …) được thay bằng bài miễn phí có cùng bản chất (Mục 6).</li>
+</ol></div>
+
+<!-- 1 -->
+<h2 id="s1" class="newpage">1. Phương pháp chọn bài</h2>
+<h3 id="s1-1">1.1 Quy trình lọc</h3>
+<table class="compact">
+<thead><tr><th style="width:5%">Bước</th><th style="width:34%">Thao tác</th><th>Kết quả và căn cứ</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>Lấy 3.711 bài DSA của repository</td><td>Danh sách gốc do người học chỉ định</td></tr>
+<tr><td class="c">2</td><td>Loại 539 bài Premium và 15 bài Pandas</td><td>Còn 3.157 bài mà người học không có tài khoản trả phí vẫn làm được</td></tr>
+<tr><td class="c">3</td><td>Gắn mỗi bài với các nút kiến thức theo nhãn chủ đề</td><td>Bản đồ 35 nút ở Tài liệu 2.2. Nút binary search tách làm hai (trên chỉ số A4 và trên miền đáp án A4b), nút stack tách stack thường A5 và monotonic stack A5m, nên Phần 3 có 36 nút.</td></tr>
+<tr><td class="c">4</td><td>Chọn bộ P, I, D, C cho từng nút theo tiêu chí ở Mục 1.2</td><td>Kết hợp số liệu (độ khó, rating, có notebook) với đánh giá chuyên môn về cấu trúc bài</td></tr>
+<tr><td class="c">5</td><td>Chọn 14 bài tổng hợp cho ngày 7</td><td>Các tổ hợp kỹ thuật phổ biến nhất trong dải 1.900–2.200 (Tài liệu 2.1, Mục 6)</td></tr>
+<tr><td class="c">6</td><td>Chọn bài luyện thêm cho từng nút, chia ba loại</td><td>Củng cố (gần nguyên mẫu), biến thể (mở rộng), nâng cao (khó hơn hoặc kết hợp)</td></tr>
+<tr><td class="c">7</td><td>Kiểm tra tự động bằng script</td><td>Không bài nào lặp lại giữa các vai trò hay giữa các nút; không bài Premium; mọi ID có trong repository</td></tr>
+</tbody></table>
+
+<h3 id="s1-2">1.2 Tiêu chí cho từng vai trò</h3>
+<table class="compact">
+<thead><tr><th style="width:15%">Vai trò</th><th style="width:28%">Chức năng nhận thức</th><th style="width:33%">Tiêu chí chọn</th><th>Dải độ khó ưu tiên</th></tr></thead>
+<tbody>
+<tr><td><span class="rl P">P</span> Nguyên mẫu</td><td>Hình thành lược đồ: học cơ chế với ít nhiễu nhất</td><td>Cấu trúc sạch, bất biến lộ rõ, có lời giải brute force để so sánh, template dùng lại được, bài kinh điển có notebook</td><td>Easy hoặc Medium dễ</td></tr>
+<tr><td><span class="rl I">I</span> Đồng cấu</td><td>So sánh để tách bản chất khỏi bề mặt</td><td>Khác ngữ cảnh hoặc kiểu dữ liệu; cùng kỹ thuật; template lệch đúng một điểm</td><td>Medium khoảng 1.400–1.800</td></tr>
+<tr><td><span class="rl D">D</span> Phân biệt</td><td>Học ranh giới áp dụng</td><td>Trông giống P nhưng phải đổi kỹ thuật, hoặc vi phạm điều kiện áp dụng của P, hoặc là biến thể mở rộng rõ rệt</td><td>Medium khoảng 1.500–1.950</td></tr>
+<tr><td><span class="rl C">C</span> Kết hợp</td><td>Tích hợp kỹ thuật của nút với kỹ thuật khác</td><td>Kết hợp 2–3 kỹ thuật đã học; không cần kiến thức ngoài phạm vi</td><td>Hard mở đầu, rating khoảng 1.900–2.200</td></tr>
+<tr><td><span class="rl T">T</span> Tổng hợp</td><td>Chuyển giao sang bài lạ cuối khóa</td><td>Bài thi đấu có rating, đa dạng tổ hợp, không trùng với các bài đã dùng</td><td>Rating khoảng 1.900–2.150</td></tr>
+</tbody></table>
+
+<h3 id="s1-3">1.3 Ba tầng ưu tiên khi thiếu thời gian</h3>
+<div class="grid3">
+<div class="card"><h5>Tầng A · Bắt buộc (70 bài)</h5><p style="margin:0">Mọi bài <b>P</b> và <b>I</b> của ngày 1–6. Đây là phần tối thiểu để hình thành lược đồ cho mọi nút.</p></div>
+<div class="card"><h5>Tầng B · Nên làm (30 bài)</h5><p style="margin:0">Các bài <b>D</b>. Đây là phần tạo khả năng phân biệt dạng và chống “học thuộc template”. Nên làm ngay trong ngày hoặc trong bộ bài trộn ngày hôm sau.</p></div>
+<div class="card"><h5>Tầng C · Thử thách (40 bài)</h5><p style="margin:0">Các bài <b>C</b> và <b>T</b>, thuộc vùng Hard mở đầu. Làm ở block 5 mỗi ngày và ở ngày 7. Bài nào chưa làm kịp thì chuyển sang lịch ôn sau khóa.</p></div>
+</div>
+<p class="small">Tầng A theo ngày: 12 · 12 · 10 · 12 · 11 · 13 bài cho ngày 1–6. Bảng phân bố đầy đủ ở Mục 5.</p>
+
+<h3 id="s1-4">1.4 Ba loại nút</h3>
+<ul>
+<li><b>Nút đầy đủ</b> (26 nút): có đủ P, I, D, thường có cả C và danh sách luyện thêm. Học theo trọn vòng lặp 7 bước (Tài liệu 1.2, Mục 4).</li>
+<li><b>Nút nhẹ</b> (5 nút: F2, F4, F5, F6, D1): kiến thức nền, ít bẫy, hoặc chỉ để giới thiệu trước. Học nhanh bằng P và I; D làm nếu còn thời gian.</li>
+<li><b>Nút mở rộng</b> (5 nút: M, K, D7, S5, G5): học khi đã hoàn thành tầng A và B của ngày đó.</li>
+</ul>
+
+<!-- 2 -->
+<h2 id="s2" class="newpage">2. Danh mục nút và bộ bài</h2>
+<p>Mỗi dòng là một nút kiến thức, gồm ID của các bài P, I, D, C và số bài luyện thêm. Thứ tự các dòng là thứ tự học đề xuất trong ngày, theo quan hệ phụ thuộc ở Tài liệu 2.2.</p>
+<!--#include file="gen/node_index.html"-->
+
+<!-- 3 -->
+<h2 id="s3" class="newpage">3. Danh sách bài trọng điểm theo ngày</h2>
+<p>Dòng nền xanh nhạt là bài nguyên mẫu. Cột “Dạng bài / ý chính” tóm tắt dạng bài (với P, T) hoặc lý do chọn (với I, D, C). Lý do đầy đủ ở Tài liệu 3.2.</p>
+<!--#include file="gen/master.html"-->
+
+<!-- 4 -->
+<h2 id="s4" class="newpage">4. Bộ bài tổng hợp ngày 7</h2>
+<p>14 bài, mỗi bài là một tổ hợp kỹ thuật xuất hiện nhiều trong dải Hard mở đầu (Tài liệu 2.1, Mục 4 và Mục 6). Bài được sắp xếp sao cho các tổ hợp kề nhau khác nhau càng nhiều càng tốt, phù hợp với nguyên lý đan xen. Khi luyện, người học <b>không xem cột “Tổ hợp kỹ thuật”</b> trước khi tự nhận diện.</p>
+<!--#include file="gen/synth.html"-->
+
+<!-- 5 -->
+<h2 id="s5" class="newpage">5. Thống kê danh sách</h2>
+<h3 id="s5-1">5.1 Theo vai trò</h3>
+<!--#include file="gen/stats.html"-->
+<p class="small">Rating chỉ có cho bài thi đấu. Phần lớn bài P, I, D là bài kinh điển (ID thấp) nên không có rating. Đây là chủ đích: bài kinh điển có cấu trúc “sạch” và có notebook tiếng Việt.</p>
+<h3 id="s5-2">5.2 Theo ngày</h3>
+<!--#include file="gen/per_day.html"-->
+<h3 id="s5-3">5.3 Nhận xét</h3>
+<ul>
+<li><b>Độ khó tăng dần theo vai trò:</b> P chủ yếu Easy và Medium; C và T tập trung ở Hard và Medium khó. Như vậy mức hỗ trợ giảm dần ngay bên trong mỗi nút, đúng nguyên lý giảm dần hỗ trợ.</li>
+<li><b>Rating của các bài có rating:</b> 21 bài trong dải 1.900–2.200 (Hard mở đầu), 7 bài trong dải 1.400–1.900, không bài nào vượt 2.200. Danh sách không vượt quá phạm vi mục tiêu.</li>
+<li><b>Học liệu tiếng Việt:</b> 91% bài trọng điểm có notebook. 13 bài không có notebook đều ở vai trò C (5 bài) hoặc T (8 bài), nơi người học cần tự giải mà không dựa vào lời giải.</li>
+<li><b>Khối lượng mỗi ngày:</b> 16–24 bài trọng điểm, trong đó tầng A có 10–13 bài. Con số này khớp với ngân sách khoảng 9,5 giờ học mỗi ngày ở Tài liệu 1.2. Phần 4 sẽ xếp lịch chi tiết.</li>
+</ul>
+
+<!-- 6 -->
+<h2 id="s6" class="newpage">6. Bài Premium nổi tiếng và bài thay thế</h2>
+<p>Nhiều danh sách luyện phỏng vấn phổ biến có chứa bài Premium. Bảng dưới đây đề xuất bài miễn phí có cùng bản chất. Tất cả các bài thay thế đều đã có trong danh sách của tài liệu này.</p>
+<table class="compact">
+<thead><tr><th style="width:33%">Bài Premium</th><th style="width:33%">Bài thay thế (miễn phí)</th><th>Cùng bản chất ở điểm nào</th></tr></thead>
+<tbody>
+<tr><td>252 Meeting Rooms</td><td>56 Merge Intervals (A6 · P)</td><td>Sắp theo điểm đầu, kiểm tra chồng lấn</td></tr>
+<tr><td>253 Meeting Rooms II</td><td>2402 Meeting Rooms III (A6 · C); 1094 Car Pooling</td><td>Heap các thời điểm kết thúc, hoặc quét sự kiện +1/−1</td></tr>
+<tr><td>261 Graph Valid Tree</td><td>684 Redundant Connection (S6 · I); 547 Number of Provinces</td><td>Union-find phát hiện chu trình, đếm thành phần</td></tr>
+<tr><td>269 Alien Dictionary</td><td>207, 210 Course Schedule (G3); 2392 Build a Matrix With Conditions (T)</td><td>Dựng đồ thị thứ tự, sắp xếp tô-pô, phát hiện chu trình</td></tr>
+<tr><td>286 Walls and Gates</td><td>994 Rotting Oranges (G2 · I); 542 01 Matrix</td><td>BFS đa nguồn trên lưới</td></tr>
+<tr><td>323 Number of Connected Components</td><td>547 Number of Provinces (S6 · P)</td><td>Đếm thành phần bằng DFS hoặc union-find</td></tr>
+<tr><td>340 / 159 Longest Substring with At Most K / Two Distinct</td><td>904 Fruit Into Baskets; 992 Subarrays with K Different Integers</td><td>Sliding window với bảng đếm, “nhiều nhất k loại”</td></tr>
+<tr><td>370 Range Addition</td><td>1109 Corporate Flight Bookings</td><td>Mảng hiệu, cộng dồn một lần ở cuối</td></tr>
+<tr><td>1197 Minimum Knight Moves</td><td>1091 Shortest Path in Binary Matrix (G2 · P); 752 Open the Lock</td><td>BFS đường ngắn nhất trên lưới hoặc trên trạng thái</td></tr>
+<tr><td>1102 Path With Maximum Minimum Value</td><td>1631 Path With Minimum Effort (G4 · C); 778; 2812</td><td>Đường đi minimax: Dijkstra biến thể, union-find hoặc binary search kết hợp BFS</td></tr>
+<tr><td>1135 Connecting Cities With Minimum Cost</td><td>1584 Min Cost to Connect All Points (G5 · P)</td><td>Cây khung nhỏ nhất</td></tr>
+<tr><td>366 Find Leaves of Binary Tree</td><td>104 Maximum Depth, 543 Diameter (S3)</td><td>DFS từ dưới lên, trả về chiều cao</td></tr>
+<tr><td>359 Logger Rate Limiter, 362 Design Hit Counter</td><td>933 Number of Recent Calls (Easy, miễn phí)</td><td>Hàng đợi theo cửa sổ thời gian</td></tr>
+</tbody></table>
+<p class="small">933 Number of Recent Calls không nằm trong danh sách chính; có thể thêm vào bộ bài luyện của nút S7 nếu cần.</p>
+
+<!-- 7 -->
+<h2 id="s7">7. Đầu vào cho Phần 4 và Phần 5</h2>
+<ul>
+<li><b>Phần 4 (lộ trình 7 ngày)</b> xếp các nút theo thứ tự ở Mục 2. Mỗi nút đầy đủ học theo vòng lặp 7 bước với P và I; D đưa vào bộ bài trộn; C đưa vào block 5. Bài luyện thêm “củng cố” dùng cho giải lại D+1 và D+3 khi người học đã thuộc lời giải của chính bài P.</li>
+<li><b>Phần 5 (ôn tập và kiểm tra)</b> lấy bài kiểm tra chuyển giao từ các bài <i>không</i> nằm trong 302 bài ở đây, chọn theo nhãn và rating từ bộ dữ liệu của Phần 2, để đảm bảo người học chưa từng gặp.</li>
+<li>File <code>_src/data/phan3_danh_sach_bai.csv</code> có đủ 302 dòng (ngày, nút, vai trò, ID, tên, độ khó, rating, notebook, liên kết, ghi chú). Có thể mở bằng bảng tính để đánh dấu tiến độ và trộn bài cho bộ bài đan xen (Tài liệu 1.2, Mục 8.4).</li>
+</ul>
+
+</body>
+</html>

@@ -8,7 +8,7 @@ Nguồn bài tập: [lhaochen118-ship-it/LeetCode](https://github.com/lhaochen11
 |---|---|---|---|
 | 1 | `Phan_1_Co_So_Khoa_Hoc_Hoc_Than_Toc/` | Cơ sở khoa học và phương pháp học thần tốc | ✅ |
 | 2 | `Phan_2_Ban_Do_Kien_Thuc_DSA/` | Bản đồ kiến thức DSA | ✅ |
-| 3 | — | Danh sách bài trọng điểm | ⏳ |
+| 3 | `Phan_3_Danh_Sach_Bai_Trong_Diem/` | Danh sách bài trọng điểm | ✅ |
 | 4 | — | Lộ trình chi tiết 7 ngày | ⏳ |
 | 5 | — | Chiến lược ôn tập và kiểm tra | ⏳ |
 
@@ -19,6 +19,11 @@ Nguồn bài tập: [lhaochen118-ship-it/LeetCode](https://github.com/lhaochen11
 ### Phần 2 – Bản đồ kiến thức DSA
 - `2.1_Phan_Tich_Dinh_Luong_Repository_3711_Bai_LeetCode.pdf`: phân tích dữ liệu 3.711 bài (nhãn chủ đề, rating thi đấu, kỹ thuật đi cùng nhau, xu hướng, độ bao phủ theo ngày, quyết định phạm vi).
 - `2.2_Ban_Do_Kien_Thuc_DSA_He_Thong_Hoa_Va_Phu_Thuoc.pdf`: 35 nút kiến thức trong 5 tầng, sơ đồ phụ thuộc, 8 họ tư duy, bảng tín hiệu nhận diện, phần ngoài phạm vi, thứ tự học đã hiệu chỉnh (quy hoạch động ngày 5, đồ thị ngày 6).
+
+### Phần 3 – Danh sách bài trọng điểm
+- `3.1_Phuong_Phap_Chon_Bai_Va_Danh_Muc_Tong_Hop.pdf`: quy trình và tiêu chí chọn bài, ba tầng ưu tiên, danh sách 140 bài trọng điểm theo ngày, 14 bài tổng hợp, thống kê, bài thay thế cho bài Premium.
+- `3.2_Ho_So_Chi_Tiet_Bai_Trong_Diem_Theo_Nut.pdf`: 36 thẻ nút (bài nguyên mẫu với dạng bài, lý do chọn, ý then chốt, tiên quyết, vai trò; bài đồng cấu, phân biệt, kết hợp; 162 bài luyện thêm chia củng cố, biến thể, nâng cao).
+- Bảng tính: `_src/data/phan3_danh_sach_bai.csv` (302 bài).
 
 ## Mã nguồn tài liệu
 PDF được dựng từ HTML trong `_src/` bằng Chromium (Playwright). Xem `_src/README.md`.

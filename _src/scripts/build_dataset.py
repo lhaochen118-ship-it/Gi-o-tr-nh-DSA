@@ -20,6 +20,17 @@ for f in glob.glob(os.path.join(DOOCS, 'solution/*/*/README_EN.md')):
     meta[pid] = dict(difficulty_lc=g('difficulty'), rating=g('rating'), source=g('source'),
                      tags=[x.strip() for x in tags], title_doocs=title.group(1) if title else '')
 
+# 1b) premium flag (paid_only) from doocs solution/result.json, if present
+premium = {}
+urls = {}
+rj = os.path.join(DOOCS, 'solution/result.json')
+if os.path.exists(rj):
+    for q in json.load(open(rj, encoding='utf-8')):
+        try:
+            premium[int(q['frontend_question_id'])] = bool(q.get('paid_only'))
+            urls[int(q['frontend_question_id'])] = q.get('url_en', '')
+        except (KeyError, ValueError): pass
+
 # 2) repo list
 wb = openpyxl.load_workbook(os.path.join(REPO, 'LeetCode_DSA_Python_3711_Theo_Doi_Tao_Bai_Giang.xlsx'), read_only=True)
 ws = wb['Danh muc DSA']
@@ -43,11 +54,14 @@ for f in glob.glob(os.path.join(REPO, 'DSA/*/*.ipynb')):
 missing = 0
 with open(OUT, 'w', newline='', encoding='utf-8') as fo:
     w = csv.writer(fo)
-    w.writerow(['id', 'title', 'difficulty', 'difficulty_lc', 'rating', 'source', 'tags', 'has_notebook', 'notebook', 'notebook_topics'])
+    w.writerow(['id', 'title', 'difficulty', 'difficulty_lc', 'rating', 'source', 'tags', 'has_notebook', 'notebook', 'notebook_topics', 'premium', 'url'])
     for r in rows:
         m = meta.get(r['id'])
         if not m: missing += 1; m = dict(difficulty_lc='', rating='', source='', tags=[])
         has_nb = os.path.exists(os.path.join(REPO, r['notebook'])) if r['notebook'] else False
-        w.writerow([r['id'], r['title'], r['difficulty'], m['difficulty_lc'] or '', m['rating'] or '', m['source'] or '',
-                    ';'.join(m['tags']), int(has_nb), r['notebook'] if has_nb else '', nbtopics.get(r['id'], '')])
+        title = m.get('title_doocs') or r['title']
+        title = title.replace('🔒', '').strip()
+        w.writerow([r['id'], title, r['difficulty'], m['difficulty_lc'] or '', m['rating'] or '', m['source'] or '',
+                    ';'.join(m['tags']), int(has_nb), r['notebook'] if has_nb else '', nbtopics.get(r['id'], ''),
+                    {True: 1, False: 0}.get(premium.get(r['id']), ''), urls.get(r['id'], '')])
 print('rows', len(rows), 'missing meta', missing, 'nb topics', len(nbtopics))
