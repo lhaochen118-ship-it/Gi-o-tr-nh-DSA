@@ -23,7 +23,7 @@ ROLE = {
     'T': ('T', 'Tổng hợp', 'Tổng hợp cuối khóa (ngày 7)'),
 }
 PRAC = {'cc': 'Củng cố', 'bt': 'Biến thể', 'nc': 'Nâng cao'}
-WEIGHT = {'đầy đủ': 'Nút đầy đủ', 'nhẹ': 'Nút nhẹ', 'mở rộng': 'Mở rộng'}
+WEIGHT = {'đầy đủ': 'Nút đầy đủ', 'nhẹ': 'Nút nhẹ', 'mở rộng': 'Nút mở rộng'}
 DIFF_VI = {'Easy': 'Easy', 'Medium': 'Medium', 'Hard': 'Hard'}
 
 
