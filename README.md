@@ -3,7 +3,7 @@
 Nguồn bài tập: [lhaochen118-ship-it/LeetCode](https://github.com/lhaochen118-ship-it/LeetCode) (~3.700 bài).
 
 ## Bản trọn bộ
-`Giao_Trinh_DSA_7_Ngay_Tron_Bo.pdf`: gộp 10 tài liệu và phụ lục thuật ngữ (219 trang), có trang bìa, mục lục chung theo số trang của file trọn bộ và bookmark Phần → Tài liệu → Mục. Dựng lại bằng `python3 -I _src/scripts/merge_all.py`.
+`Giao_Trinh_DSA_7_Ngay_Tron_Bo.pdf`: gộp 10 tài liệu và phụ lục thuật ngữ (224 trang), có trang bìa, mục lục chung theo số trang của file trọn bộ và bookmark Phần → Tài liệu → Mục. Dựng lại bằng `python3 -I _src/scripts/merge_all.py`.
 
 ## Cấu trúc
 
