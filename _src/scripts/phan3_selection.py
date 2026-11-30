@@ -101,7 +101,7 @@ dict(code='A5m', name='Monotonic stack', day=2, weight='đầy đủ', prereq='A
          why='Bài cho thấy rõ nhất ý tưởng: phần tử bị pop chính là phần tử vừa tìm được đáp án. Hãy hình dung một hàng người xếp theo chiều cao: ai thấp hơn người mới đến thì rời hàng, và đó cũng là lúc họ biết người cao hơn đầu tiên đứng sau mình là ai. Mỗi phần tử vào và ra stack đúng một lần.',
          key='Stack giữ chỉ số các ngày chưa tìm được ngày ấm hơn, nhiệt độ giảm dần. Khi ngày i ấm hơn ngày ở đỉnh stack thì pop và ghi đáp án = i − chỉ số vừa pop; lặp lại đến khi không còn đúng, rồi đẩy i vào.'),
   I=dict(id=503, why='Đồng cấu trên mảng vòng tròn: duyệt 2n lần với chỉ số i % n.'),
-  D=dict(id=901, why='Dữ liệu đến dần (online): bạn phải trả lời ngay sau mỗi lần thêm phần tử, bằng cách cộng dồn span của các phần tử bị pop.'),
+  D=dict(id=901, why='Dữ liệu đến dần (online): bạn trả lời ngay sau mỗi lần thêm phần tử, bằng cách cộng dồn span của các phần tử bị pop.'),
   C=dict(id=84, why='Với mỗi cột, tìm cột thấp hơn gần nhất ở hai phía bằng monotonic stack. Diện tích = chiều cao cột × độ rộng giữa hai cột đó. Bài Hard này là nền cho 85 Maximal Rectangle.'),
   cc=[496, 1475], bt=[907, 402], nc=[85]),
 

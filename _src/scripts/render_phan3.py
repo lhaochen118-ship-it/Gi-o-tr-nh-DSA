@@ -18,7 +18,7 @@ R = {int(r['id']): r for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'ds
 ROLE = {
     'P': ('P', 'Nguyên mẫu', 'Học kiến thức mới'),
     'I': ('I', 'Đồng cấu', 'Củng cố'),
-    'D': ('D', 'Phân biệt / biến thể', 'Mở rộng vận dụng'),
+    'D': ('D', 'Phân biệt / biến thể', 'Mở rộng cách dùng'),
     'C': ('C', 'Kết hợp', 'Nâng cao: kết hợp nhiều kỹ thuật'),
     'T': ('T', 'Tổng hợp', 'Tổng hợp cuối khóa (ngày 7)'),
 }
