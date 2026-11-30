@@ -16,9 +16,9 @@
   <div class="boxes">
     <div class="box"><h4>Con số chính</h4>
       <ul>
-        <li>7 ngày · 36 nút kiến thức · 101 bài trong lịch chính</li>
-        <li>Khoảng 8,5–9 giờ học mỗi ngày (chưa tính giờ nghỉ), ngủ 8 giờ</li>
-        <li>Mỗi chủ đề được gặp lại ít nhất 3 lần: D+1, D+3, rồi sau khóa</li>
+        <li>7 ngày · 36 nút kiến thức · 102 bài trong lịch chính</li>
+        <li>Khoảng 8,5–9,5 giờ học mỗi ngày (chưa tính giờ nghỉ), ngủ 8 giờ</li>
+        <li>Nút chính được ôn theo nhịp D+1 → D+3 → ngày 7 → sau khóa (ngày 5–6 bị nén, bù bằng buổi ôn ngày 8)</li>
         <li>5 lượt luyện nhận diện dạng, 1 mock giữa khóa, 1 bài kiểm tra cuối khóa</li>
         <li>6 buổi ôn sau khóa, từ ngày 8 đến ngày 60</li>
       </ul></div>
@@ -59,10 +59,10 @@
 <!--#include file="gen/overview.html"-->
 <h3 id="s1-1">1.1 Logic sắp xếp</h3>
 <ul>
-<li><b>Theo quan hệ phụ thuộc</b> (Tài liệu 2.2): nền tảng → kỹ thuật trên dãy → đệ quy và cây → chọn lựa (backtracking, heap, greedy) → quy hoạch động → đồ thị.</li>
+<li><b>Theo quan hệ phụ thuộc</b> (Tài liệu 2.2, Mục 10): nền tảng → kỹ thuật trên dãy → đệ quy và cây → chọn lựa (backtracking, heap, greedy) → quy hoạch động → đồ thị.</li>
 <li><b>Gom các dạng dễ nhầm vào cùng ngày hoặc ngày liền kề</b> để đan xen sớm: two pointers, sliding window và prefix sum (ngày 1–2); greedy và heap (ngày 4); DP và greedy (ngày 5, với bài 322 làm phản ví dụ).</li>
 <li><b>Xem trước để giãn cách:</b> memoization được giới thiệu ở ngày 3, hai ngày trước ngày DP; BFS trên cây ở ngày 3, ba ngày trước ngày đồ thị.</li>
-<li><b>Giảm dần hỗ trợ:</b> ngày 1–2 có nhiều nút nhẹ và bài Easy làm nguyên mẫu; từ ngày 4 có mock; ngày 7 không còn ví dụ mẫu.</li>
+<li><b>Giảm dần hỗ trợ:</b> ngày 1–2 dùng nhiều bài Easy làm nguyên mẫu, ngày 1 có thêm các nút nhẹ; ngày 4 có mock giữa khóa; ngày 7 không còn ví dụ mẫu.</li>
 </ul>
 
 <h2 id="s2" class="newpage">2. Khung một ngày học</h2>
@@ -82,7 +82,8 @@
 <tr><td>17:30–19:00</td><td><span class="int rest">NGHỈ</span></td><td>Ăn tối, nghỉ</td><td>—</td></tr>
 <tr><td>19:00–20:00</td><td><span class="int hi">CAO</span></td><td>Block 5: thử thách hoặc mock</td><td>Bài C (Hard mở đầu); luyện truy xuất dưới áp lực vừa phải</td></tr>
 <tr><td>20:00–20:40</td><td><span class="int lo">NHẸ</span></td><td>Đóng gói và dạy lại</td><td>Thẻ dạng bài, Anki, sổ lỗi; học bằng cách dạy</td></tr>
-<tr><td>20:40–21:00</td><td><span class="int lo">NHẸ</span></td><td>Ủ bài</td><td>Đọc đề bài khó của ngày mai; giấc ngủ thúc đẩy “bừng sáng”</td></tr>
+<tr><td>20:40–21:00</td><td><span class="int lo">NHẸ</span></td><td>Ủ bài</td><td>Đọc đề một bài khó của ngày mai, không giải; giấc ngủ thúc đẩy “bừng sáng”</td></tr>
+<tr><td>21:00–22:30</td><td><span class="int rest">NGHỈ</span></td><td>Thư giãn</td><td>Tránh màn hình sáng từ 22:00; không dùng caffeine sau 14:00</td></tr>
 <tr><td>22:30–06:30</td><td><span class="int rest">NGỦ</span></td><td>Ngủ 8 giờ</td><td>Phát lại và củng cố trí nhớ khi ngủ</td></tr>
 </tbody></table>
 
@@ -94,20 +95,22 @@
 <tr><td>P nguyên mẫu (vòng lặp 7 bước)</td><td class="c">25′</td><td class="c">40′</td><td class="c">50′</td><td>Gồm mồi, thử, ví dụ mẫu, tự giải thích, viết lại, đóng gói</td></tr>
 <tr><td>P của nút nhẹ</td><td class="c">15′</td><td class="c">25′</td><td class="c">35′</td><td>Bỏ bước thử trước, rút gọn ví dụ mẫu</td></tr>
 <tr><td>I đồng cấu · D phân biệt</td><td class="c">15′</td><td class="c">25′</td><td class="c">35′</td><td>Theo UMPIRE+, so sánh với P</td></tr>
+<tr><td>I của nút nhẹ</td><td class="c">15′</td><td class="c">15′</td><td class="c">25′</td><td>Áp lại khuôn của P vừa học</td></tr>
 <tr><td>C kết hợp · T tổng hợp</td><td class="c">—</td><td class="c">40–45′</td><td class="c">45′</td><td>Giới hạn thời gian; dừng ở gợi ý cấp 4 nếu quá giờ</td></tr>
 <tr><td>R giải lại D+1</td><td class="c">8′</td><td class="c">12′</td><td class="c">20′</td><td>Từ trang trắng, không xem lời giải</td></tr>
 <tr><td>X bài trộn chưa gặp</td><td class="c">12′</td><td class="c">22′</td><td class="c">35′</td><td>Ẩn tag; ghi dạng đoán trước khi giải</td></tr>
+<tr><td>M bài mock</td><td class="c">30′</td><td class="c">30′</td><td class="c">30′</td><td>2 bài trong 60′, không gợi ý</td></tr>
 </tbody></table>
 <h3 id="s3-2">3.2 Tải ước tính theo ngày (phút đã xếp / sức chứa)</h3>
 <!--#include file="gen/load.html"-->
-<p class="small">Sức chứa ghi dưới tên block; con số in đỏ nếu vượt quá 110% sức chứa. Ba ô đỏ là phần giải lại D+1 của ngày 5–7 (36′ trên 30′): nếu không kịp, chuyển bài thứ ba sang khởi động sáng hôm sau. “Tổng học có bài” không gồm 30′ khởi động và 60′ đóng gói, ủ bài. Cột “Mới” đếm bài P và I; “Ôn” đếm bài giải lại và bài trộn.</p>
+<p class="small">Sức chứa ghi dưới tên block; con số in đỏ nếu vượt quá 110% sức chứa. Ba ô đỏ là phần giải lại D+1 của ngày 5–7 (36′ trên 30′): nếu không kịp, chuyển bài thứ ba sang khởi động sáng hôm sau. “Tổng giờ làm bài” không gồm 30′ khởi động và 60′ đóng gói, ủ bài (ngày 7 không có ủ bài). Cột “Mới” đếm bài P và I; “D/C/T” đếm bài phân biệt, kết hợp và tổng hợp; “Ôn” đếm bài giải lại và bài trộn; bài mock không tính vào cột nào.</p>
 <div class="box warn"><span class="bt">Đọc đúng con số</span><p>Thời lượng là ước tính cho người đã biết lập trình cơ bản. Ngày đầu thường chậm hơn 20–30%. Khi chậm, cắt theo thứ tự ở Mục 6, không kéo dài giờ học vào buổi tối, không cắt giấc ngủ.</p></div>
 
 <h2 id="s4" class="newpage">4. Hệ thống ôn tập trong khóa</h2>
-<p>Ma trận ôn ở Tài liệu 1.2 (Mục 7) được áp vào bài cụ thể. Mỗi nút được gặp: (1) ngày học, kèm viết lại buổi tối; (2) D+1, giải lại bài P lúc 11:30; (3) D+3, trong khởi động sáng hoặc trong bộ bài trộn; (4) ngày 7 hoặc các buổi ôn sau khóa.</p>
+<p>Ma trận ôn ở Tài liệu 1.2 (Mục 7.2) được áp vào bài cụ thể. Mỗi nút chính được gặp: (1) ngày học, kèm viết lại buổi tối; (2) D+1, giải lại bài P lúc 11:30; (3) D+3, trong khởi động sáng hoặc trong bộ bài trộn (nội dung ngày 4–6 chỉ còn D+1 hoặc D+2 trong khóa); (4) ngày 7 hoặc các buổi ôn sau khóa.</p>
 <!--#include file="gen/spaced.html"-->
 <ul>
-<li><b>Tiêu chí “đạt” khi giải lại:</b> đúng, không gợi ý, trong thời gian chuẩn (Easy 10′, Medium 20′, Hard 35′). Bài “đỏ” (không đạt) được đưa vào khởi động sáng hôm sau.</li>
+<li><b>Tiêu chí “đạt” khi giải lại</b> (Tài liệu 1.2, Mục 7.3): đúng, không gợi ý, trong thời gian chuẩn (Easy 10′, Medium 20′, Hard 35′). Bài “đỏ” (không đạt) được đưa vào khởi động sáng hôm sau.</li>
 <li><b>Bài trộn</b> được chọn từ danh sách luyện thêm của Phần 3 và các bài D, ưu tiên các nhóm dễ nhầm. Không mở “Topics”; ghi dạng đoán được và tín hiệu trước khi viết code.</li>
 <li><b>Anki</b> 10–15′ mỗi sáng, 5–10′ mỗi tối; 20–30 thẻ mới mỗi ngày, soạn sau khi giải bài.</li>
 </ul>
@@ -117,11 +120,11 @@
 <thead><tr><th style="width:18%">Mốc</th><th style="width:15%">Khi nào</th><th style="width:34%">Nội dung</th><th>Ngưỡng tham chiếu</th></tr></thead>
 <tbody>
 <tr><td>Giải lại D+1</td><td>11:30 mỗi ngày từ ngày 2</td><td>Bài P của hôm qua</td><td>Ngày 4: ≥ 75% đạt · ngày 7: ≥ 85% đạt</td></tr>
-<tr><td>Nhận diện dạng 60 giây</td><td>Block 4, ngày 2–6 (5 lượt)</td><td>10–15 đề hỗn hợp, chỉ đọc đề và ràng buộc</td><td>≥ 70% ngày 3 · ≥ 80% ngày 5 · ≥ 90% ngày 7</td></tr>
+<tr><td>Nhận diện dạng 60 giây</td><td>Ngày 2–6, mỗi ngày 1 lượt ở block 4 (5 lượt)</td><td>10–12 đề hỗn hợp (Tài liệu 5.2), chỉ đọc đề và ràng buộc</td><td>≥ 70% ngày 3 · ≥ 80% ngày 5 · ≥ 85% ngày 6 · KT3 ngày 7: tiêu chí A đạt 2 điểm ở ít nhất 2/3 bài</td></tr>
 <tr><td>Mock giữa khóa</td><td>Ngày 4, 19:00</td><td>2 bài chưa gặp (1004, 236), 60′, nói to cách nghĩ</td><td>≥ 1/2 bài đúng</td></tr>
-<tr><td>Bài thử thách (C)</td><td>Block 5 các ngày</td><td>Bài Hard mở đầu của nút trong ngày</td><td>Không bắt buộc giải xong; ghi lại ý tưởng còn thiếu</td></tr>
-<tr><td>Bài tổng hợp (T)</td><td>Ngày 7</td><td>5 bài rating 1.900–2.150</td><td>≥ 3/5 bài, tối đa gợi ý cấp 1</td></tr>
-<tr><td>Kiểm tra chuyển giao</td><td>Ngày 7, 16:00</td><td>Đề ở Phần 5: bài chưa gặp, bấm giờ</td><td>Theo thang đánh giá ở Phần 5</td></tr>
+<tr><td>Bài thử thách (C)</td><td>Block 5 ngày 1, 3, 5, 6</td><td>Bài Hard mở đầu của nút trong ngày</td><td>Không bắt buộc giải xong; ghi lại ý tưởng còn thiếu</td></tr>
+<tr><td>Bài tổng hợp (T)</td><td>Ngày 7</td><td>5 bài rating khoảng 1.900–2.150</td><td>≥ 3/5 bài, tối đa gợi ý cấp 1</td></tr>
+<tr><td>Kiểm tra chuyển giao</td><td>Ngày 7, 16:00–17:30</td><td>Đề KT3 (Tài liệu 5.2): 3 bài chưa gặp, 90′, bấm giờ, không gợi ý</td><td>≥ 7/10 điểm trung bình mỗi bài; bài 1 và 2 đúng (Tài liệu 5.1, Mục 3.1)</td></tr>
 </tbody></table>
 
 <h2 id="s6">6. Quy tắc tự điều chỉnh</h2>
@@ -140,17 +143,17 @@
 <h2 id="s7" class="newpage">7. Sau khóa: duy trì và mở rộng</h2>
 <h3 id="s7-1">7.1 Lịch ôn sau khóa</h3>
 <!--#include file="gen/maintain.html"-->
-<p class="small">Ngoài các buổi trên: Anki 10–15′ mỗi ngày. Mỗi buổi bắt đầu bằng giải lại các bài “đỏ” trong sổ lỗi.</p>
+<p class="small">Ngoài các buổi trên: Anki 10–15′ mỗi ngày. Mỗi buổi bắt đầu bằng giải lại các bài “đỏ” trong sổ lỗi. Danh sách bài gợi ý có thể dài hơn thời lượng buổi: chọn theo dạng yếu nhất trong sổ lỗi, phần còn lại để buổi sau. Ngày 14 và ngày 30 có thêm kiểm tra giữ lại 10 bài P (Tài liệu 5.1, Mục 8.1).</p>
 <h3 id="s7-2">7.2 Ngân hàng bài nâng cao sau khóa</h3>
 <p>Các bài kết hợp (C) của Phần 3 chưa được xếp vào lịch 7 ngày. Dùng cho các buổi ôn sau khóa khi đã vững tầng A và B:</p>
 <!--#include file="gen/bank.html"-->
 <h3 id="s7-3">7.3 Phiên bản 14 ngày (4–5 giờ mỗi ngày)</h3>
 <p>Mỗi ngày của lộ trình 7 ngày được tách thành hai ngày, giữ nguyên thứ tự:</p>
 <ul>
-<li><b>Ngày lẻ (A):</b> khởi động truy xuất (20′), block 1 và block 2 (học dạng mới), giải lại D+1 của ngày A trước đó.</li>
-<li><b>Ngày chẵn (B):</b> khởi động (20′), block 3, bộ bài trộn (block 4), block 5 nếu còn sức, đóng gói và dạy lại.</li>
+<li><b>Ngày lẻ (A):</b> khởi động truy xuất (20′), block 1 và block 2 (học dạng mới), đóng gói ngắn (20′).</li>
+<li><b>Ngày chẵn (B):</b> khởi động (20′), giải lại D+1 các bài P vừa học ở ngày A hôm qua (30′), block 3, bộ bài trộn (block 4), block 5 nếu còn sức, đóng gói và dạy lại.</li>
 </ul>
-<p>Ôn giãn cách vẫn tính theo <i>ngày lịch</i>: D+1 là ngày hôm sau, D+3 là ba ngày sau. Như vậy phiên bản 14 ngày có khoảng giãn cách tốt hơn bản 7 ngày.</p>
+<p>Ôn giãn cách vẫn tính theo <i>ngày lịch</i>: D+1 là ngày hôm sau, D+3 là ba ngày sau. Vì khóa dài gấp đôi, khoảng cách từ lần học tới các lần ôn cuối khóa rộng hơn, nội dung nửa sau không bị nén như ngày 5–6 của bản 7 ngày.</p>
 
 <h2 id="s8" class="newpage">8. Chuẩn bị trước ngày 1</h2>
 <div class="grid2">
@@ -163,11 +166,11 @@
 <li>Tắt gợi ý code tự động; chuẩn bị prompt gia sư có rào chắn (Tài liệu 1.2, Mục 13)</li>
 </ul></div>
 <div class="card"><h5>Điều kiện tiên quyết và thói quen</h5><ul>
-<li>Tự kiểm tra: viết được hàm đảo chuỗi, đếm tần suất bằng dict, đệ quy tính giai thừa trong 15 phút. Nếu chưa được, học lập trình cơ bản 3–5 ngày trước.</li>
+<li>Tự kiểm tra: viết được hàm đảo chuỗi, đếm tần suất bằng dict và tính giai thừa bằng đệ quy, tổng cộng trong 15 phút. Nếu chưa làm được, học lập trình cơ bản 3–5 ngày trước.</li>
 <li>Đặt giờ ngủ 22:30–06:30 từ 2–3 ngày trước khi bắt đầu</li>
 <li>Thông báo lịch với người xung quanh; điện thoại để ngoài phòng trong giờ học</li>
 <li>Viết ý định thực hiện cho 3 tình huống: bí bài, muốn mở điện thoại, chậm tiến độ</li>
-<li>Đọc lướt Tài liệu 1.2 (Mục 4, 5, 6) và bản đồ ở Tài liệu 2.2</li>
+<li>Đọc lướt Tài liệu 1.2 (Mục 4, 5, 6) và bản đồ ở Tài liệu 2.2 (Mục 0)</li>
 </ul></div>
 </div>
 

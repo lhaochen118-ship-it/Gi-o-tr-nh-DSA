@@ -2,6 +2,9 @@
 
 Nguồn bài tập: [lhaochen118-ship-it/LeetCode](https://github.com/lhaochen118-ship-it/LeetCode) (~3.700 bài).
 
+## Bản trọn bộ
+`Giao_Trinh_DSA_7_Ngay_Tron_Bo.pdf`: gộp 10 tài liệu (206 trang), có trang bìa, mục lục chung theo số trang của file trọn bộ và bookmark Phần → Tài liệu → Mục. Dựng lại bằng `python3 -I _src/scripts/merge_all.py`.
+
 ## Cấu trúc
 
 | Phần | Thư mục | Nội dung | Trạng thái |
@@ -27,7 +30,7 @@ Nguồn bài tập: [lhaochen118-ship-it/LeetCode](https://github.com/lhaochen11
 
 ### Phần 4 – Lộ trình chi tiết 7 ngày
 - `4.1_Tong_Quan_Lo_Trinh_Khung_Thoi_Gian_Va_On_Tap.pdf`: bản đồ 7 ngày, khung một ngày, tải từng block, lịch ôn giãn cách với bài cụ thể, mốc kiểm tra, quy tắc tự điều chỉnh, ôn sau khóa, phiên bản 14 ngày, chuẩn bị trước ngày 1.
-- `4.2_Lich_Chi_Tiet_Tung_Ngay.pdf`: từng ngày gồm kiến thức, mục tiêu đầu ra, kiến thức cũ cần ôn, lịch từng block với 101 bài, phần tùy chọn, dạy lại, ủ bài, tự kiểm tra.
+- `4.2_Lich_Chi_Tiet_Tung_Ngay.pdf`: từng ngày gồm kiến thức, mục tiêu đầu ra, kiến thức cũ cần ôn, lịch từng block với 102 bài, phần tùy chọn, dạy lại, ủ bài, tự kiểm tra.
 
 ### Phần 5 – Chiến lược ôn tập và kiểm tra
 - `5.1_He_Thong_On_Tap_Va_Kiem_Tra.pdf`: năm chiều năng lực, sáu loại kiểm tra, thang đánh giá 10 điểm và ngưỡng theo mốc, 33 câu hỏi “nếu… thì…” có đáp án, kiểm tra 21 template, đo nhận diện và tự đánh giá, chẩn đoán và khắc phục, ghi nhớ dài hạn, thứ tự mở rộng sau khóa.

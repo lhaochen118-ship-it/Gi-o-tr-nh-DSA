@@ -111,7 +111,7 @@ for d in plan.DAYS:
 
 lt = '<table class="compact"><thead><tr><th>Ngày</th>' + ''.join(
     f'<th class="c">{b[0]}<br><span class="small" style="color:#cfe0f5">{b[3]}′</span></th>' for b in plan.BLOCKS if b[0] != 'W') + \
-    '<th class="c">Tổng học có bài</th><th class="c">Mới (P+I)</th><th class="c">D/C/T</th><th class="c">Ôn (R+X)</th></tr></thead><tbody>'
+    '<th class="c">Tổng giờ làm bài</th><th class="c">Mới (P+I)</th><th class="c">D/C/T</th><th class="c">Ôn (R+X)</th></tr></thead><tbody>'
 for day, row in load_rows:
     cells = ''
     tot = 0
@@ -130,7 +130,7 @@ open(os.path.join(GEN, 'load.html'), 'w', encoding='utf-8').write(lt)
 
 # ------------------------------------------------------------------ overview table (4.1)
 ov = ('<table class="compact"><thead><tr><th style="width:6%">Ngày</th><th style="width:24%">Chủ đề</th><th style="width:20%">Nút kiến thức</th>'
-      '<th style="width:20%">Bài nguyên mẫu (P)</th><th>Trọng tâm tư duy</th></tr></thead><tbody>')
+      '<th style="width:20%">Bài nguyên mẫu (P; ngày 7: T)</th><th>Trọng tâm tư duy</th></tr></thead><tbody>')
 for d in plan.DAYS:
     ps = [it[0] for b in d['blocks'].values() for it in b if not isinstance(it[0], str) and it[1] in 'Pp']
     if d['day'] == 7:
@@ -179,7 +179,7 @@ for d in plan.DAYS:
         olds.append('Giải lại D+1: ' + ', '.join(f'{it[0]} {R[it[0]]["title"]}' for it in rr))
     xx = [it for b in d['blocks'].values() for it in b if not isinstance(it[0], str) and it[1] == 'X']
     if xx:
-        olds.append('Bài trộn của nút cũ: ' + ', '.join(f'{it[0]} ({it[2]})' for it in xx))
+        olds.append('Bài trộn đan xen: ' + ', '.join(f'{it[0]} ({it[2]})' for it in xx))
     out += '<h3 id="d%d-1" data-toc="Kiến thức cũ cần ôn">Kiến thức cũ cần ôn</h3><ul>' % d['day'] + ''.join(f'<li>{e(o)}</li>' for o in olds) + '</ul>'
     # timetable
     out += '<h3 id="d%d-2" data-toc="Lịch học và danh sách bài">Lịch học và danh sách bài</h3>' % d['day']
@@ -205,19 +205,19 @@ for d in plan.DAYS:
         note = f'<div class="small">{e(d["rslot"])}</div>' if code == 'R' and d['rslot'] else ''
         out += (f'<tr><td>{time_}</td><td><span class="int {INT[inten][1]}">{INT[inten][0]}</span> {e(name)}</td>'
                 f'<td><ul class="plain">{lis}</ul>{note}</td><td class="c">{tot}′ / {cap}′</td></tr>')
-    out += ('<tr><td>20:00–20:40</td><td><span class="int lo">NHẸ</span> Đóng gói và dạy lại</td><td>Thẻ dạng bài, Anki, sổ lỗi, nhật ký ngày. Dạy lại (3–5′ mỗi chủ đề): '
+    out += ('<tr><td>20:00–20:40</td><td><span class="int lo">NHẸ</span> Đóng gói và dạy lại</td><td>Thẻ dạng bài, Anki, sổ lỗi, nhật ký ngày. Dạy lại (mặc định 3–5′ mỗi chủ đề): '
             + '; '.join(e(t) for t in d['teach']) + '</td><td class="c">40′</td></tr>')
     if d['incubate']:
         out += (f'<tr><td>20:40–21:00</td><td><span class="int lo">NHẸ</span> Ủ bài</td><td>Đọc đề, không giải: {plink(d["incubate"])} {diff(d["incubate"])}. '
                 'Sáng mai thử lại với đầu óc tỉnh táo.</td><td class="c">20′</td></tr>')
     out += '</tbody></table>'
-    out += '<p class="small">Giờ nghỉ và vận động giữ nguyên theo lịch ngày chuẩn (Tài liệu 1.2, Mục 14): nghỉ 09:20–09:40, ăn trưa và ngủ trưa 12:00–13:30, vận động 15:20–16:00, ăn tối 17:30–19:00, ngủ 22:30–06:30.</p>'
+    out += '<p class="small">Giờ nghỉ và vận động giữ nguyên theo lịch ngày chuẩn (Tài liệu 1.2, Mục 14): nghỉ 09:20–09:40, ăn trưa và ngủ trưa 12:00–13:30, vận động 15:20–16:00, ăn tối 17:30–19:00, thư giãn 21:00–22:30, ngủ 22:30–06:30.</p>'
     if d['optional']:
         out += ('<h3 id="d%d-3" data-toc="Nếu còn thời gian">Nếu còn thời gian (thứ tự ưu tiên)</h3><ul class="plain inline">' % d['day']
                 + ''.join(f'<li>{rl(k)} {plink(i)} {diff(i)} <span class="small">· {node}</span></li>' for i, k, node in d['optional']) + '</ul>')
-    out += (f'<div class="box dsa"><span class="bt">Tự kiểm tra cuối ngày</span><p>{e(d["check"])} '
-            'Ghi các chỉ số vào nhật ký ngày: tỷ lệ giải lại đạt, độ chính xác nhận diện dạng, số bài phải dùng gợi ý cấp 3 trở lên. '
-            'Nếu chỉ số dưới ngưỡng thì áp dụng quy tắc tự điều chỉnh (Tài liệu 4.1, Mục 6).</p></div>')
+    out += (f'<div class="box dsa"><span class="bt">Tiêu chí tự kiểm tra</span><p>{e(d["check"])} '
+            'Cuối mỗi ngày, ghi các chỉ số vào nhật ký ngày: tỷ lệ giải lại đạt, độ chính xác nhận diện dạng, số bài phải dùng gợi ý cấp 3 trở lên. '
+            'Chỉ số nào dưới ngưỡng thì áp dụng quy tắc tự điều chỉnh (Tài liệu 4.1, Mục 6).</p></div>')
 open(os.path.join(GEN, 'days.html'), 'w', encoding='utf-8').write(out)
 
 print('problems:', problems or 'none')
