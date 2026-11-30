@@ -5,28 +5,28 @@ SPRINT: (lượt, ngày, phạm vi, [(id, nút, tín hiệu → cách làm)])
 """
 
 TESTS = [
- ('KT1', 'Kiểm tra nhanh cuối ngày 2', 'Tối ngày 2 (thay phần tổng kết và dạy lại, 20:00) hoặc sáng sớm ngày 3, trước khởi động; không bắt buộc', 45, [
-   (1248, 'Bài 1', 'A2 / A3', 'Đếm đoạn có đúng k số lẻ: at_most(k) − at_most(k − 1), mỗi hàm là một cửa sổ co giãn; hoặc prefix đếm số lẻ kết hợp hash đếm (như 560).', 'O(n)'),
-   (1870, 'Bài 2', 'A4b', 'Binary search trên tốc độ s trong [1, 10⁷]: tìm s nhỏ nhất có thời gian ≤ hour, với thời gian = tổng ceil(dᵢ / s) của mọi chặng trừ chặng cuối, cộng d_cuối / s. Trả −1 nếu cả s = 10⁷ cũng không kịp.', 'O(n log V)'),
+ ('KT1', 'Kiểm tra nhanh cuối ngày 2', 'Tối ngày 2 (thay phần tổng kết và dạy lại, 20:00) hoặc sáng sớm ngày 3, trước buổi khởi động; không bắt buộc', 45, [
+   (1248, 'Bài 1', 'A2 / A3', 'Số đoạn có đúng k số lẻ = at_most(k) − at_most(k − 1), mỗi hàm là một cửa sổ co giãn. Cách khác: prefix đếm số lẻ, kết hợp hash đếm (như 560).', 'O(n)'),
+   (1870, 'Bài 2', 'A4b', 'Binary search trên tốc độ s trong [1, 10⁷]: tìm s nhỏ nhất để tổng thời gian ≤ hour. Mỗi chặng trừ chặng cuối tốn ceil(dᵢ / s), chặng cuối tốn d_cuối / s. Nếu cả s = 10⁷ cũng không kịp thì trả −1.', 'O(n log V)'),
  ]),
- ('KT2', 'Mock giữa khóa · đề dự phòng', 'Ngày 4, 19:00, dùng khi đã từng gặp 1004 hoặc 236', 60, [
-   (2958, 'Bài 1', 'A2', 'Cửa sổ co giãn với bảng đếm; khi tần suất của phần tử vừa thêm vượt k thì co trái cho tới khi hết vi phạm, cập nhật độ dài lớn nhất.', 'O(n)'),
-   (1110, 'Bài 2', 'S3', 'DFS hậu tự với set các giá trị cần xóa; nút bị xóa thì đưa các con khác rỗng vào danh sách gốc và trả None lên cha. Gốc ban đầu cũng là gốc của một cây nếu nó không bị xóa.', 'O(n)'),
+ ('KT2', 'Mock giữa khóa · đề dự phòng', 'Ngày 4, 19:00; dùng khi bạn đã từng gặp 1004 hoặc 236', 60, [
+   (2958, 'Bài 1', 'A2', 'Cửa sổ co giãn kèm bảng đếm. Phần tử vừa thêm mà xuất hiện quá k lần thì co bên trái cho tới khi hết vi phạm, rồi cập nhật độ dài lớn nhất.', 'O(n)'),
+   (1110, 'Bài 2', 'S3', 'DFS hậu tự (xử lý hai con trước rồi mới tới nút), kèm set các giá trị cần xóa. Gặp nút bị xóa thì đưa các con khác rỗng vào danh sách gốc và trả None lên cha. Gốc ban đầu, nếu không bị xóa, cũng là gốc của một cây.', 'O(n)'),
  ]),
  ('KT3', 'Kiểm tra chuyển giao cuối khóa · đề A', 'Ngày 7, 16:00–17:30', 90, [
    (1254, 'Bài 1 · Medium cốt lõi', 'G1', 'Loang (DFS/BFS) từ mọi ô đất trên biên để đánh dấu các đảo chạm biên (không “đóng”), rồi đếm số đảo còn lại.', 'O(mn)'),
    (2140, 'Bài 2 · Medium', 'D2', 'DP từ phải sang trái: dp[i] = max(dp[i + 1], points[i] + dp[i + brainpower[i] + 1]).', 'O(n)'),
-   (1353, 'Bài 3 · Hard mở đầu', 'A7 + S2 + A6', 'Sắp theo ngày bắt đầu; duyệt từng ngày d, đẩy hạn chót của các sự kiện bắt đầu ở d vào min-heap, bỏ các sự kiện đã hết hạn (hạn chót < d), rồi tham dự sự kiện có hạn chót sớm nhất. D là ngày lớn nhất.', 'O(n log n + D)'),
+   (1353, 'Bài 3 · Hard mở đầu', 'A7 + S2 + A6', 'Sắp theo ngày bắt đầu, rồi đi qua từng ngày d. Mỗi ngày: đẩy hạn chót của các sự kiện bắt đầu ở d vào min-heap, bỏ các sự kiện đã quá hạn (hạn chót < d), rồi tham dự sự kiện có hạn chót sớm nhất. D là ngày lớn nhất.', 'O(n log n + D)'),
  ]),
  ('KT4', 'Kiểm tra chuyển giao cuối khóa · đề B (dự phòng)', 'Ngày 7 nếu đã gặp đề A, hoặc ngày 8', 90, [
-   (1129, 'Bài 1 · Medium', 'G2', 'BFS trên trạng thái (đỉnh, màu cạnh vừa đi); khởi đầu bằng cả hai trạng thái (0, đỏ) và (0, xanh); lần đầu chạm tới đỉnh v là khoảng cách của v.', 'O(V + E)'),
+   (1129, 'Bài 1 · Medium', 'G2', 'BFS trên trạng thái (đỉnh, màu cạnh vừa đi), xuất phát cùng lúc từ hai trạng thái (0, đỏ) và (0, xanh). Lần đầu BFS chạm tới đỉnh v cho ra khoảng cách của v.', 'O(V + E)'),
    (2466, 'Bài 2 · Medium', 'D2', 'dp[0] = 1, dp[len] = dp[len − zero] + dp[len − one] (mod 10⁹ + 7); đáp án là tổng dp[low..high].', 'O(high)'),
-   (1648, 'Bài 3 · Hard mở đầu', 'A4b + A7', 'Binary search ngưỡng T nhỏ nhất sao cho tổng max(0, a − T) ≤ orders; bán hết các bóng có giá trên T (tổng cấp số cộng từ T + 1 đến a), số đơn còn thiếu bán với giá T; lấy mod 10⁹ + 7.', 'O(n log V)'),
+   (1648, 'Bài 3 · Hard mở đầu', 'A4b + A7', 'Binary search tìm ngưỡng T nhỏ nhất sao cho tổng max(0, a − T) ≤ orders. Bán hết các quả bóng có giá trên T (tiền thu là tổng cấp số cộng từ T + 1 đến a), số đơn còn thiếu bán với giá T; lấy mod 10⁹ + 7.', 'O(n log V)'),
  ]),
  ('KT5', 'Mock sau khóa (ngày 30 hoặc 60)', 'Buổi ôn sau khóa, không ôn trước', 90, [
-   (2055, 'Bài 1 · Medium', 'A3 + A4', 'Prefix đếm đĩa; tính trước nến gần nhất ở bên phải mỗi vị trí và bên trái mỗi vị trí (hoặc bisect trên danh sách vị trí nến). Với truy vấn [l, r]: lấy nến đầu tiên ≥ l và nến cuối cùng ≤ r, đáp án là hiệu prefix giữa hai nến.', 'O(n + q)'),
+   (2055, 'Bài 1 · Medium', 'A3 + A4', 'Dùng prefix đếm đĩa. Tính sẵn, với mỗi vị trí, cây nến gần nhất bên phải và bên trái (hoặc bisect trên danh sách vị trí nến). Với truy vấn [l, r]: lấy nến đầu tiên ≥ l và nến cuối cùng ≤ r; đáp án là hiệu prefix giữa hai nến đó.', 'O(n + q)'),
    (2385, 'Bài 2 · Medium', 'S3 → G2', 'Chuyển cây thành đồ thị vô hướng (thêm cạnh lên cha), BFS từ nút start; đáp án là khoảng cách xa nhất, tức số tầng BFS trừ 1.', 'O(n)'),
-   (1553, 'Bài 3 · Hard mở đầu', 'D1', 'Memo: f(n) = 1 + min(n % 2 + f(n // 2), n % 3 + f(n // 3)), f(0) = 0, f(1) = 1 (ăn lẻ từng quả chỉ để đưa n về bội của 2 hoặc 3). Chỉ có O(log² n) trạng thái dạng n // (2ᵃ · 3ᵇ).', 'O(log² n)'),
+   (1553, 'Bài 3 · Hard mở đầu', 'D1', 'Memo: f(n) = 1 + min(n % 2 + f(n // 2), n % 3 + f(n // 3)), f(0) = 0, f(1) = 1 (ăn từng quả một chỉ để đưa n về bội của 2 hoặc 3). Chỉ có O(log² n) trạng thái, đều có dạng n // (2ᵃ · 3ᵇ).', 'O(log² n)'),
  ]),
 ]
 
@@ -34,7 +34,7 @@ SPRINTS = [
  (1, 'Ngày 2 (block 4)', 'Ngày 1–2: hash, two pointers, prefix sum, sliding window, binary search, stack', [
    (1002, 'F3', 'Ký tự chung của mọi chuỗi → lấy giao của các bộ đếm 26 ký tự'),
    (1346, 'F3', 'Có tồn tại x và 2x → set, tra 2x và x/2 (khi x chẵn); cẩn thận số 0 (cần hai số 0)'),
-   (2161, 'A1 / F2', 'Phân hoạch ổn định quanh pivot → tách ra ba danh sách hoặc dùng con trỏ ghi'),
+   (2161, 'A1 / F2', 'Chia mảng quanh pivot mà giữ nguyên thứ tự → tách ra ba danh sách hoặc dùng con trỏ ghi'),
    (1524, 'A3', 'Đếm đoạn có tổng lẻ → đếm tiền tố chẵn và lẻ'),
    (1310, 'A3', 'Nhiều truy vấn XOR đoạn → prefix XOR'),
    (2962, 'A2', 'Đếm đoạn có max xuất hiện ≥ k lần → cửa sổ co giãn: với mỗi right, co left tới khi max còn < k lần trong cửa sổ, rồi cộng left vào đáp án'),
@@ -52,9 +52,9 @@ SPRINTS = [
    (1376, 'S3', 'Thời gian thông báo cho toàn công ty → DFS trên cây quản lý, lấy tổng thời gian lớn nhất dọc một đường từ gốc'),
    (1443, 'S3', 'Thời gian nhặt táo → DFS từ dưới lên, cạnh tính 2 lần nếu cây con có táo'),
    (3255, 'A2', 'Sức mạnh của mọi đoạn cỡ k → cửa sổ cố định, theo dõi độ dài đoạn liên tiếp tăng đúng 1 đơn vị (a[i] = a[i − 1] + 1)'),
-   (1664, 'A3', 'Xóa một phần tử để tổng vị trí chẵn = tổng vị trí lẻ → prefix theo chẵn lẻ; các phần tử phía sau đổi vai trò chẵn lẻ'),
-   (1128, 'F3', 'Cặp domino tương đương → khóa chuẩn hóa (min, max), đếm cặp'),
-   (2100, 'A3', 'Ngày tốt để cướp → mảng đếm số ngày không tăng bên trái và không giảm bên phải'),
+   (1664, 'A3', 'Xóa một phần tử để tổng vị trí chẵn = tổng vị trí lẻ → prefix theo chẵn lẻ; xóa xong thì các phần tử phía sau đổi từ vị trí chẵn sang lẻ và ngược lại'),
+   (1128, 'F3', 'Cặp domino tương đương → quy mỗi quân về khóa (min, max), đếm cặp'),
+   (2100, 'A3', 'Ngày tốt để cướp → với mỗi ngày, đếm số ngày liền trước không tăng và số ngày liền sau không giảm'),
    (1996, 'A7 + F4', 'Nhân vật yếu → sắp theo tấn công giảm dần (bằng nhau thì phòng thủ tăng dần), quét và giữ max phòng thủ đã gặp'),
  ]),
  (3, 'Ngày 4 (block 4)', 'Thêm backtracking, heap, greedy, khoảng', [
@@ -78,14 +78,14 @@ SPRINTS = [
    (3439, 'A2', 'Dời k cuộc họp để có khoảng trống lớn nhất → cửa sổ trượt gồm k + 1 khoảng trống liên tiếp'),
    (3281, 'A4b + A7', 'Làm khoảng cách nhỏ nhất lớn nhất có thể → binary search trên đáp án, kiểm tra bằng tham lam'),
    (2171, 'F4 + A3', 'Bỏ ít đậu nhất để các túi bằng nhau → sắp xếp, tổng − a[i] · (n − i)'),
-   (2712, 'A7', 'Đảo tiền tố/hậu tố để mọi ký tự bằng nhau → mỗi chỗ đổi ký tự cộng min(i, n − i)'),
+   (2712, 'A7', 'Đảo tiền tố/hậu tố để mọi ký tự bằng nhau → mỗi chỗ hai ký tự kề nhau khác nhau cộng min(i, n − i)'),
    (3186, 'D2 + F4', 'Dùng giá trị x thì không dùng được x ± 1, x ± 2 → gom giá trị trùng, sắp xếp, DP chọn/không chọn'),
  ]),
- (5, 'Ngày 6 (block 4)', 'Toàn khóa, nhấn mạnh đồ thị', [
+ (5, 'Ngày 6 (block 4)', 'Cả khóa, nặng về đồ thị', [
    (1905, 'G1', 'Đảo con → DFS từng đảo ở grid2, kiểm tra mọi ô của đảo cũng là đất ở grid1'),
    (1992, 'G1', 'Tìm các nhóm đất hình chữ nhật → duyệt lưới, từ góc trên trái của mỗi nhóm mở rộng sang phải và xuống dưới (hoặc DFS/BFS)'),
    (1615, 'G1', 'Hạng mạng lớn nhất → tổng bậc của hai đỉnh, trừ 1 nếu hai đỉnh kề nhau; xét mọi cặp'),
-   (2685, 'G1 / S6', 'Thành phần đầy đủ → thành phần k đỉnh có đúng k(k − 1)/2 cạnh'),
+   (2685, 'G1 / S6', 'Thành phần đầy đủ → thành phần có k đỉnh thì phải có đúng k(k − 1)/2 cạnh'),
    (2492, 'S6 / G1', 'Điểm nhỏ nhất của đường từ 1 đến n → cạnh nhỏ nhất trong thành phần chứa 1'),
    (3613, 'S6 + F4', 'Chi phí thành phần lớn nhất nhỏ nhất → Kruskal, dừng khi còn ≤ k thành phần; đáp án là cạnh cuối cùng được nối (hoặc binary search trên đáp án)'),
    (3112, 'G4', 'Đến nút trước khi biến mất → Dijkstra, chỉ nhận khoảng cách mới khi nó < disappear[v]'),

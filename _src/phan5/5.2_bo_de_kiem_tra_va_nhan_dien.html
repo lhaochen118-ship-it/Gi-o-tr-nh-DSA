@@ -11,7 +11,7 @@
   <div class="top">
     <div class="series">Lộ trình DSA cấp tốc 7 ngày · Phần 5 – Chiến lược ôn tập và kiểm tra · Tài liệu 5.2</div>
     <h1>Bộ đề kiểm tra và luyện nhận diện dạng</h1>
-    <div class="subtitle">5 đề kiểm tra chuyển giao (13 bài) và 5 lượt nhận diện dạng 60 giây (54 đề), kèm phiếu tự chấm và đáp án ở cuối tài liệu. Mọi bài đều <b>chưa xuất hiện</b> trong 302 bài của lộ trình và 2 bài mock, và không có bài Premium.</div>
+    <div class="subtitle">5 đề kiểm tra chuyển giao (13 bài), để xem bạn có giải được bài lạ không, và 5 lượt nhận diện dạng 60 giây (54 đề). Phiếu tự chấm và đáp án nằm ở cuối tài liệu. Mọi bài đều <b>chưa xuất hiện</b> trong 302 bài của lộ trình và 2 bài mock, và không có bài Premium.</div>
   </div>
   <div class="boxes">
     <div class="box"><h4>Các đề kiểm tra</h4>
@@ -23,7 +23,7 @@
         <li><b>KT5</b> mock sau khóa · 3 bài · 90′</li>
       </ul></div>
     <div class="box"><h4>Cách chọn bài</h4>
-      <p style="margin:0">Lọc tự động từ 3.711 bài: không Premium, có rating, không nằm trong danh sách đã dùng. Sau đó chọn theo nút kiến thức và dải rating của từng mốc: khoảng 1.500–1.800 cho bài cốt lõi, khoảng 2.000–2.100 cho bài “Hard mở đầu”. Mức “Hard mở đầu” tính theo rating (Tài liệu 2.1, Mục 6), nên nhãn LeetCode của bài có thể là Medium. Script kiểm tra nằm ở <code>_src/scripts/render_phan5.py</code>.</p></div>
+      <p style="margin:0">Trước hết, lọc tự động từ 3.711 bài: bỏ bài Premium, chỉ giữ bài có rating, bỏ bài đã dùng. Sau đó chọn tay theo nút kiến thức và dải rating của từng mốc: khoảng 1.500–1.800 cho bài cốt lõi, khoảng 2.000–2.100 cho bài “Hard mở đầu”. “Hard mở đầu” xét theo rating (Tài liệu 2.1, Mục 6), nên trên LeetCode bài đó có thể mang nhãn Medium. Script kiểm tra nằm ở <code>_src/scripts/render_phan5.py</code>.</p></div>
     <div class="box"><h4>Quy tắc làm bài</h4>
       <ul>
         <li>Không ôn trong 30′ trước; tắt AI và gợi ý code</li>
@@ -32,7 +32,7 @@
         <li>Chấm theo thang năm tiêu chí (Tài liệu 5.1, Mục 3)</li>
       </ul></div>
     <div class="box"><h4>Quan trọng</h4>
-      <p style="margin:0"><b>Đừng đọc phần đáp án (Mục 4, 5) trước khi làm.</b> Nếu lỡ thấy đáp án của một đề, dùng đề dự phòng (KT2 cho mock, KT4 cho cuối khóa).</p></div>
+      <p style="margin:0"><b>Đừng đọc phần đáp án (Mục 4, 5) trước khi làm.</b> Nếu lỡ nhìn thấy đáp án của một đề, bạn chuyển sang đề dự phòng (KT2 cho mock, KT4 cho cuối khóa).</p></div>
   </div>
   <div class="foot">Phiên bản 1.0 · 29/11/2026 · Biên soạn: Claude (Anthropic) theo yêu cầu của người học · Đề được sinh từ <code>_src/scripts/phan5_tests.py</code>.</div>
 </section>
@@ -43,7 +43,7 @@
 </section>
 
 <h2 id="s1">1. Đề kiểm tra chuyển giao</h2>
-<p>Tên bài là liên kết tới LeetCode. Làm theo thứ tự; mỗi bài có một mốc thời gian (đề 90′: 25′ · 30′ · 35′; đề 45′ và 60′: chia đều cho hai bài). Hết giờ một bài thì chuyển sang bài kế, quay lại nếu còn thời gian.</p>
+<p>Tên bài có gắn liên kết tới LeetCode. Bạn làm theo thứ tự, mỗi bài có một mốc thời gian (đề 90′: 25′ · 30′ · 35′; đề 45′ và 60′: chia đều cho hai bài). Hết giờ bài nào thì sang bài kế, còn thời gian thì quay lại.</p>
 <!--#include file="gen/tests.html"-->
 
 <h2 id="s2" class="newpage">2. Phiếu tự chấm (dùng cho mỗi bài)</h2>
@@ -51,26 +51,26 @@
 <thead><tr><th style="width:28%">Mục</th><th>Ghi chép</th></tr></thead>
 <tbody>
 <tr><td>Bài, đề, ngày</td><td></td></tr>
-<tr><td>Dạng nhận diện được, thời điểm (phút thứ mấy)</td><td></td></tr>
+<tr><td>Dạng nhận ra, vào phút thứ mấy</td><td></td></tr>
 <tr><td>Tín hiệu đã dùng</td><td></td></tr>
 <tr><td>Bất biến hoặc định nghĩa trạng thái</td><td></td></tr>
 <tr><td>Độ phức tạp đã nêu</td><td></td></tr>
 <tr><td>Độ tự tin trước khi nộp (1–5)</td><td></td></tr>
 <tr><td>Kết quả: số lần nộp, đúng hay sai, thời gian</td><td></td></tr>
 <tr><td>Điểm A · B · C · D · E (0–2 mỗi tiêu chí)</td><td>A __ · B __ · C __ · D __ · E __ · Tổng __/10</td></tr>
-<tr><td>Loại lỗi (E1–E7) và hành động khắc phục (Tài liệu 5.1, Mục 7)</td><td></td></tr>
+<tr><td>Loại lỗi (E1–E7) và cách sửa (Tài liệu 5.1, Mục 7)</td><td></td></tr>
 </tbody></table>
 
 <h2 id="s3" class="newpage">3. Năm lượt nhận diện dạng 60 giây</h2>
-<p>Mỗi đề: mở liên kết, <b>chỉ đọc đề và ràng buộc</b>, tối đa 60 giây, rồi ghi dạng đoán được (mã nút), tín hiệu và độ phức tạp mục tiêu vào ba cột trống. Không viết code. Chấm theo Tài liệu 5.1, Mục 6.1. Mỗi lượt có xen một số bài thuộc các nút đã học ở những ngày trước để luyện đan xen.</p>
+<p>Với mỗi đề, bạn mở liên kết và <b>chỉ đọc đề và ràng buộc</b>, tối đa 60 giây. Sau đó ghi vào ba cột trống: dạng đoán được (mã nút), tín hiệu và độ phức tạp cần đạt. Không viết code. Chấm theo Tài liệu 5.1, Mục 6.1. Mỗi lượt cài xen vài bài thuộc nút của những ngày trước để bạn luyện đan xen, tức phải tự chọn kỹ thuật giữa nhiều dạng trộn lẫn.</p>
 <!--#include file="gen/sprints.html"-->
 
 <h2 id="s4" class="newpage">4. Đáp án đề kiểm tra</h2>
-<p>Đáp án nêu dạng, ý chính và độ phức tạp, không phải code đầy đủ. Nếu lời giải của bạn khác nhưng đúng và đạt độ phức tạp tương đương, vẫn tính là đúng. Hãy so sánh hai cách giải; việc so sánh này cũng là một bài luyện so sánh tình huống. Dấu “→” trong cột Nút nghĩa là đề trông như dạng đầu nhưng cần chuyển sang dạng sau.</p>
+<p>Đáp án chỉ nêu dạng, ý chính và độ phức tạp, không có code đầy đủ. Lời giải của bạn khác đáp án mà vẫn đúng, với độ phức tạp tương đương, thì vẫn tính là đúng. Khi đó, hãy đặt hai cách giải cạnh nhau mà so: đó cũng là một lần luyện so sánh tình huống. Dấu “→” trong cột Nút nghĩa là đề trông giống dạng đứng trước, nhưng phải chuyển sang dạng đứng sau mới giải được.</p>
 <!--#include file="gen/test_keys.html"-->
 
 <h2 id="s5" class="newpage">5. Đáp án các lượt nhận diện dạng</h2>
-<p>Mã nút theo Tài liệu 2.2 và 3.1. Dấu “/” nghĩa là chấp nhận một trong các cách; dấu “+” nghĩa là bài kết hợp nhiều kỹ thuật, ghi được kỹ thuật chính (mã đứng đầu) là được tính đúng.</p>
+<p>Mã nút lấy theo Tài liệu 2.2 và 3.1. Dấu “/” nghĩa là ghi cách nào trong số đó cũng được. Dấu “+” nghĩa là bài dùng nhiều kỹ thuật cùng lúc; bạn chỉ cần ghi đúng kỹ thuật chính (mã đứng đầu) là được tính đúng.</p>
 <!--#include file="gen/sprint_keys.html"-->
 
 </body>
