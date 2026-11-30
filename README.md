@@ -3,7 +3,7 @@
 Nguồn bài tập: [lhaochen118-ship-it/LeetCode](https://github.com/lhaochen118-ship-it/LeetCode) (~3.700 bài).
 
 ## Bản trọn bộ
-`Giao_Trinh_DSA_7_Ngay_Tron_Bo.pdf`: gộp 10 tài liệu (206 trang), có trang bìa, mục lục chung theo số trang của file trọn bộ và bookmark Phần → Tài liệu → Mục. Dựng lại bằng `python3 -I _src/scripts/merge_all.py`.
+`Giao_Trinh_DSA_7_Ngay_Tron_Bo.pdf`: gộp 10 tài liệu và phụ lục thuật ngữ (217 trang), có trang bìa, mục lục chung theo số trang của file trọn bộ và bookmark Phần → Tài liệu → Mục. Dựng lại bằng `python3 -I _src/scripts/merge_all.py`.
 
 ## Cấu trúc
 
@@ -14,6 +14,7 @@ Nguồn bài tập: [lhaochen118-ship-it/LeetCode](https://github.com/lhaochen11
 | 3 | `Phan_3_Danh_Sach_Bai_Trong_Diem/` | Danh sách bài trọng điểm | ✅ |
 | 4 | `Phan_4_Lo_Trinh_Chi_Tiet_7_Ngay/` | Lộ trình chi tiết 7 ngày | ✅ |
 | 5 | `Phan_5_Chien_Luoc_On_Tap_Va_Kiem_Tra/` | Chiến lược ôn tập và kiểm tra | ✅ |
+| PL | `Phu_Luc_Bang_Thuat_Ngu/` | Bảng thuật ngữ chung | ✅ |
 
 ### Phần 1 – Cơ sở khoa học
 - `1.1_Tong_Quan_Nghien_Cuu_Khoa_Hoc_Than_Kinh_Va_Hoc_Than_Toc.pdf`: tổng quan nghiên cứu (cơ chế thần kinh, 17 phương pháp có bằng chứng, yếu tố sinh lý, AI và học tập, các mô hình học cấp tốc, bảng đánh giá, 13 nguyên lý thiết kế, khoảng 130 tài liệu tham khảo).
@@ -35,6 +36,9 @@ Nguồn bài tập: [lhaochen118-ship-it/LeetCode](https://github.com/lhaochen11
 ### Phần 5 – Chiến lược ôn tập và kiểm tra
 - `5.1_He_Thong_On_Tap_Va_Kiem_Tra.pdf`: năm chiều năng lực, sáu loại kiểm tra, thang đánh giá 10 điểm và ngưỡng theo mốc, 33 câu hỏi “nếu… thì…” có đáp án, kiểm tra 21 template, đo nhận diện và tự đánh giá, chẩn đoán và khắc phục, ghi nhớ dài hạn, thứ tự mở rộng sau khóa.
 - `5.2_Bo_De_Kiem_Tra_Va_Luyen_Nhan_Dien.pdf`: 5 đề kiểm tra (13 bài) và 5 lượt nhận diện dạng (54 đề), toàn bộ là bài chưa gặp trong lộ trình; phiếu tự chấm; đáp án.
+
+### Phụ lục – Bảng thuật ngữ chung
+- `PL_Bang_Thuat_Ngu_Chung.pdf`: quy ước dùng tên tiếng Anh và tiếng Việt; 141 thuật ngữ trong 8 nhóm (khoa học học tập, khái niệm chung, cấu trúc dữ liệu, kỹ thuật trên dãy, tìm kiếm và đồ thị, quy hoạch động, LeetCode và phỏng vấn, thuật ngữ riêng của lộ trình), mỗi thuật ngữ có tên Anh, tên Việt, giải nghĩa và mục cần xem.
 
 ## Mã nguồn tài liệu
 PDF được dựng từ HTML trong `_src/` bằng Chromium (Playwright). Xem `_src/README.md`.

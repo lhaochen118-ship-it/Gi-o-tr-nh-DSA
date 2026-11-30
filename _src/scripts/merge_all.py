@@ -8,12 +8,18 @@ from pypdf import PdfReader, PdfWriter
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 OUT = os.path.join(ROOT, 'Giao_Trinh_DSA_7_Ngay_Tron_Bo.pdf')
+def doc_label(f):
+    code = os.path.basename(f).split('_')[0]
+    return 'Phụ lục' if code == 'PL' else f'Tài liệu {code}'
+
+
 PARTS = [
     ('Phan_1_Co_So_Khoa_Hoc_Hoc_Than_Toc', 'Phần 1 · Cơ sở khoa học của việc học thần tốc'),
     ('Phan_2_Ban_Do_Kien_Thuc_DSA', 'Phần 2 · Bản đồ kiến thức DSA'),
     ('Phan_3_Danh_Sach_Bai_Trong_Diem', 'Phần 3 · Danh sách bài trọng điểm'),
     ('Phan_4_Lo_Trinh_Chi_Tiet_7_Ngay', 'Phần 4 · Lộ trình chi tiết 7 ngày'),
     ('Phan_5_Chien_Luoc_On_Tap_Va_Kiem_Tra', 'Phần 5 · Chiến lược ôn tập và kiểm tra'),
+    ('Phu_Luc_Bang_Thuat_Ngu', 'Phụ lục'),
 ]
 e = lambda s: html.escape(s, quote=False)
 
@@ -53,8 +59,8 @@ def front_html(offsets):
             rows += f'<li class="l2 part"><span class="t">{e(ptitle)}</span></li>'
             last_part = ptitle
         start = offsets[i] if offsets else 0
-        code = os.path.basename(f).split('_')[0]
-        rows += (f'<li class="l2"><span class="t">Tài liệu {e(code)} · {e(title)}</span><span class="dots"></span>'
+        code = doc_label(f)
+        rows += (f'<li class="l2"><span class="t">{e(code)} · {e(title)}</span><span class="dots"></span>'
                  f'<span class="pg">{start}</span></li>')
         # mục cấp 1 (h2) của tài liệu, bỏ trang bìa và mục lục
         for lvl, t, p in ol:
@@ -67,7 +73,7 @@ def front_html(offsets):
 <style>.toc li.part {{ margin-top: 10pt; color: var(--accent); font-size: 10.6pt; }} .toc li.l3 {{ font-size: 8.6pt; }}</style></head><body>
 <section class="cover">
   <div class="top">
-    <div class="series">Lộ trình DSA cấp tốc 7 ngày · Trọn bộ 5 phần, 10 tài liệu</div>
+    <div class="series">Lộ trình DSA cấp tốc 7 ngày · Trọn bộ 5 phần, 10 tài liệu và phụ lục</div>
     <h1>Giáo trình DSA cấp tốc 7 ngày dựa trên khoa học thần kinh</h1>
     <div class="subtitle">Từ cơ sở khoa học của việc học, bản đồ kiến thức rút ra từ 3.711 bài LeetCode, danh sách bài trọng điểm, lịch học chi tiết từng ngày, đến hệ thống ôn tập và kiểm tra.</div>
   </div>
@@ -77,7 +83,8 @@ def front_html(offsets):
       <li>Phần 2: phân tích dữ liệu và bản đồ kiến thức</li>
       <li>Phần 3: 140 bài trọng điểm và 162 bài luyện thêm</li>
       <li>Phần 4: lộ trình 7 ngày, lịch từng block</li>
-      <li>Phần 5: kiểm tra, đáp án, ôn tập dài hạn</li></ul></div>
+      <li>Phần 5: kiểm tra, đáp án, ôn tập dài hạn</li>
+      <li>Phụ lục: bảng thuật ngữ Anh – Việt</li></ul></div>
     <div class="box"><h4>Cách đọc file trọn bộ</h4>
       <p style="margin:0">Mỗi tài liệu giữ nguyên trang bìa, mục lục và số trang riêng ở chân trang. Mục lục chung ở trang sau ghi <b>số trang trong file trọn bộ</b> ({total} trang tài liệu, chưa kể phần đầu). Dùng bookmark của trình đọc PDF để nhảy nhanh tới từng phần, tài liệu và mục.</p></div>
   </div>
@@ -122,8 +129,8 @@ with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
             w.add_page(p)
         if ptitle not in part_nodes:
             part_nodes[ptitle] = w.add_outline_item(ptitle, page_base)
-        code = os.path.basename(f).split('_')[0]
-        dnode = w.add_outline_item(f'Tài liệu {code} · {title}', page_base, parent=part_nodes[ptitle])
+        code = doc_label(f)
+        dnode = w.add_outline_item(f'{code} · {title}', page_base, parent=part_nodes[ptitle])
         stack = {-1: dnode}
         for lvl, t, p in ol:
             parent = stack.get(lvl - 1, dnode)
