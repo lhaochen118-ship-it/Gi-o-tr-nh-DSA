@@ -11,7 +11,7 @@
   <div class="top">
     <div class="series">Lộ trình DSA cấp tốc 7 ngày · Phần 5 – Chiến lược ôn tập và kiểm tra · Tài liệu 5.2</div>
     <h1>Bộ đề kiểm tra và luyện nhận diện dạng</h1>
-    <div class="subtitle">5 đề kiểm tra chuyển giao (13 bài) để xem bạn có giải được bài lạ không, cùng 5 lượt nhận diện dạng 60 giây (54 đề). Phiếu tự chấm và đáp án nằm ở cuối tài liệu. Mọi bài đều <b>chưa xuất hiện</b> trong 302 bài của lộ trình hay 2 bài mock, và không bài nào là Premium.</div>
+    <div class="subtitle">5 đề kiểm tra chuyển giao (13 bài) để xem bạn có giải được bài lạ không, cùng 5 lượt nhận diện dạng 60 giây (54 đề). Phiếu tự chấm và đáp án nằm ở cuối tài liệu. Mọi bài đều <b>chưa xuất hiện</b> trong 302 bài của lộ trình hay 2 bài mock, và không có bài Premium.</div>
   </div>
   <div class="boxes">
     <div class="box"><h4>Các đề kiểm tra</h4>
@@ -23,7 +23,7 @@
         <li><b>KT5</b> mock sau khóa · 3 bài · 90′</li>
       </ul></div>
     <div class="box"><h4>Cách chọn bài</h4>
-      <p style="margin:0">Trước hết, lọc tự động từ 3.711 bài: bỏ bài Premium, chỉ giữ bài có rating, bỏ bài đã dùng. Sau đó chọn tay theo nút kiến thức và dải rating của từng mốc: khoảng 1.500–1.800 cho bài cốt lõi, khoảng 2.000–2.100 cho bài “Hard mở đầu”. Hard mở đầu được xác định theo rating (Tài liệu 2.1, Mục 6), nên trên LeetCode bài đó có thể mang nhãn Medium. Script kiểm tra nằm ở <code>_src/scripts/render_phan5.py</code>.</p></div>
+      <p style="margin:0">Trước hết, lọc tự động từ 3.711 bài: bỏ bài Premium, chỉ giữ bài có rating, bỏ bài đã dùng. Sau đó chọn tay theo nút kiến thức và dải rating của từng mốc: khoảng 1.500–1.800 cho bài cốt lõi, khoảng 2.000–2.100 cho bài “Hard mở đầu”. Hard mở đầu tính theo rating (Tài liệu 2.1, Mục 6), nên trên LeetCode bài đó có thể mang nhãn Medium. Script kiểm tra nằm ở <code>_src/scripts/render_phan5.py</code>.</p></div>
     <div class="box"><h4>Quy tắc làm bài</h4>
       <ul>
         <li>Không ôn trong 30′ trước; tắt AI và gợi ý code</li>
@@ -43,7 +43,7 @@
 </section>
 
 <h2 id="s1">1. Đề kiểm tra chuyển giao</h2>
-<p>Bấm vào tên bài để mở trên LeetCode. Làm theo thứ tự; mỗi bài có một mốc thời gian riêng (đề 90′: 25′ · 30′ · 35′; đề 45′ và 60′: chia đều cho hai bài). Hết thời gian của bài nào thì chuyển sang bài kế; nếu cuối giờ còn dư thì quay lại.</p>
+<p>Bấm vào tên bài để mở trên LeetCode. Làm theo thứ tự; mỗi bài có một mốc thời gian riêng (đề 90′: 25′ · 30′ · 35′; đề 45′ và 60′: chia đều cho hai bài). Hết giờ của bài nào thì chuyển sang bài kế, còn dư thời gian thì quay lại.</p>
 <!--#include file="gen/tests.html"-->
 
 <h2 id="s2" class="newpage">2. Phiếu tự chấm (dùng cho mỗi bài)</h2>
@@ -62,11 +62,11 @@
 </tbody></table>
 
 <h2 id="s3" class="newpage">3. Năm lượt nhận diện dạng 60 giây</h2>
-<p>Với mỗi đề, bạn mở liên kết và <b>chỉ đọc đề và ràng buộc</b>, tối đa 60 giây. Sau đó ghi vào ba cột trống: dạng đoán được (mã nút), tín hiệu và độ phức tạp cần đạt. Không viết code. Chấm theo Tài liệu 5.1, Mục 6.1. Mỗi lượt có xen vài bài thuộc nút của những ngày trước. Đây là cách luyện đan xen: bạn phải tự chọn kỹ thuật khi nhiều dạng bài trộn lẫn.</p>
+<p>Với mỗi đề, bạn mở liên kết và <b>chỉ đọc đề và ràng buộc</b>, tối đa 60 giây. Sau đó ghi vào ba cột trống: dạng đoán được (mã nút), tín hiệu và độ phức tạp cần đạt. Không viết code. Chấm theo Tài liệu 5.1, Mục 6.1. Mỗi lượt có xen vài bài thuộc nút của những ngày trước để luyện đan xen: bạn phải tự chọn kỹ thuật khi các dạng trộn lẫn.</p>
 <!--#include file="gen/sprints.html"-->
 
 <h2 id="s4" class="newpage">4. Đáp án đề kiểm tra</h2>
-<p>Đáp án chỉ nêu dạng, ý chính và độ phức tạp, không có code đầy đủ. Nếu lời giải của bạn khác đáp án nhưng vẫn đúng và có độ phức tạp tương đương thì vẫn tính là đúng. Khi đó, hãy đặt hai cách giải cạnh nhau để so sánh; việc này cũng là một lần luyện so sánh tình huống. Dấu “→” trong cột Nút nghĩa là đề trông giống dạng đứng trước, nhưng phải chuyển sang dạng đứng sau mới giải được.</p>
+<p>Đáp án chỉ nêu dạng, ý chính và độ phức tạp, không có code đầy đủ. Lời giải khác đáp án mà vẫn đúng, với độ phức tạp tương đương, cũng được tính là đúng. Khi đó, hãy đặt hai cách giải cạnh nhau để so sánh; đó cũng là một lần luyện so sánh tình huống. Dấu “→” trong cột Nút nghĩa là đề trông giống dạng đứng trước, nhưng phải chuyển sang dạng đứng sau mới giải được.</p>
 <!--#include file="gen/test_keys.html"-->
 
 <h2 id="s5" class="newpage">5. Đáp án các lượt nhận diện dạng</h2>

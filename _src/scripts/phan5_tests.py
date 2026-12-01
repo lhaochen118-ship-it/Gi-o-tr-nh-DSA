@@ -5,11 +5,11 @@ SPRINT: (lượt, ngày, phạm vi, [(id, nút, tín hiệu → cách làm)])
 """
 
 TESTS = [
- ('KT1', 'Kiểm tra nhanh cuối ngày 2', 'Tối ngày 2 lúc 20:00 (thay phần tổng kết và dạy lại), hoặc sáng sớm ngày 3 trước buổi khởi động. Không bắt buộc', 45, [
+ ('KT1', 'Kiểm tra nhanh cuối ngày 2', 'Tối ngày 2 lúc 20:00 (thay phần tổng kết và dạy lại) hoặc sáng sớm ngày 3 trước buổi khởi động; không bắt buộc', 45, [
    (1248, 'Bài 1', 'A2 / A3', 'Số đoạn có đúng k số lẻ = at_most(k) − at_most(k − 1), mỗi hàm là một cửa sổ co giãn. Cách khác: prefix đếm số lẻ, kết hợp hash đếm (như 560).', 'O(n)'),
    (1870, 'Bài 2', 'A4b', 'Binary search trên tốc độ s trong [1, 10⁷]: tìm s nhỏ nhất để tổng thời gian ≤ hour. Mỗi chặng trừ chặng cuối tốn ceil(dᵢ / s), chặng cuối tốn d_cuối / s. Nếu cả s = 10⁷ cũng không kịp thì trả −1.', 'O(n log V)'),
  ]),
- ('KT2', 'Mock giữa khóa · đề dự phòng', 'Ngày 4, 19:00. Dùng đề này nếu bạn đã gặp 1004 hoặc 236', 60, [
+ ('KT2', 'Mock giữa khóa · đề dự phòng', 'Ngày 4, 19:00. Dùng nếu bạn đã gặp 1004 hoặc 236', 60, [
    (2958, 'Bài 1', 'A2', 'Cửa sổ co giãn kèm bảng đếm. Phần tử vừa thêm mà xuất hiện quá k lần thì co bên trái cho tới khi hết vi phạm, rồi cập nhật độ dài lớn nhất.', 'O(n)'),
    (1110, 'Bài 2', 'S3', 'DFS hậu tự (xử lý hai con trước rồi mới tới nút), kèm set các giá trị cần xóa. Gặp nút bị xóa thì đưa các con khác rỗng vào danh sách gốc và trả None lên cha. Gốc ban đầu, nếu không bị xóa, cũng là gốc của một cây.', 'O(n)'),
  ]),
@@ -43,13 +43,13 @@ SPRINTS = [
    (3453, 'A4b', 'Đường ngang chia đôi diện tích → binary search trên số thực'),
    (1019, 'A5m', 'Nút lớn hơn kế tiếp → monotonic stack (chuyển danh sách thành mảng)'),
    (2104, 'A5m', 'Tổng (max − min) của mọi đoạn → tính đóng góp của từng phần tử bằng monotonic stack; n ≤ 1.000 nên O(n²) cũng đạt'),
-   (1893, 'A3', 'Mọi số trong [left, right] đều được phủ → mảng hiệu (miền giá trị nhỏ nên duyệt trực tiếp cũng được)'),
+   (1893, 'A3', 'Mọi số trong [left, right] đều được phủ → mảng hiệu (miền nhỏ nên duyệt trực tiếp cũng được)'),
  ]),
  (2, 'Ngày 3 (block 4)', 'Thêm đệ quy, linked list, cây, BST', [
    (2415, 'S3', 'Đảo giá trị các tầng lẻ → BFS theo tầng (hoặc DFS theo cặp đối xứng)'),
    (1008, 'S4', 'Dựng BST từ preorder → truyền khoảng (low, high), hoặc stack đơn điệu'),
    (1361, 'S3 / G1', 'Kiểm tra cây hợp lệ → bậc vào ≤ 1, đúng một gốc, liên thông'),
-   (1376, 'S3', 'Thời gian thông báo cho toàn công ty → DFS trên cây quản lý, lấy tổng thời gian lớn nhất trên các đường đi từ gốc'),
+   (1376, 'S3', 'Thời gian thông báo cho toàn công ty → DFS trên cây quản lý, lấy tổng thời gian lớn nhất trên đường đi từ gốc'),
    (1443, 'S3', 'Thời gian nhặt táo → DFS từ dưới lên, cạnh tính 2 lần nếu cây con có táo'),
    (3255, 'A2', 'Sức mạnh của mọi đoạn cỡ k → cửa sổ cố định, theo dõi độ dài đoạn liên tiếp tăng đúng 1 đơn vị (a[i] = a[i − 1] + 1)'),
    (1664, 'A3', 'Xóa một phần tử để tổng vị trí chẵn = tổng vị trí lẻ → prefix theo chẵn lẻ; xóa xong thì các phần tử phía sau đổi từ vị trí chẵn sang lẻ và ngược lại'),
