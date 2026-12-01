@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bảng thuật ngữ chung</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  table.gl { table-layout: fixed; width: 100%; }
+  table.gl th:nth-child(1) { width: 25%; } table.gl th:nth-child(2) { width: 23%; } table.gl th:nth-child(4) { width: 9%; }
+  table.gl td:first-child { font-weight: 650; color: var(--navy); }
+  table.gl td:last-child { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="top">
+    <div class="series">Lộ trình DSA cấp tốc 7 ngày · Phụ lục</div>
+    <h1>Bảng thuật ngữ chung</h1>
+    <div class="subtitle">Khoảng 140 thuật ngữ dùng trong 10 tài liệu, chia thành 8 nhóm. Mỗi thuật ngữ có tên tiếng Anh, tên tiếng Việt, lời giải nghĩa dễ hiểu và chỗ giải thích kỹ nhất. Phụ lục cũng cho biết khi nào giáo trình dùng tên Anh, khi nào dùng tên Việt.</div>
+  </div>
+  <div class="boxes">
+    <div class="box"><h4>Vì sao cần bảng này</h4>
+      <p style="margin:0">LeetCode, tài liệu luyện phỏng vấn và cộng đồng lập trình đều gọi tên kỹ thuật bằng tiếng Anh, trong khi phần giải thích của giáo trình viết bằng tiếng Việt. Bảng này đặt hai cách gọi cạnh nhau để bạn không bị lẫn khi chuyển qua lại.</p></div>
+    <div class="box"><h4>Cách tra</h4>
+      <ul>
+        <li>Mục 0: khi nào gọi tên Anh, khi nào gọi tên Việt</li>
+        <li>Mục 1–8: thuật ngữ theo nhóm</li>
+        <li>Cột “Xem”: tài liệu và mục giải thích kỹ nhất, ví dụ “2.2 · A2” là thẻ nút A2 trong Tài liệu 2.2</li>
+      </ul></div>
+  </div>
+  <div class="foot">Phiên bản 1.0 · 30/11/2026 · Biên soạn: Claude (Anthropic) theo yêu cầu của người học.</div>
+</section>
+
+<section class="toc">
+  <h2>Mục lục</h2>
+  <ol id="toc-list"></ol>
+</section>
+
+<h2 id="s0">0. Khi nào dùng tên Anh, khi nào dùng tên Việt</h2>
+<div class="box key"><span class="bt">Bốn quy ước</span>
+<ol>
+<li><b>Tên kỹ thuật và cấu trúc dữ liệu giữ nguyên tiếng Anh</b> (two pointers, sliding window, binary search, heap, union-find, …). Lý do là LeetCode đặt nhãn chủ đề bằng các tên này và người phỏng vấn cũng dùng chúng. Lần đầu xuất hiện, tên được kèm nghĩa tiếng Việt. Ở một số đoạn, bạn sẽ gặp tên tiếng Việt (ví dụ “tìm kiếm nhị phân”, “hai con trỏ”) dùng <b>thay cho tên tiếng Anh, nghĩa như nhau</b>: hai con trỏ chính là two pointers.</li>
+<li><b>Khái niệm chung về thuật toán dùng tiếng Việt</b>: độ phức tạp, bất biến, đệ quy, quy hoạch động, đồ thị, cây. Chỗ nào bạn có thể cần tra thêm thì tên tiếng Anh được ghi trong ngoặc, ví dụ bất biến (invariant).</li>
+<li><b>Thuật ngữ khoa học học tập dùng tiếng Việt</b>, kèm tên tiếng Anh ở lần đầu, ví dụ đan xen (interleaving), để bạn tra được bài báo gốc trong Tài liệu 1.1, Mục 10.</li>
+<li><b>Thuật ngữ riêng của lộ trình</b> (P, I, D, C, T, nút, tầng, D+1, UMPIRE+, …) là những cái tên lộ trình tự đặt ra. Chúng được giải thích ở Mục 8 và chỉ mang nghĩa đó trong giáo trình này.</li>
+</ol></div>
+
+<h2 id="s1" class="newpage">1. Khoa học học tập</h2>
+<table class="compact gl">
+<thead><tr><th>Tiếng Anh</th><th>Tiếng Việt</th><th>Giải nghĩa ngắn</th><th>Xem</th></tr></thead>
+<tbody>
+<tr><td>Encoding / Consolidation / Retrieval</td><td>Mã hóa / Củng cố / Truy xuất</td><td>Ba bước của trí nhớ: đưa thông tin vào, để nó lắng lại cho chắc (nhất là lúc nghỉ và ngủ), rồi lấy nó ra khi cần dùng</td><td>1.1 · 2.1</td></tr>
+<tr><td>Working memory</td><td>Trí nhớ làm việc</td><td>Nơi giữ thông tin đang xử lý, chỉ chứa được khoảng 4 khối cùng lúc</td><td>1.1 · 2.2</td></tr>
+<tr><td>Chunk / Chunking</td><td>Khối / Đóng khối</td><td>Gộp nhiều chi tiết thành một đơn vị để nhớ, ví dụ nhớ cả template binary search như một khối</td><td>1.1 · 2.8</td></tr>
+<tr><td>Schema</td><td>Lược đồ</td><td>Khung kiến thức đã có trong đầu; kiến thức mới gắn được vào khung thì học nhanh hơn</td><td>1.1 · 2.7</td></tr>
+<tr><td>Retrieval practice / Testing effect</td><td>Luyện truy xuất / Hiệu ứng kiểm tra</td><td>Gấp tài liệu rồi tự nhớ lại, tự làm lại; giúp nhớ lâu hơn đọc lại</td><td>1.1 · 3.1</td></tr>
+<tr><td>Spacing / Distributed practice</td><td>Giãn cách / Luyện tập phân tán</td><td>Chia việc ôn ra nhiều buổi cách nhau, thay vì dồn vào một buổi</td><td>1.1 · 3.2</td></tr>
+<tr><td>Successive relearning</td><td>Học lại liên tiếp</td><td>Tự nhớ lại đến khi đúng, lặp lại ở nhiều buổi cách nhau</td><td>1.1 · 3.3</td></tr>
+<tr><td>Interleaving</td><td>Đan xen</td><td>Trộn nhiều dạng bài trong một buổi, để bạn phải tự chọn kỹ thuật</td><td>1.1 · 3.4</td></tr>
+<tr><td>Blocked practice</td><td>Học khối</td><td>Làm liền nhiều bài cùng dạng, ví dụ cả buổi chỉ làm sliding window</td><td>1.1 · 3.4</td></tr>
+<tr><td>Worked example</td><td>Ví dụ mẫu (có lời giải)</td><td>Lời giải mẫu viết đủ từng bước, đọc kỹ trước khi tự giải</td><td>1.1 · 3.5</td></tr>
+<tr><td>Fading</td><td>Giảm dần hỗ trợ</td><td>Khi đã quen, bớt dần phần làm sẵn: từ lời giải đủ, xuống chỉ còn khung, rồi tự làm</td><td>1.1 · 3.5</td></tr>
+<tr><td>Expertise reversal effect</td><td>Hiệu ứng đảo ngược chuyên môn</td><td>Hướng dẫn tỉ mỉ giúp người mới, nhưng thừa, thậm chí có hại, với người đã vững nền</td><td>1.1 · 3.5</td></tr>
+<tr><td>Subgoal labels</td><td>Nhãn mục tiêu con</td><td>Đặt tên cho từng cụm bước trong lời giải, ví dụ “co cửa sổ”, “cập nhật đáp án”</td><td>1.1 · 3.5</td></tr>
+<tr><td>Self-explanation</td><td>Tự giải thích</td><td>Tự nói thành lời vì sao từng bước đúng và cần thiết</td><td>1.1 · 3.6</td></tr>
+<tr><td>Elaborative interrogation</td><td>Chất vấn mở rộng</td><td>Tự hỏi “tại sao lại thế?” rồi tự trả lời</td><td>1.1 · 3.6</td></tr>
+<tr><td>Generation effect</td><td>Hiệu ứng tạo sinh</td><td>Tự nghĩ ra câu trả lời thì nhớ tốt hơn chỉ đọc qua</td><td>1.1 · 3.7</td></tr>
+<tr><td>Pretesting</td><td>Kiểm tra trước</td><td>Thử trả lời trước khi học, sai cũng không sao</td><td>1.1 · 3.7</td></tr>
+<tr><td>Productive failure (PS-I)</td><td>Thất bại có ích (giải trước, dạy sau)</td><td>Tự loay hoay giải bài trước, sau đó mới học khái niệm</td><td>1.1 · 3.7</td></tr>
+<tr><td>Analogical encoding / Contrasting cases</td><td>Mã hóa loại suy / So sánh tình huống</td><td>Đặt hai bài cùng bản chất cạnh nhau để thấy khung chung của chúng</td><td>1.1 · 3.8</td></tr>
+<tr><td>Near miss</td><td>Ví dụ gần trúng</td><td>Ví dụ trông giống nhưng khác bản chất, cho thấy giới hạn của khái niệm, như sliding window gặp mảng có số âm</td><td>1.1 · 3.8</td></tr>
+<tr><td>Dual coding</td><td>Mã hóa kép</td><td>Vừa dùng lời vừa dùng hình, ví dụ vẽ mảng và hai con trỏ sau mỗi bước</td><td>1.1 · 3.9</td></tr>
+<tr><td>Cognitive load (intrinsic / extraneous / germane)</td><td>Tải nhận thức (nội tại / ngoại lai / hữu ích)</td><td>Lượng việc trí nhớ làm việc phải xử lý, gồm phần do bài vốn khó, phần do trình bày rối và phần dùng để hiểu</td><td>1.1 · 3.10</td></tr>
+<tr><td>Deliberate practice</td><td>Luyện tập có chủ đích</td><td>Luyện đúng vào điểm yếu bằng bài hơi quá sức và có phản hồi ngay</td><td>1.1 · 3.11</td></tr>
+<tr><td>Mastery learning</td><td>Học đến thành thạo</td><td>Chỉ học sang phần mới khi đã đạt chuẩn ở phần cũ</td><td>1.1 · 3.11</td></tr>
+<tr><td>Metacognition</td><td>Siêu nhận thức</td><td>Tự theo dõi cách mình đang nghĩ, ví dụ nhận ra mình kẹt quá lâu ở một hướng thì đổi hướng</td><td>1.1 · 3.12</td></tr>
+<tr><td>Illusion of competence / Fluency</td><td>Ảo tưởng năng lực / Cảm giác trôi chảy</td><td>Đọc lời giải thấy dễ nên tưởng đã biết, nhưng tự làm thì không ra</td><td>1.1 · 3.12</td></tr>
+<tr><td>Judgment of learning (delayed JOL)</td><td>Tự đánh giá mức đã học (đánh giá trễ)</td><td>Tự chấm mình đã nắm bài chưa; chấm hôm sau sát hơn chấm ngay sau khi học</td><td>1.1 · 3.12</td></tr>
+<tr><td>Calibration</td><td>Hiệu chỉnh tự đánh giá</td><td>Độ khớp giữa mức tự tin và kết quả thật: thấy chắc thì thường đúng, phân vân thì hay sai</td><td>5.1 · 6.2</td></tr>
+<tr><td>Hypercorrection effect</td><td>Hiệu ứng siêu sửa sai</td><td>Lỗi mắc khi đang rất tự tin, sau khi được sửa, lại là lỗi nhớ lâu nhất</td><td>1.1 · 2.6</td></tr>
+<tr><td>Transfer (near / far)</td><td>Chuyển giao (gần / xa)</td><td>Dùng điều đã học vào bài chưa gặp: na ná bài cũ (gần) hoặc khác hẳn bề ngoài (xa)</td><td>1.1 · 3.17</td></tr>
+<tr><td>Incubation</td><td>Ủ (ấp ủ)</td><td>Tạm gác bài khó; sau khi nghỉ hoặc ngủ thường dễ tìm ra lời giải hơn</td><td>1.1 · 4.2</td></tr>
+<tr><td>Implementation intention</td><td>Ý định thực hiện</td><td>Kế hoạch dạng “Nếu X thì tôi sẽ làm Y”, ví dụ “ăn tối xong thì ôn Anki”</td><td>1.1 · 4.6</td></tr>
+<tr><td>Spaced repetition system (SRS), FSRS</td><td>Hệ thống lặp lại ngắt quãng</td><td>Phần mềm thẻ nhớ tự xếp lịch ôn: thẻ nhớ chắc thì lâu mới hỏi lại, thẻ hay quên thì hỏi sớm (Anki dùng thuật toán FSRS)</td><td>1.1 · 6.11</td></tr>
+<tr><td>Effect size (d, g)</td><td>Độ lớn hiệu ứng</td><td>Mức chênh giữa hai nhóm, quy về cùng một thang: 0,2 nhỏ, 0,5 vừa, 0,8 lớn</td><td>1.1 · 1.4</td></tr>
+<tr><td>Meta-analysis</td><td>Phân tích tổng hợp</td><td>Gộp kết quả của nhiều nghiên cứu để ra một con số chung về hiệu quả</td><td>1.1 · 1.2</td></tr>
+</tbody></table>
+
+<h2 id="s2" class="newpage">2. Khái niệm chung về thuật toán</h2>
+<table class="compact gl">
+<thead><tr><th>Tiếng Anh</th><th>Tiếng Việt</th><th>Giải nghĩa ngắn</th><th>Xem</th></tr></thead>
+<tbody>
+<tr><td>Time / Space complexity, Big-O</td><td>Độ phức tạp thời gian / bộ nhớ</td><td>Số phép tính và bộ nhớ tăng cỡ nào khi n lớn lên; ví dụ O(n): n gấp đôi thì thời gian gấp đôi</td><td>2.2 · F1</td></tr>
+<tr><td>Amortized</td><td>Khấu hao</td><td>Chi phí trung bình trên cả dãy thao tác; ví dụ list.append thỉnh thoảng phải chép sang vùng nhớ lớn hơn, nhưng chia đều vẫn O(1)</td><td>2.2 · F3</td></tr>
+<tr><td>Constraints</td><td>Ràng buộc</td><td>Giới hạn kích thước đầu vào trong đề; từ đó suy ra độ phức tạp cần đạt</td><td>1.2 · 5.1</td></tr>
+<tr><td>Brute force</td><td>Vét cạn</td><td>Thử hết mọi khả năng; chậm, nhưng là điểm xuất phát để thấy chỗ lãng phí cần cải thiện</td><td>1.2 · 4</td></tr>
+<tr><td>Invariant</td><td>Bất biến</td><td>Điều luôn đúng sau mỗi bước, ví dụ “mọi phần tử bên trái lo đều nhỏ hơn x”; dựa vào nó để chứng minh thuật toán đúng</td><td>2.2 · 2</td></tr>
+<tr><td>Template</td><td>Khung code mẫu</td><td>Khung code viết sẵn, dùng lại cho cả một dạng bài</td><td>5.1 · 5</td></tr>
+<tr><td>Pattern</td><td>Dạng bài</td><td>Nhóm bài bề ngoài khác nhau nhưng bên trong cùng khung, nên cùng cách giải</td><td>2.2</td></tr>
+<tr><td>Edge case</td><td>Trường hợp biên</td><td>Đầu vào đặc biệt dễ làm code sai: rỗng, một phần tử, giá trị cực lớn hay cực nhỏ, …</td><td>1.2 · 5.2</td></tr>
+<tr><td>Off-by-one</td><td>Lệch một đơn vị</td><td>Lệch một ô ở chỉ số hoặc biên, ví dụ viết &lt; thay vì ≤ nên sót phần tử cuối</td><td>1.2 · 12.2</td></tr>
+<tr><td>Recursion, base case, call stack</td><td>Đệ quy, trường hợp cơ sở, ngăn xếp lời gọi</td><td>Hàm tự gọi chính nó với bài nhỏ hơn, tới trường hợp cơ sở thì dừng; ngăn xếp lời gọi ghi lại mỗi lời gọi đang dừng ở đâu</td><td>2.2 · F6</td></tr>
+<tr><td>Monotonic / Monotonicity</td><td>Đơn điệu / Tính đơn điệu</td><td>Chỉ đi một chiều: luôn tăng hoặc luôn giảm</td><td>2.2 · 2</td></tr>
+<tr><td>Predicate</td><td>Vị từ</td><td>Câu hỏi chỉ có hai đáp án đúng/sai, ví dụ “ăn với tốc độ X thì có kịp giờ không?”</td><td>2.2 · A4</td></tr>
+<tr><td>In-place</td><td>Tại chỗ</td><td>Sửa ngay trên dữ liệu đầu vào, không tạo mảng mới; bộ nhớ phụ O(1)</td><td>2.2 · F2</td></tr>
+<tr><td>Simulation</td><td>Mô phỏng</td><td>Làm lại đúng từng bước đề mô tả</td><td>2.2 · F2</td></tr>
+<tr><td>Enumeration</td><td>Liệt kê / duyệt</td><td>Xét lần lượt mọi trường hợp khi số trường hợp ít</td><td>2.2 · F2</td></tr>
+<tr><td>Modulo 10<sup>9</sup>+7</td><td>Lấy dư</td><td>Lấy phần dư để kết quả rất lớn vẫn vừa giới hạn số nguyên</td><td>2.2 · F5</td></tr>
+<tr><td>Divide and conquer</td><td>Chia để trị</td><td>Chia thành các bài con độc lập, giải từng bài rồi ghép, ví dụ merge sort</td><td>2.2 · K</td></tr>
+</tbody></table>
+
+<h2 id="s3" class="newpage">3. Cấu trúc dữ liệu</h2>
+<table class="compact gl">
+<thead><tr><th>Tiếng Anh</th><th>Tiếng Việt</th><th>Giải nghĩa ngắn</th><th>Xem</th></tr></thead>
+<tbody>
+<tr><td>Array, String, Matrix</td><td>Mảng, chuỗi, ma trận</td><td>Phần tử nằm liền nhau, lấy theo chỉ số như a[i]</td><td>2.2 · F2</td></tr>
+<tr><td>Hash map / Hash set (dict, set)</td><td>Bảng băm</td><td>Như cuốn danh bạ: biết tên là tra ra số ngay, không lật từng trang; tra, thêm, xóa trung bình O(1)</td><td>2.2 · F3</td></tr>
+<tr><td>Linked list (singly / doubly)</td><td>Danh sách liên kết (đơn / đôi)</td><td>Các nút nối nhau, mỗi nút giữ con trỏ tới nút kế (danh sách đôi giữ cả nút trước)</td><td>2.2 · S1</td></tr>
+<tr><td>Dummy node</td><td>Nút giả</td><td>Nút đặt thêm trước đầu danh sách để nút đầu được xử lý như mọi nút khác</td><td>2.2 · S1</td></tr>
+<tr><td>Stack</td><td>Ngăn xếp</td><td>Như chồng đĩa: đĩa đặt vào sau cùng được lấy ra trước (LIFO)</td><td>2.2 · A5</td></tr>
+<tr><td>Queue / Deque</td><td>Hàng đợi / Hàng đợi hai đầu</td><td>Phần tử vào trước được lấy ra trước (FIFO); deque thêm, bớt được ở cả hai đầu</td><td>2.2 · G2, M</td></tr>
+<tr><td>Monotonic stack / queue</td><td>Stack / hàng đợi đơn điệu</td><td>Giữ phần tử theo thứ tự tăng hoặc giảm, như hàng người xếp theo chiều cao: ai thấp hơn người mới đến thì rời hàng, và người đó biết ngay người cao hơn đầu tiên phía sau mình</td><td>2.2 · A5, M</td></tr>
+<tr><td>Heap / Priority queue</td><td>Đống / Hàng đợi ưu tiên</td><td>Luôn giữ phần tử nhỏ nhất (hoặc lớn nhất) ở đỉnh; lấy nó ra mất O(log n)</td><td>2.2 · S2</td></tr>
+<tr><td>Binary tree</td><td>Cây nhị phân</td><td>Mỗi nút có tối đa hai con: trái và phải</td><td>2.2 · S3</td></tr>
+<tr><td>Binary search tree (BST)</td><td>Cây tìm kiếm nhị phân</td><td>Mọi giá trị cây con trái &lt; nút &lt; mọi giá trị cây con phải, nên khi tìm chỉ cần rẽ trái hoặc phải</td><td>2.2 · S4</td></tr>
+<tr><td>Trie (prefix tree)</td><td>Cây tiền tố</td><td>Cây mà mỗi cạnh là một ký tự; các từ chung phần đầu dùng chung đường đi, ví dụ “car” và “cat” chung nhánh c-a</td><td>2.2 · S5</td></tr>
+<tr><td>Union-Find / Disjoint Set Union (DSU)</td><td>Hợp – tìm / Tập rời nhau</td><td>Quản lý các nhóm: gộp hai nhóm, hỏi hai phần tử có chung nhóm không; mỗi thao tác gần O(1)</td><td>2.2 · S6</td></tr>
+<tr><td>Graph (directed / undirected / weighted)</td><td>Đồ thị (có hướng / vô hướng / có trọng số)</td><td>Các đỉnh nối nhau bằng cạnh, như thành phố và đường đi; cạnh có thể có chiều, có độ dài (trọng số)</td><td>2.2 · G1</td></tr>
+<tr><td>Adjacency list</td><td>Danh sách kề</td><td>Mỗi đỉnh giữ danh sách các đỉnh hàng xóm</td><td>2.2 · G1</td></tr>
+<tr><td>DAG</td><td>Đồ thị có hướng không chu trình</td><td>Đồ thị có hướng, đi theo mũi tên không bao giờ quay về chỗ cũ, nên luôn sắp được theo thứ tự tô-pô</td><td>2.2 · G3</td></tr>
+<tr><td>Segment tree, Fenwick tree (BIT)</td><td>Cây phân đoạn, cây Fenwick</td><td>Hỏi nhanh về một đoạn (như tổng đoạn) khi mảng vẫn bị cập nhật; ngoài phạm vi 7 ngày</td><td>2.2 · 8</td></tr>
+<tr><td>Ordered set (SortedList)</td><td>Tập có thứ tự</td><td>Tập luôn được sắp thứ tự khi thêm, xóa, nên tìm nhanh phần tử liền trước, liền sau một giá trị; ngoài phạm vi</td><td>2.2 · 8</td></tr>
+</tbody></table>
+
+<h2 id="s4" class="newpage">4. Kỹ thuật trên dãy</h2>
+<table class="compact gl">
+<thead><tr><th>Tiếng Anh</th><th>Tiếng Việt</th><th>Giải nghĩa ngắn</th><th>Xem</th></tr></thead>
+<tbody>
+<tr><td>Two pointers</td><td>Hai con trỏ</td><td>Hai chỉ số di chuyển theo quy tắc, mỗi bước gạch bỏ một khả năng; ví dụ tìm cặp có tổng k trong mảng đã sắp: nhỏ quá thì dịch đầu trái, lớn quá thì dịch đầu phải</td><td>2.2 · A1</td></tr>
+<tr><td>Fast and slow pointers (Floyd)</td><td>Con trỏ nhanh – chậm</td><td>Một con trỏ đi 2 bước, một con trỏ đi 1 bước; tìm nút giữa, phát hiện chu trình (có vòng thì con nhanh đuổi kịp con chậm)</td><td>2.2 · S1</td></tr>
+<tr><td>Sliding window</td><td>Cửa sổ trượt</td><td>Một đoạn trượt trên mảng: nới đầu phải, co đầu trái, và cập nhật thông tin của đoạn (tổng, bảng đếm)</td><td>2.2 · A2</td></tr>
+<tr><td>Prefix sum</td><td>Tổng tiền tố</td><td>P[i] = tổng i phần tử đầu; tổng đoạn = hiệu hai tiền tố, như lấy số trên hai cột cây số trừ cho nhau để ra quãng đường giữa chúng</td><td>2.2 · A3</td></tr>
+<tr><td>Difference array</td><td>Mảng hiệu</td><td>Cộng một giá trị lên nhiều đoạn, mỗi đoạn chỉ ghi dấu ở hai đầu nên mất O(1); cuối cùng cộng dồn một lượt</td><td>2.2 · A3</td></tr>
+<tr><td>Binary search</td><td>Tìm kiếm nhị phân</td><td>Mỗi bước bỏ một nửa vùng tìm; tìm ranh giới đúng/sai của vị từ đơn điệu trong O(log n)</td><td>2.2 · A4</td></tr>
+<tr><td>lower_bound / upper_bound (bisect)</td><td>Cận dưới / cận trên</td><td>Vị trí đầu tiên ≥ x / &gt; x trong mảng đã sắp xếp, cũng là chỗ chèn x mà mảng vẫn giữ thứ tự</td><td>2.2 · A4</td></tr>
+<tr><td>Binary search on the answer</td><td>Tìm kiếm nhị phân trên miền đáp án</td><td>Đoán đáp án rồi kiểm tra “có được không”; vị từ đơn điệu nên binary search ra giá trị nhỏ nhất (lớn nhất) thỏa, ví dụ tốc độ ăn chậm nhất vẫn kịp giờ</td><td>2.2 · A4</td></tr>
+<tr><td>Sorting, custom comparator</td><td>Sắp xếp, bộ so sánh tùy biến</td><td>Sắp theo khóa tự chọn, ví dụ sắp khoảng theo điểm đầu, để bài dễ xử lý</td><td>2.2 · F4</td></tr>
+<tr><td>Counting / Bucket sort</td><td>Sắp xếp đếm / theo ngăn</td><td>Miền giá trị nhỏ thì đếm số lần xuất hiện từng giá trị rồi xếp ra, không cần so sánh</td><td>2.2 · F4</td></tr>
+<tr><td>Intervals, sweep line</td><td>Khoảng, quét sự kiện</td><td>Xử lý các đoạn [start, end]: sắp xếp, hoặc tách thành sự kiện bắt đầu, kết thúc rồi quét</td><td>2.2 · A6</td></tr>
+<tr><td>Greedy, exchange argument</td><td>Tham lam, lập luận hoán đổi</td><td>Mỗi bước chọn cái tốt nhất trước mắt; chứng minh đúng bằng cách đổi dần một lời giải tốt nhất sang lựa chọn tham lam mà không tệ đi</td><td>2.2 · A7</td></tr>
+<tr><td>Bit manipulation, XOR, bitmask</td><td>Thao tác bit, phép XOR, mặt nạ bit</td><td>Làm việc trên từng bit; mask ghi một tập con, bit bật nghĩa là phần tử đó được chọn</td><td>2.2 · F5</td></tr>
+</tbody></table>
+
+<h2 id="s5">5. Tìm kiếm và đồ thị</h2>
+<table class="compact gl">
+<thead><tr><th>Tiếng Anh</th><th>Tiếng Việt</th><th>Giải nghĩa ngắn</th><th>Xem</th></tr></thead>
+<tbody>
+<tr><td>DFS (Depth-first search)</td><td>Duyệt theo chiều sâu</td><td>Đi sâu hết một nhánh, cụt đường thì lùi lại rẽ nhánh khác</td><td>2.2 · S3, G1</td></tr>
+<tr><td>BFS (Breadth-first search)</td><td>Duyệt theo chiều rộng</td><td>Lan ra từng vòng như gợn sóng: các đỉnh cách một bước, rồi cách hai bước, …</td><td>2.2 · S3, G2</td></tr>
+<tr><td>Pre-order / In-order / Post-order</td><td>Duyệt tiền tự / trung tự / hậu tự</td><td>Thăm nút trước (tiền tự), giữa (trung tự) hoặc sau (hậu tự) hai cây con</td><td>2.2 · S3</td></tr>
+<tr><td>Multi-source BFS</td><td>BFS đa nguồn</td><td>Đẩy mọi điểm xuất phát vào hàng đợi ngay từ đầu, như thả nhiều hòn sỏi xuống ao cùng lúc</td><td>2.2 · G2</td></tr>
+<tr><td>Flood fill, connected components</td><td>Loang, thành phần liên thông</td><td>Tô cả vùng nối liền, như công cụ thùng sơn trong phần mềm vẽ; rồi đếm số vùng</td><td>2.2 · G1</td></tr>
+<tr><td>Bipartite graph</td><td>Đồ thị hai phía</td><td>Tô được các đỉnh bằng hai màu sao cho không cạnh nào nối hai đỉnh cùng màu</td><td>2.2 · G1</td></tr>
+<tr><td>Backtracking</td><td>Quay lui</td><td>Thử một lựa chọn, đệ quy đi tiếp, rồi hoàn tác để thử lựa chọn khác; dùng để liệt kê mọi lời giải</td><td>2.2 · B1</td></tr>
+<tr><td>Pruning</td><td>Cắt nhánh</td><td>Dừng sớm ở nhánh chắc chắn không ra lời giải, ví dụ tổng đã vượt target</td><td>2.2 · B1</td></tr>
+<tr><td>Topological sort (Kahn)</td><td>Sắp xếp tô-pô</td><td>Xếp đỉnh sao cho mọi cạnh u → v có u đứng trước v, như môn tiên quyết phải học trước</td><td>2.2 · G3</td></tr>
+<tr><td>In-degree</td><td>Bậc vào</td><td>Số cạnh đi vào một đỉnh, ví dụ số môn tiên quyết của một môn</td><td>2.2 · G3</td></tr>
+<tr><td>Shortest path, Dijkstra</td><td>Đường đi ngắn nhất, thuật toán Dijkstra</td><td>Đường ngắn nhất khi trọng số không âm; dùng heap để luôn chốt đỉnh gần nhất chưa chốt</td><td>2.2 · G4</td></tr>
+<tr><td>Bellman-Ford, 0-1 BFS</td><td>—</td><td>Biến thể của bài đường ngắn nhất: Bellman-Ford khi có trọng số âm, 0-1 BFS khi trọng số chỉ là 0 hoặc 1</td><td>2.2 · G4</td></tr>
+<tr><td>Relaxation</td><td>Nới lỏng (cạnh)</td><td>Đi qua cạnh u → v mà tới v ngắn hơn thì cập nhật khoảng cách của v</td><td>2.2 · G4</td></tr>
+<tr><td>Minimum spanning tree (Kruskal, Prim)</td><td>Cây khung nhỏ nhất</td><td>Chọn các cạnh nối mọi đỉnh sao cho tổng trọng số nhỏ nhất</td><td>2.2 · G5</td></tr>
+<tr><td>Path compression, union by size</td><td>Nén đường đi, hợp theo kích thước</td><td>Cho phần tử trỏ thẳng về gốc nhóm và gắn nhóm nhỏ vào nhóm lớn; nhờ vậy mỗi thao tác union-find gần O(1)</td><td>2.2 · S6</td></tr>
+<tr><td>LCA (Lowest common ancestor)</td><td>Tổ tiên chung thấp nhất</td><td>Nút sâu nhất là tổ tiên của cả hai nút</td><td>2.2 · S3</td></tr>
+</tbody></table>
+
+<h2 id="s6" class="newpage">6. Quy hoạch động</h2>
+<table class="compact gl">
+<thead><tr><th>Tiếng Anh</th><th>Tiếng Việt</th><th>Giải nghĩa ngắn</th><th>Xem</th></tr></thead>
+<tbody>
+<tr><td>Dynamic programming (DP)</td><td>Quy hoạch động</td><td>Giải bài lớn từ bài con, lưu kết quả bài con để không tính lại; ví dụ số Fibonacci tính từ hai số trước đã lưu</td><td>2.2 · 7</td></tr>
+<tr><td>Overlapping subproblems</td><td>Bài toán con chồng lặp</td><td>Cùng một bài con bị gọi lại nhiều lần trong cây đệ quy; đây là dấu hiệu nên lưu kết quả</td><td>2.2 · 2</td></tr>
+<tr><td>State, transition</td><td>Trạng thái, công thức chuyển</td><td>dp[...] nghĩa là gì (ví dụ dp[i] là số cách leo tới bậc i); dp mới tính từ các dp cũ thế nào</td><td>2.2 · 7</td></tr>
+<tr><td>Memoization (top-down)</td><td>Đệ quy có nhớ (từ trên xuống)</td><td>Viết đệ quy, lưu kết quả theo tham số để lần gọi sau chỉ việc tra lại (@cache)</td><td>2.2 · D1</td></tr>
+<tr><td>Tabulation (bottom-up)</td><td>Lập bảng (từ dưới lên)</td><td>Điền bảng dp từ nhỏ lên, ô cần dùng luôn được tính trước</td><td>2.2 · D2</td></tr>
+<tr><td>Knapsack (0/1, unbounded)</td><td>Bài toán cái túi (mỗi món một lần / không giới hạn)</td><td>Chọn món bỏ vào túi có sức chứa giới hạn, hoặc để đạt đúng một tổng</td><td>2.2 · D4</td></tr>
+<tr><td>LCS, Edit distance</td><td>Dãy con chung dài nhất, khoảng cách chỉnh sửa</td><td>DP trên hai chuỗi: dp[i][j] là đáp án cho i ký tự đầu chuỗi này và j ký tự đầu chuỗi kia</td><td>2.2 · D5</td></tr>
+<tr><td>Subsequence / Substring (subarray)</td><td>Dãy con / Chuỗi con (đoạn con)</td><td>Dãy con chỉ cần giữ thứ tự, được bỏ cách quãng (“ace” là dãy con của “abcde”); chuỗi con, đoạn con phải liền nhau (“bcd”)</td><td>2.2 · D5</td></tr>
+<tr><td>LIS</td><td>Dãy con tăng dài nhất</td><td>Giải O(n²) bằng DP hoặc O(n log n) bằng mảng “đuôi nhỏ nhất”</td><td>2.2 · D6</td></tr>
+<tr><td>Kadane</td><td>Thuật toán Kadane</td><td>Tổng đoạn con lớn nhất: giữ tổng tốt nhất của đoạn kết thúc tại i; tổng trước đó âm thì bỏ, bắt đầu lại</td><td>2.2 · D2</td></tr>
+<tr><td>Tree DP, Interval DP</td><td>DP trên cây, DP khoảng</td><td>DP trên cây: mỗi nút tính từ kết quả các con gửi lên; DP khoảng: dp[l][r] là đáp án cho đoạn [l, r]</td><td>2.2 · D7</td></tr>
+<tr><td>Bitmask DP</td><td>DP trên mặt nạ bit</td><td>Trạng thái là tập con đã chọn, ghi gọn bằng một mask; ngoài phạm vi 7 ngày</td><td>2.2 · 8</td></tr>
+</tbody></table>
+
+<h2 id="s7">7. LeetCode và luyện phỏng vấn</h2>
+<table class="compact gl">
+<thead><tr><th>Tiếng Anh</th><th>Tiếng Việt</th><th>Giải nghĩa ngắn</th><th>Xem</th></tr></thead>
+<tbody>
+<tr><td>Tag / Topic</td><td>Nhãn chủ đề</td><td>Nhãn LeetCode gắn cho bài, như “Hash Table”; nhãn không hoàn toàn chính xác: có bài thiếu, có bài thừa</td><td>2.1 · 1.2</td></tr>
+<tr><td>Contest rating (zerotrac)</td><td>Rating thi đấu</td><td>Con số ước lượng độ khó bài thi đấu, tính kiểu Elo như xếp hạng cờ vua; số cao nghĩa là bài khó</td><td>2.1 · 2.2</td></tr>
+<tr><td>Premium</td><td>Bài trả phí</td><td>Bài chỉ mở được với tài khoản trả phí; giáo trình không dùng</td><td>3.1 · 6</td></tr>
+<tr><td>Editorial, Hints</td><td>Lời giải chính thức, gợi ý</td><td>Lời giải chính thức và gợi ý của LeetCode; là nguồn cho thang gợi ý 5 cấp</td><td>1.2 · 6</td></tr>
+<tr><td>TLE / MLE</td><td>Quá thời gian / quá bộ nhớ</td><td>Lời giải đúng nhưng chạy quá chậm (TLE) hoặc tốn bộ nhớ quá giới hạn (MLE)</td><td>1.2 · 12.2</td></tr>
+<tr><td>Mock interview</td><td>Phỏng vấn thử (mock)</td><td>Giải bài chưa gặp trong điều kiện như phỏng vấn thật: bấm giờ, không gợi ý</td><td>4.1 · 5</td></tr>
+<tr><td>Upsolving</td><td>Giải lại sau thi</td><td>Sau kỳ thi, đọc lời giải các bài chưa làm được rồi tự giải lại</td><td>1.1 · 6.9</td></tr>
+<tr><td>Blind 75, NeetCode, Grind 75</td><td>—</td><td>Các danh sách bài luyện phỏng vấn phổ biến</td><td>1.1 · 6.10</td></tr>
+</tbody></table>
+
+<h2 id="s8" class="newpage">8. Thuật ngữ riêng của lộ trình</h2>
+<table class="compact gl">
+<thead><tr><th>Thuật ngữ</th><th>Tên đầy đủ</th><th>Giải nghĩa ngắn</th><th>Xem</th></tr></thead>
+<tbody>
+<tr><td>K1 · K2 · K3 · K4</td><td>Bốn năng lực mục tiêu</td><td>Hiểu bản chất · ghi nhớ template · nhận diện dạng · vận dụng vào bài chưa gặp</td><td>1.2 · 1.1</td></tr>
+<tr><td>Nút (F, A, S, B, G, D, K, M, X)</td><td>Nút kiến thức</td><td>Một ô trên bản đồ kiến thức, ví dụ A2 là sliding window; chữ cái cho biết tầng hoặc nhóm</td><td>2.2 · 1</td></tr>
+<tr><td>Tầng</td><td>Tầng kiến thức</td><td>Năm tầng: nền tảng, kỹ thuật trên dãy, cấu trúc dữ liệu, tìm kiếm và đồ thị, quy hoạch động</td><td>2.2 · 0</td></tr>
+<tr><td>Cốt lõi / Mở rộng / Ngoài phạm vi</td><td>Mức ưu tiên</td><td>Phải nắm trong 7 ngày / học nếu còn thời gian / để sau khóa</td><td>2.1 · 5.1</td></tr>
+<tr><td>Họ tư duy</td><td>—</td><td>Ý tưởng chung đứng sau nhiều kỹ thuật trông khác nhau, ví dụ tính đơn điệu đứng sau two pointers và binary search</td><td>2.2 · 2</td></tr>
+<tr><td>P · I · D · C · T</td><td>Nguyên mẫu · Đồng cấu · Phân biệt · Kết hợp · Tổng hợp</td><td>Vai trò của bài trong bộ bài của một nút: bài mẫu, cùng kỹ thuật khác bề ngoài, trông giống mà phải đổi kỹ thuật, ghép kỹ thuật, tổng hợp</td><td>3.1 · 1.2</td></tr>
+<tr><td>R · X · M</td><td>Giải lại · Bài trộn · Mock</td><td>Ký hiệu loại bài trong lịch</td><td>4.2</td></tr>
+<tr><td>Tầng A · B · C (ưu tiên bài)</td><td>Bắt buộc · Nên làm · Thử thách</td><td>Thiếu thời gian thì bỏ tầng C trước, rồi tầng B; tầng A luôn làm</td><td>3.1 · 1.3</td></tr>
+<tr><td>Nút đầy đủ / nhẹ / mở rộng</td><td>Loại nút</td><td>Cho biết nút được dành nhiều hay ít thời gian</td><td>3.1 · 1.4</td></tr>
+<tr><td>Vòng lặp 7 bước</td><td>—</td><td>Quy trình học một dạng mới, khoảng 50–100 phút</td><td>1.2 · 4</td></tr>
+<tr><td>UMPIRE+</td><td>Hiểu – Khớp – Lập kế hoạch – Cài đặt – Rà soát – Đánh giá, kèm điểm kiểm soát</td><td>Các bước đi qua khi giải bất kỳ bài nào, từ hiểu đề đến tự đánh giá</td><td>1.2 · 5</td></tr>
+<tr><td>Thang gợi ý 5 cấp (0–4)</td><td>—</td><td>Các mức trợ giúp mở dần khi bế tắc: tự gỡ, tên dạng, ý then chốt, khung giả mã, rồi lời giải đầy đủ</td><td>1.2 · 6</td></tr>
+<tr><td>D+1 · D+3 · E0</td><td>Mốc ôn</td><td>Ôn vào ngày hôm sau, ba ngày sau, và buổi tối cùng ngày</td><td>1.2 · 7</td></tr>
+<tr><td>Xanh · Vàng · Đỏ</td><td>Trạng thái bài</td><td>Đã nắm (đạt 3 buổi) · đang củng cố · chưa nắm</td><td>1.2 · 7.3</td></tr>
+<tr><td>Bộ bài trộn</td><td>—</td><td>Bài của nhiều nút xếp xen kẽ, giấu tag, để bạn phải tự đoán dạng</td><td>1.2 · 8.4</td></tr>
+<tr><td>Nhận diện dạng 60 giây</td><td>—</td><td>Đọc đề trong 60 giây rồi ghi dạng, tín hiệu, độ phức tạp; không viết code</td><td>1.2 · 8.3</td></tr>
+<tr><td>Tín hiệu nhận diện</td><td>—</td><td>Chi tiết trong đề cho biết dạng bài, ví dụ “mảng đã sắp xếp” gợi ý two pointers hoặc binary search</td><td>2.2 · 9</td></tr>
+<tr><td>Thẻ dạng bài</td><td>—</td><td>Một trang tóm tắt dạng: tín hiệu, bất biến, template, bẫy</td><td>1.2 · 12.1</td></tr>
+<tr><td>Sổ lỗi, E1–E7</td><td>Loại lỗi</td><td>Nơi ghi từng lỗi và xếp loại: đọc đề, nhận diện, ý tưởng, logic, biên, độ phức tạp, cú pháp</td><td>1.2 · 12.2</td></tr>
+<tr><td>Hard mở đầu</td><td>—</td><td>Bài có rating khoảng 1.900–2.200, kể cả bài mang nhãn Medium</td><td>2.1 · 6</td></tr>
+<tr><td>KT1–KT5</td><td>Đề kiểm tra</td><td>Năm đề gồm toàn bài chưa gặp, dùng để kiểm tra chuyển giao (giải được bài lạ hay không)</td><td>5.2 · 1</td></tr>
+<tr><td>Ủ bài</td><td>—</td><td>Đọc đề bài khó vào buổi tối, không giải, để sáng hôm sau thử lại</td><td>4.1 · 2</td></tr>
+<tr><td>Khởi động truy xuất</td><td>—</td><td>30 phút đầu ngày: ghi lại những gì còn nhớ, ôn Anki, viết template</td><td>4.1 · 2</td></tr>
+</tbody></table>
+
+</body>
+</html>

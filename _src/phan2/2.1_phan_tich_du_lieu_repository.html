@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phân tích định lượng repository 3.711 bài LeetCode DSA</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="top">
+    <div class="series">Lộ trình DSA cấp tốc 7 ngày · Phần 2 – Bản đồ kiến thức DSA · Tài liệu 2.1</div>
+    <h1>Phân tích định lượng repository 3.711 bài LeetCode DSA</h1>
+    <div class="subtitle">Tài liệu cho biết bài tập tập trung vào những chủ đề nào, độ khó thực tế ra sao (theo rating thi đấu), kỹ thuật nào hay đi cùng nhau, đề mới khác đề cũ thế nào và lộ trình phủ được bao nhiêu bài. Các con số này là căn cứ để dựng bản đồ kiến thức và quyết định học gì, bỏ gì trong 7 ngày.</div>
+  </div>
+  <div class="boxes">
+    <div class="box"><h4>Nguồn dữ liệu</h4>
+      <ul>
+        <li>Repository <b>lhaochen118-ship-it/LeetCode</b>: danh mục 3.711 bài DSA (ID, tên, độ khó) và 2.506 notebook tiếng Việt</li>
+        <li>Nhãn chủ đề và rating thi đấu lấy từ <b>doocs/leetcode</b>, nguồn đề bài mà repository ghi rõ</li>
+        <li>Ghép theo ID, khớp đủ <b>3.711/3.711</b> bài</li>
+      </ul></div>
+    <div class="box"><h4>Con số chính</h4>
+      <ul>
+        <li>173 nhãn chủ đề; trung bình 3,4 nhãn mỗi bài</li>
+        <li>2.392 bài (64,5%) có rating thi đấu theo thang Elo</li>
+        <li>97% số bài mang ít nhất một trong 25 nhãn phổ biến nhất</li>
+        <li>Sau 6 ngày học, lộ trình phủ khoảng 81% số bài về mặt khái niệm</li>
+      </ul></div>
+    <div class="box"><h4>Đọc nhanh</h4>
+      <ul><li>Mục 0: 10 phát hiện chính</li><li>Mục 5: Bản đồ ưu tiên và quyết định phạm vi</li><li>Mục 8: Độ bao phủ theo từng ngày học</li><li>Mục 9: Đầu vào cho Phần 3</li></ul></div>
+    <div class="box"><h4>Đọc kèm</h4>
+      <p style="margin:0">Tài liệu 2.2: <i>Bản đồ kiến thức DSA: hệ thống hóa và quan hệ phụ thuộc</i>. Tài liệu đó dùng số liệu ở đây để xếp thứ tự ưu tiên cho từng nút kiến thức.</p></div>
+  </div>
+  <div class="foot">Phiên bản 1.0 · 29/11/2026 · Biên soạn: Claude (Anthropic) theo yêu cầu của người học · Bộ dữ liệu đã ghép và các script phân tích nằm trong repository giáo trình (thư mục <code>_src/data</code> và <code>_src/scripts</code>), để bạn kiểm tra lại và dùng tiếp ở Phần 3.</div>
+</section>
+
+<section class="toc">
+  <h2>Mục lục</h2>
+  <ol id="toc-list"></ol>
+</section>
+
+<!-- 0 -->
+<h2 id="s0">0. Mười phát hiện chính</h2>
+<div class="box key"><span class="bt">Những điều dữ liệu cho thấy</span>
+<ol>
+<li><b>Repository có nhiều bài Medium nhất:</b> Easy 833 bài (22,4%), Medium 1.958 bài (52,8%), Hard 920 bài (24,8%). Medium là phần bạn sẽ luyện nhiều nhất.</li>
+<li><b>Nhãn Easy/Medium/Hard chỉ cho biết độ khó một cách thô.</b> Rating thi đấu là điểm độ khó tính từ kết quả các cuộc thi thật (thang Elo, càng cao càng khó). Theo rating, 80% bài Medium nằm trong khoảng 1.360 đến 2.010 (từ bách phân vị 10 đến 90, nghĩa là đã bỏ 10% bài dễ nhất và 10% bài khó nhất). Một nửa số bài Hard có rating trên 2.277. Vì vậy lộ trình không dựa vào nhãn chữ mà dùng <b>dải rating</b> để định nghĩa “Hard mở đầu”: khoảng <b>1.900–2.200</b>, gồm 205 bài Hard và 173 bài Medium khó.</li>
+<li><b>Một số ít chủ đề chiếm phần lớn repository.</b> Array có mặt ở 61% số bài, String 24%, Hash Table 23%, Math 19%, Quy hoạch động (DP) 18%, Sorting 14%, Greedy 13%. Binary Search, DFS, Bit Manipulation, Prefix Sum, Tree, Two Pointers, BFS mỗi chủ đề chiếm 7–9%.</li>
+<li><b>Quy hoạch động là chủ đề quan trọng nhất để giải được bài Hard.</b> Tỷ lệ bài DP tăng dần theo độ khó: DP có mặt ở 0,7% số bài có rating dưới 1.400, 16% ở dải 1.400–1.900, <b>34% ở dải 1.900–2.200</b> và 42% ở dải trên 2.200.</li>
+<li><b>Các chủ đề chuyên sâu tập trung ở dải khó nhất.</b> Tỷ lệ bài mang nhãn chuyên sâu (Segment Tree, BIT, Ordered Set, Bitmask, tổ hợp, lý thuyết số, so khớp chuỗi, …) tăng từ 6% (dưới 1.400) lên 20% (1.900–2.200) và 37% (trên 2.200). Nếu bỏ các chủ đề này khỏi lộ trình 7 ngày, bạn chỉ mất khoảng 1/5 số bài ở vùng mục tiêu nhưng tiết kiệm được nhiều ngày học (Mục 5.2).</li>
+<li><b>Bài Hard mở đầu thường kết hợp các kỹ thuật quen thuộc:</b> đồ thị với heap (Dijkstra), DP với prefix sum, binary search hoặc greedy, binary search với prefix sum hoặc sliding window; ngoài ra có sắp xếp tô-pô, union-find, monotonic stack.</li>
+<li><b>Nhiều kỹ thuật thường đi theo cặp:</b> Tree với DFS (218 bài), DFS với BFS (175), Sorting với Greedy (178), Greedy với Heap (64), Binary Search với Prefix Sum (58) hoặc Two Pointers (57). Bạn nên học các cặp này gần nhau và luyện đan xen (trộn bài của hai kỹ thuật trong cùng một buổi).</li>
+<li><b>Bài kinh điển và bài mới khác nhau về chủ đề.</b> Tree, Linked List, Backtracking, Two Pointers tập trung ở các bài có ID dưới 1.000. Đây cũng là vùng chứa phần lớn bài của các danh sách Blind 75 và NeetCode. Bài mới (ID trên 2.000) thường thuộc Prefix Sum, Enumeration, Greedy, lý thuyết số, Segment Tree.</li>
+<li><b>Học liệu tiếng Việt có sẵn cho 67,5% số bài:</b> toàn bộ Easy, 62,5% Medium, 48,8% Hard, chủ yếu ở các ID thấp. Đây là lợi thế lớn khi chọn bài trọng điểm ở Phần 3.</li>
+<li><b>Độ bao phủ khái niệm theo lộ trình:</b> sau ngày 6, khoảng 90% Easy, 85% Medium và 69% số bài Hard có rating ≤ 2.200 chỉ dùng các khái niệm bạn đã học. Đây là <i>giới hạn trên</i> về mặt khái niệm (mức tối đa có thể đạt), không phải xác suất bạn giải được.</li>
+</ol></div>
+
+<!-- 1 -->
+<h2 id="s1" class="newpage">1. Dữ liệu và cách phân tích</h2>
+<h3 id="s1-1">1.1 Nguồn dữ liệu</h3>
+<table>
+<thead><tr><th style="width:24%">Nguồn</th><th style="width:40%">Nội dung lấy ra</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td>Repository bài tập: file <code>LeetCode_DSA_Python_3711_Theo_Doi_Tao_Bai_Giang.xlsx</code>, sheet “Danh muc DSA”</td><td>3.711 bài DSA: ID, tên, độ khó, trạng thái notebook, đường dẫn notebook</td><td>Đã loại các bài SQL và Shell. Đây là danh sách gốc do người học chỉ định.</td></tr>
+<tr><td>Notebook trong <code>DSA/Easy</code>, <code>DSA/Medium</code>, <code>DSA/Hard</code></td><td>2.506 notebook có sẵn (snapshot 29/11/2026), trong đó 2.329 notebook có dòng “Chủ đề” do người soạn ghi</td><td>Dùng để biết bài nào có học liệu tiếng Việt</td></tr>
+<tr><td>doocs/leetcode (công khai): <code>solution/*/README_EN.md</code></td><td>Nhãn chủ đề (tags), độ khó hiện tại, rating thi đấu, nguồn cuộc thi</td><td>Repository bài tập ghi rõ lấy đề bài từ doocs. Snapshot ngày 26/11/2026.</td></tr>
+<tr><td>Rating thi đấu (trong doocs, theo phương pháp của zerotrac)</td><td>Điểm Elo ước lượng độ khó của 2.392 bài thi đấu (Weekly và Biweekly Contest)</td><td>Thang đo độ khó liên tục, chi tiết hơn nhiều so với ba mức Easy/Medium/Hard</td></tr>
+</tbody></table>
+
+<h3 id="s1-2">1.2 Làm sạch dữ liệu và các điểm sai lệch</h3>
+<ul>
+<li><b>Ghép dữ liệu:</b> 3.711/3.711 ID khớp với doocs.</li>
+<li><b>Độ khó lệch:</b> 19 bài có độ khó trong danh mục khác với độ khó hiện tại trên LeetCode (ví dụ 716 Max Stack: danh mục ghi Easy, LeetCode ghi Hard; 159 Longest Substring with At Most Two Distinct Characters: danh mục ghi Hard, LeetCode ghi Medium). Phần phân tích dùng độ khó theo danh mục cho khớp với cách xếp thư mục notebook. Các bài lệch đã được ghi lại để xử lý khi chọn bài (Mục 9.1).</li>
+<li><b>Bài không thuộc DSA:</b> 15 bài Pandas (ID 2877–2891, “Create a DataFrame from List”, …) nằm lẫn trong danh mục DSA. Khi học DSA, bạn bỏ qua các bài này.</li>
+<li><b>Bài chưa có nhãn:</b> 70 bài, chủ yếu là bài rất mới (ID trên 3.600).</li>
+<li><b>Số nhãn mỗi bài:</b> 1 nhãn: 251 bài · 2 nhãn: 838 · 3 nhãn: 996 · 4 nhãn: 749 · 5 nhãn: 437 · từ 6 nhãn trở lên: 370.</li>
+</ul>
+
+<h3 id="s1-3">1.3 Giới hạn của số liệu</h3>
+<div class="box warn"><span class="bt">Những điểm cần lưu ý khi đọc số liệu</span>
+<ul>
+<li><b>Nhãn LeetCode không chuẩn hoàn toàn.</b> Một số nhãn bị gán thiếu, ví dụ nhiều bài DP không có nhãn Memoization, nhiều bài cây không có nhãn DFS. Một số nhãn bị gán thừa, ví dụ Hash Table. Các nhãn chi tiết như Knapsack, LIS, Tree DP chỉ xuất hiện ở một phần nhỏ số bài thực sự thuộc dạng đó, nên số đếm của chúng chỉ là <i>giới hạn dưới</i>: số thật có thể lớn hơn.</li>
+<li><b>Rating chỉ có cho bài thi đấu</b> (64,5% số bài). Bài cũ (ID thấp) và bài Premium thường không có rating.</li>
+<li><b>Phủ về khái niệm chưa có nghĩa là giải được.</b> Một bài chỉ mang những nhãn bạn đã học vẫn có thể cần một nhận xét tinh tế mới giải được. Các con số bao phủ ở Mục 8 là giới hạn trên.</li>
+<li><b>Danh mục là snapshot</b> (ảnh chụp dữ liệu tại một thời điểm, cập nhật 18–29/11/2026). Số bài và nhãn có thể thay đổi theo thời gian.</li>
+</ul></div>
+
+<!-- 2 -->
+<h2 id="s2" class="newpage">2. Tổng quan repository</h2>
+<h3 id="s2-1">2.1 Quy mô, độ khó và học liệu có sẵn</h3>
+<table>
+<thead><tr><th>Độ khó</th><th class="c">Số bài</th><th class="c">Tỷ lệ</th><th class="c">Có notebook tiếng Việt</th><th class="c">Có rating</th><th class="c">Rating trung vị</th></tr></thead>
+<tbody>
+<tr><td><b>Easy</b></td><td class="c">833</td><td class="c">22,4%</td><td class="c">833 (100%)</td><td class="c">572</td><td class="c">1.248</td></tr>
+<tr><td><b>Medium</b></td><td class="c">1.958</td><td class="c">52,8%</td><td class="c">1.224 (62,5%)</td><td class="c">1.193</td><td class="c">1.648</td></tr>
+<tr><td><b>Hard</b></td><td class="c">920</td><td class="c">24,8%</td><td class="c">449 (48,8%)</td><td class="c">627</td><td class="c">2.277</td></tr>
+<tr><td><b>Tổng</b></td><td class="c"><b>3.711</b></td><td class="c">100%</td><td class="c"><b>2.506 (67,5%)</b></td><td class="c">2.392</td><td class="c">—</td></tr>
+</tbody></table>
+<p>Notebook Medium hiện phủ các ID đến khoảng 2.378, notebook Hard phủ các ID đến khoảng 860 (theo <code>TIEN_DO.md</code> của repository). Như vậy học liệu tiếng Việt tập trung ở vùng bài kinh điển, cũng là vùng nên chọn bài nguyên mẫu (bài chuẩn dùng để học một dạng lần đầu, Mục 7).</p>
+
+<h3 id="s2-2">2.2 Độ khó thực tế theo rating thi đấu</h3>
+<!--#include file="charts/c2_rating.svg"-->
+<p>Ba nhãn độ khó chồng lấn lên nhau khá nhiều. Khoảng 10% bài Medium có rating trên 2.000, ngang mức Hard dễ. Ngược lại, khoảng 10% bài Hard có rating dưới 1.950. Vì thế lộ trình chia rating thành bốn <b>dải năng lực</b>:</p>
+<table>
+<thead><tr><th style="width:22%">Dải rating</th><th style="width:20%">Tên trong lộ trình</th><th class="c">Số bài có rating</th><th>Thành phần</th><th>Vai trò</th></tr></thead>
+<tbody>
+<tr><td>Dưới 1.400</td><td>Nền tảng</td><td class="c">705 (29,5%)</td><td>527 Easy, 178 Medium</td><td>Khởi động, bài nguyên mẫu</td></tr>
+<tr><td>1.400–1.900</td><td>Medium cốt lõi</td><td class="c">896 (37,5%)</td><td>809 Medium, 45 Easy, 42 Hard</td><td>Vùng trọng tâm luyện tập</td></tr>
+<tr><td><b>1.900–2.200</b></td><td><b>Hard mở đầu</b></td><td class="c"><b>378 (15,8%)</b></td><td>205 Hard, 173 Medium</td><td>Mục tiêu cuối khóa, bài kết hợp</td></tr>
+<tr><td>Trên 2.200</td><td>Hard nâng cao</td><td class="c">413 (17,3%)</td><td>380 Hard, 33 Medium</td><td>Ngoài phạm vi 7 ngày</td></tr>
+</tbody></table>
+<p class="small">Mỗi dải gồm cận dưới, không gồm cận trên (ví dụ 1.900–2.200 nghĩa là 1.900 ≤ rating &lt; 2.200). Để dễ hình dung, rating khoảng 1.900–2.200 tương ứng với câu 3 đến đầu câu 4 của Weekly Contest trên LeetCode.</p>
+
+<!-- 3 -->
+<h2 id="s3" class="newpage">3. Phân bố chủ đề</h2>
+<!--#include file="charts/c1_top_tags.svg"-->
+<p class="small">25 nhãn phổ biến nhất, chia theo độ khó. Con số ở cuối thanh là số bài và tỷ lệ trên 3.711 bài. Một bài có thể mang nhiều nhãn.</p>
+<h3 id="s3-1">3.1 Biểu đồ cho thấy gì</h3>
+<ul>
+<li><b>Nhóm nền tảng</b> (Array, String, Hash Table, Math, Sorting): 88% số bài mang ít nhất một nhãn trong nhóm này. Tuy vậy, các nhãn này chủ yếu cho biết đề cho <i>dữ liệu</i> gì, chưa cho biết cách giải. Bạn cần nắm vững nhóm này, nhưng đó mới là bước đầu.</li>
+<li><b>DP là kỹ thuật có nhiều bài nhất</b> (683 bài) và lệch hẳn về phía khó: chỉ 15 bài Easy, nhưng có 331 Medium và 337 Hard.</li>
+<li><b>Greedy chủ yếu ở Medium:</b> 326/479 bài (68%) là Medium.</li>
+<li><b>Graph, Union Find, Topological Sort, Shortest Path nghiêng về Hard:</b> Graph có 96/188 bài là Hard; Topological Sort có 26/40 bài.</li>
+<li><b>Linked List ít và dễ:</b> 82 bài, chỉ 7 Hard, rating trung vị 1.428. Chủ đề này học nhanh, chỉ cần vài giờ.</li>
+<li><b>Segment Tree</b> có 66/87 bài là Hard, rating trung vị 2.321. Vì vậy chủ đề này được xếp ngoài phạm vi.</li>
+</ul>
+
+<h3 id="s3-2" class="pb">3.2 Bảng chi tiết 40 nhãn phổ biến nhất</h3>
+<table class="compact dense">
+<thead><tr><th>Nhãn</th><th class="c">Số bài</th><th class="c">%</th><th class="c">Easy</th><th class="c">Medium</th><th class="c">Hard</th><th class="c">Rating trung vị</th><th>Mức ưu tiên</th></tr></thead>
+<tbody>
+<tr><td>Array</td><td class="c">2.259</td><td class="c">60,9</td><td class="c">447</td><td class="c">1.209</td><td class="c">603</td><td class="c">1.702</td><td>Cốt lõi</td></tr>
+<tr><td>String</td><td class="c">894</td><td class="c">24,1</td><td class="c">252</td><td class="c">440</td><td class="c">202</td><td class="c">1.539</td><td>Cốt lõi</td></tr>
+<tr><td>Hash Table</td><td class="c">842</td><td class="c">22,7</td><td class="c">191</td><td class="c">479</td><td class="c">172</td><td class="c">1.624</td><td>Cốt lõi</td></tr>
+<tr><td>Math</td><td class="c">707</td><td class="c">19,1</td><td class="c">173</td><td class="c">334</td><td class="c">200</td><td class="c">1.593</td><td>Cốt lõi (phần cơ bản)</td></tr>
+<tr><td>Dynamic Programming</td><td class="c">683</td><td class="c">18,4</td><td class="c">15</td><td class="c">331</td><td class="c">337</td><td class="c">2.071</td><td>Cốt lõi</td></tr>
+<tr><td>Sorting</td><td class="c">533</td><td class="c">14,4</td><td class="c">99</td><td class="c">306</td><td class="c">128</td><td class="c">1.634</td><td>Cốt lõi</td></tr>
+<tr><td>Greedy</td><td class="c">479</td><td class="c">12,9</td><td class="c">51</td><td class="c">326</td><td class="c">102</td><td class="c">1.704</td><td>Cốt lõi</td></tr>
+<tr><td>Binary Search</td><td class="c">350</td><td class="c">9,4</td><td class="c">31</td><td class="c">187</td><td class="c">132</td><td class="c">1.973</td><td>Cốt lõi</td></tr>
+<tr><td>Depth-First Search</td><td class="c">350</td><td class="c">9,4</td><td class="c">40</td><td class="c">207</td><td class="c">103</td><td class="c">1.859</td><td>Cốt lõi</td></tr>
+<tr><td>Bit Manipulation</td><td class="c">296</td><td class="c">8,0</td><td class="c">54</td><td class="c">130</td><td class="c">112</td><td class="c">1.934</td><td>Mở rộng (cơ bản: cốt lõi)</td></tr>
+<tr><td>Matrix</td><td class="c">283</td><td class="c">7,6</td><td class="c">41</td><td class="c">163</td><td class="c">79</td><td class="c">1.741</td><td>Cốt lõi</td></tr>
+<tr><td>Prefix Sum</td><td class="c">274</td><td class="c">7,4</td><td class="c">21</td><td class="c">166</td><td class="c">87</td><td class="c">1.898</td><td>Cốt lõi</td></tr>
+<tr><td>Tree</td><td class="c">272</td><td class="c">7,3</td><td class="c">40</td><td class="c">161</td><td class="c">71</td><td class="c">1.912</td><td>Cốt lõi</td></tr>
+<tr><td>Two Pointers</td><td class="c">261</td><td class="c">7,0</td><td class="c">71</td><td class="c">154</td><td class="c">36</td><td class="c">1.563</td><td>Cốt lõi</td></tr>
+<tr><td>Breadth-First Search</td><td class="c">257</td><td class="c">6,9</td><td class="c">21</td><td class="c">163</td><td class="c">73</td><td class="c">1.793</td><td>Cốt lõi</td></tr>
+<tr><td>Heap (Priority Queue)</td><td class="c">221</td><td class="c">6,0</td><td class="c">17</td><td class="c">120</td><td class="c">84</td><td class="c">1.844</td><td>Cốt lõi</td></tr>
+<tr><td>Simulation</td><td class="c">216</td><td class="c">5,8</td><td class="c">92</td><td class="c">108</td><td class="c">16</td><td class="c">1.347</td><td>Cốt lõi (nền)</td></tr>
+<tr><td>Counting</td><td class="c">214</td><td class="c">5,8</td><td class="c">68</td><td class="c">112</td><td class="c">34</td><td class="c">1.490</td><td>Cốt lõi (nền)</td></tr>
+<tr><td>Graph</td><td class="c">188</td><td class="c">5,1</td><td class="c">4</td><td class="c">88</td><td class="c">96</td><td class="c">2.053</td><td>Cốt lõi</td></tr>
+<tr><td>Stack</td><td class="c">182</td><td class="c">4,9</td><td class="c">24</td><td class="c">106</td><td class="c">52</td><td class="c">1.802</td><td>Cốt lõi</td></tr>
+<tr><td>Binary Tree</td><td class="c">181</td><td class="c">4,9</td><td class="c">37</td><td class="c">127</td><td class="c">17</td><td class="c">1.553</td><td>Cốt lõi</td></tr>
+<tr><td>Sliding Window</td><td class="c">176</td><td class="c">4,7</td><td class="c">20</td><td class="c">102</td><td class="c">54</td><td class="c">1.758</td><td>Cốt lõi</td></tr>
+<tr><td>Enumeration</td><td class="c">163</td><td class="c">4,4</td><td class="c">35</td><td class="c">82</td><td class="c">46</td><td class="c">1.718</td><td>Cốt lõi (nền)</td></tr>
+<tr><td>Design</td><td class="c">133</td><td class="c">3,6</td><td class="c">16</td><td class="c">85</td><td class="c">32</td><td class="c">1.664</td><td>Cốt lõi (nhẹ)</td></tr>
+<tr><td>Backtracking</td><td class="c">114</td><td class="c">3,1</td><td class="c">3</td><td class="c">77</td><td class="c">34</td><td class="c">1.820</td><td>Cốt lõi</td></tr>
+<tr><td>Number Theory</td><td class="c">106</td><td class="c">2,9</td><td class="c">13</td><td class="c">48</td><td class="c">45</td><td class="c">1.981</td><td>Mở rộng (GCD, sàng)</td></tr>
+<tr><td>Union Find</td><td class="c">97</td><td class="c">2,6</td><td class="c">1</td><td class="c">50</td><td class="c">46</td><td class="c">2.007</td><td>Cốt lõi</td></tr>
+<tr><td>Segment Tree</td><td class="c">87</td><td class="c">2,3</td><td class="c">2</td><td class="c">19</td><td class="c">66</td><td class="c">2.321</td><td>Ngoài phạm vi</td></tr>
+<tr><td>Linked List</td><td class="c">82</td><td class="c">2,2</td><td class="c">16</td><td class="c">59</td><td class="c">7</td><td class="c">1.428</td><td>Cốt lõi</td></tr>
+<tr><td>Ordered Set</td><td class="c">80</td><td class="c">2,2</td><td class="c">5</td><td class="c">30</td><td class="c">45</td><td class="c">2.136</td><td>Ngoài phạm vi</td></tr>
+<tr><td>Monotonic Stack</td><td class="c">75</td><td class="c">2,0</td><td class="c">2</td><td class="c">44</td><td class="c">29</td><td class="c">2.051</td><td>Cốt lõi</td></tr>
+<tr><td>Divide and Conquer</td><td class="c">71</td><td class="c">1,9</td><td class="c">5</td><td class="c">34</td><td class="c">32</td><td class="c">2.087</td><td>Mở rộng</td></tr>
+<tr><td>Combinatorics</td><td class="c">65</td><td class="c">1,8</td><td class="c">3</td><td class="c">21</td><td class="c">41</td><td class="c">2.145</td><td>Ngoài phạm vi</td></tr>
+<tr><td>Trie</td><td class="c">61</td><td class="c">1,6</td><td class="c">6</td><td class="c">28</td><td class="c">27</td><td class="c">1.836</td><td>Mở rộng</td></tr>
+<tr><td>Queue</td><td class="c">58</td><td class="c">1,6</td><td class="c">7</td><td class="c">25</td><td class="c">26</td><td class="c">2.032</td><td>Cốt lõi (qua BFS)</td></tr>
+<tr><td>Bitmask</td><td class="c">56</td><td class="c">1,5</td><td class="c">0</td><td class="c">18</td><td class="c">38</td><td class="c">2.336</td><td>Ngoài phạm vi</td></tr>
+<tr><td>Binary Indexed Tree</td><td class="c">54</td><td class="c">1,5</td><td class="c">1</td><td class="c">13</td><td class="c">40</td><td class="c">2.280</td><td>Ngoài phạm vi</td></tr>
+<tr><td>Recursion</td><td class="c">51</td><td class="c">1,4</td><td class="c">11</td><td class="c">24</td><td class="c">16</td><td class="c">1.662</td><td>Cốt lõi</td></tr>
+<tr><td>Hash Function</td><td class="c">48</td><td class="c">1,3</td><td class="c">4</td><td class="c">18</td><td class="c">26</td><td class="c">2.103</td><td>Ngoài phạm vi</td></tr>
+<tr><td>Geometry</td><td class="c">46</td><td class="c">1,2</td><td class="c">9</td><td class="c">20</td><td class="c">17</td><td class="c">1.708</td><td>Ngoài phạm vi</td></tr>
+</tbody></table>
+<p class="small">Rating trung vị chỉ tính trên các bài có rating. Nhãn Recursion, Memoization, DFS hay bị gán thiếu, nên số bài thật của các dạng này nhiều hơn con số trong bảng.</p>
+
+<!-- 4 -->
+<h2 id="s4" class="newpage">4. Kỹ thuật nào thường đi cùng nhau</h2>
+<p>Ma trận dưới đây đếm số bài mang cùng lúc hai nhãn kỹ thuật. Các nhãn nền như Array, String đã được bỏ ra để các cặp kỹ thuật hiện rõ hơn. Từ ma trận này, lộ trình rút ra hai thứ: <b>bài kết hợp</b> (vai trò C ở Phần 3) và <b>cặp cần đan xen</b> khi luyện.</p>
+<div style="max-width:560px;margin:0 auto">
+<!--#include file="charts/c5_cooccurrence.svg"-->
+</div>
+<h3 id="s4-1">4.1 Các cặp hay gặp nhất và ý nghĩa cho việc học</h3>
+<table class="compact">
+<thead><tr><th style="width:28%">Cặp kỹ thuật</th><th class="c" style="width:10%">Số bài</th><th>Ý nghĩa cho việc học</th></tr></thead>
+<tbody>
+<tr><td>Tree + DFS</td><td class="c">218</td><td>DFS là cách mặc định để xử lý cây; học cây cũng là luyện tư duy đệ quy</td></tr>
+<tr><td>Sorting + Greedy</td><td class="c">178</td><td>Phần lớn bài tham lam bắt đầu bằng việc sắp xếp theo một khóa phù hợp</td></tr>
+<tr><td>DFS + BFS</td><td class="c">175</td><td>Hai cách duyệt này thường thay nhau được; bạn cần biết khi nào bắt buộc dùng BFS (đường ngắn nhất trên đồ thị không trọng số)</td></tr>
+<tr><td>Bit Manipulation + DP</td><td class="c">91</td><td>Phần lớn là DP trên tập con (bitmask), thuộc nhóm ngoài phạm vi</td></tr>
+<tr><td>Graph + DFS / BFS</td><td class="c">81 / 77</td><td>Duyệt đồ thị là mở rộng của duyệt cây; nên học ngay sau cây</td></tr>
+<tr><td>Stack + Monotonic Stack</td><td class="c">75</td><td>Monotonic stack là stack luôn giữ các phần tử theo thứ tự tăng dần (hoặc giảm dần)</td></tr>
+<tr><td>DP + Greedy</td><td class="c">67</td><td>Cặp dễ nhầm nhất; cần tìm phản ví dụ để biết khi nào tham lam cho kết quả sai</td></tr>
+<tr><td>Greedy + Heap</td><td class="c">64</td><td>Heap giúp mỗi bước luôn lấy ra được phần tử tốt nhất hiện có</td></tr>
+<tr><td>Binary Search + Prefix Sum</td><td class="c">58</td><td>Khi các phần tử không âm, mảng prefix sum tăng dần nên có thể binary search trên mảng này</td></tr>
+<tr><td>Binary Search + Two Pointers</td><td class="c">57</td><td>Hai cách khai thác tính đơn điệu trên mảng đã sắp xếp</td></tr>
+<tr><td>Union Find + DFS/BFS</td><td class="c">54</td><td>Hai cách giải bài liên thông; union-find tiện hơn khi cạnh được thêm dần</td></tr>
+<tr><td>DP + Prefix Sum</td><td class="c">54</td><td>Prefix sum giúp tính phép chuyển trạng thái của DP nhanh hơn</td></tr>
+<tr><td>Binary Search + Greedy</td><td class="c">50</td><td>Mẫu binary search trên đáp án: đoán một đáp án, rồi dùng tham lam kiểm tra xem có làm được không</td></tr>
+</tbody></table>
+
+<!-- 5 -->
+<h2 id="s5" class="newpage">5. Bản đồ ưu tiên và quyết định phạm vi</h2>
+<p>Biểu đồ dưới đây giúp xác định chủ đề nào nên học trước. Mỗi điểm là một nhãn chủ đề. Trục ngang là mức phổ biến (tỷ lệ số bài mang nhãn, thang logarit). Trục dọc là độ khó điển hình (rating trung vị của các bài thi đấu mang nhãn). Góc <b>dưới phải</b> (hay gặp, dễ hơn) là nơi mỗi giờ học giúp giải được nhiều bài nhất. Góc <b>trên trái</b> (hiếm, khó) là phần nên gác lại trong 7 ngày.</p>
+<!--#include file="charts/c3_priority_map.svg"-->
+<h3 id="s5-1">5.1 Tiêu chí xếp mức ưu tiên</h3>
+<table class="compact">
+<thead><tr><th style="width:16%">Mức</th><th style="width:40%">Tiêu chí</th><th>Các chủ đề</th></tr></thead>
+<tbody>
+<tr><td><b style="color:#257de0">Cốt lõi</b></td><td>Phổ biến (thường ≥ 2,5% số bài) <i>hoặc</i> là tiền đề cho chủ đề phổ biến; độ khó điển hình ≤ khoảng 2.100; là kiến thức chuẩn trong phỏng vấn</td><td>Mảng, chuỗi, hash, sắp xếp, two pointers, sliding window, prefix sum, binary search, stack và monotonic stack, linked list, cây, BST, heap, greedy, khoảng, backtracking, đồ thị (DFS/BFS, topo, union-find, Dijkstra), DP (1D, lưới, knapsack, chuỗi, LIS), thiết kế CTDL cơ bản</td></tr>
+<tr><td><b style="color:#f47230">Mở rộng</b></td><td>Ít phổ biến hơn hoặc khó hơn một chút, nhưng học nhanh và hay xuất hiện trong phỏng vấn</td><td>Trie, mẹo thao tác bit, monotonic queue, lý thuyết số cơ bản (GCD, sàng nguyên tố), chia để trị (merge sort, quickselect), MST, DP trên cây</td></tr>
+<tr><td><b style="color:#00a888">Ngoài phạm vi</b></td><td>Tập trung ở dải trên 2.200, hoặc cần nhiều thời gian học kiến thức chuyên biệt, hoặc cả hai</td><td>Segment Tree, Fenwick (BIT), Ordered Set, DP bitmask, tổ hợp và số học modulo nâng cao, so khớp chuỗi (KMP, Z, rolling hash, suffix array), lý thuyết trò chơi, hình học, luồng cực đại, SCC/cầu/khớp, LCA/binary lifting, bài tương tác và ngẫu nhiên</td></tr>
+</tbody></table>
+
+<h3 id="s5-2">5.2 Vì sao có thể bỏ các chủ đề chuyên sâu</h3>
+<table class="compact">
+<thead><tr><th style="width:24%">Nhóm loại khỏi lộ trình</th><th class="c">Số bài</th><th class="c">Tỷ lệ Hard</th><th class="c">Rating trung vị</th><th>Lý do</th></tr></thead>
+<tbody>
+<tr><td>Segment Tree, BIT</td><td class="c">96</td><td class="c">76%</td><td class="c">2.320</td><td>Tập trung ở Hard nâng cao; cần 1–2 ngày riêng để học vững</td></tr>
+<tr><td>Ordered Set</td><td class="c">80</td><td class="c">56%</td><td class="c">2.136</td><td>Phần lớn thay được bằng heap hoặc binary search ở mức mục tiêu</td></tr>
+<tr><td>Bitmask (DP trạng thái)</td><td class="c">56</td><td class="c">68%</td><td class="c">2.336</td><td>Cần vững DP trước; nằm ở dải rating cao nhất</td></tr>
+<tr><td>Tổ hợp, lý thuyết số nâng cao</td><td class="c">161</td><td class="c">49%</td><td class="c">2.069</td><td>Kiến thức toán chuyên biệt (nghịch đảo modulo, Fermat); giữ phần cơ bản ở mức Mở rộng</td></tr>
+<tr><td>So khớp chuỗi, hàm băm</td><td class="c">72</td><td class="c">49%</td><td class="c">2.081</td><td>Ít bài; mỗi thuật toán chỉ dùng cho một dạng, khó đem sang bài khác</td></tr>
+<tr><td>Trò chơi, hình học, luồng, SCC, LCA, tương tác, ngẫu nhiên</td><td class="c">154</td><td class="c">—</td><td class="c">1.700–2.100</td><td>Mỗi nhóm có rất ít bài, nên một giờ học chỉ giúp giải thêm được vài bài</td></tr>
+</tbody></table>
+<p>Tỷ lệ bài có ít nhất một nhãn chuyên sâu theo dải rating: <b>6,0%</b> (dưới 1.400), <b>9,9%</b> (1.400–1.900), <b>19,6%</b> (1.900–2.200), <b>36,6%</b> (trên 2.200). Nếu bỏ nhóm này, bạn mất khoảng 1/5 vùng Hard mở đầu nhưng tiết kiệm được ít nhất 3–4 ngày học. Với thời gian 7 ngày, đây là lựa chọn hợp lý.</p>
+
+<!-- 6 -->
+<h2 id="s6" class="newpage">6. Thành phần của bài Hard mở đầu</h2>
+<p>Bảng dưới cho biết mỗi nhãn chiếm bao nhiêu phần trăm số bài trong từng dải rating, tính trên toàn bộ 2.392 bài có rating. Dải Hard mở đầu (1.900–2.200) và dải trên 2.200 khác nhau rõ nhất ở các nhãn chuyên sâu (in đậm ở cột cuối):</p>
+<table class="compact">
+<thead><tr><th>Nhãn (tỷ lệ % số bài trong dải)</th><th class="c">Dưới 1.400</th><th class="c">1.400–1.900</th><th class="c">1.900–2.200</th><th class="c">Trên 2.200</th></tr></thead>
+<tbody>
+<tr><td>Dynamic Programming</td><td class="c">0,7</td><td class="c">16,0</td><td class="c"><b>34,1</b></td><td class="c">41,6</td></tr>
+<tr><td>Binary Search</td><td class="c">3,0</td><td class="c">8,5</td><td class="c"><b>19,0</b></td><td class="c">16,7</td></tr>
+<tr><td>Greedy</td><td class="c">9,2</td><td class="c">20,2</td><td class="c">16,7</td><td class="c">13,6</td></tr>
+<tr><td>Prefix Sum</td><td class="c">4,4</td><td class="c">9,0</td><td class="c"><b>14,6</b></td><td class="c">13,3</td></tr>
+<tr><td>Heap (Priority Queue)</td><td class="c">2,8</td><td class="c">7,0</td><td class="c"><b>10,6</b></td><td class="c">7,7</td></tr>
+<tr><td>Graph</td><td class="c">0,3</td><td class="c">5,7</td><td class="c">9,0</td><td class="c">9,2</td></tr>
+<tr><td>Sliding Window</td><td class="c">3,0</td><td class="c">6,2</td><td class="c">5,6</td><td class="c">6,5</td></tr>
+<tr><td>Union Find</td><td class="c">0,1</td><td class="c">2,9</td><td class="c">4,2</td><td class="c">4,1</td></tr>
+<tr><td>Segment Tree</td><td class="c">0,6</td><td class="c">0,6</td><td class="c">3,2</td><td class="c"><b>9,9</b></td></tr>
+<tr><td>Number Theory</td><td class="c">2,6</td><td class="c">2,7</td><td class="c">4,2</td><td class="c"><b>8,5</b></td></tr>
+<tr><td>Bitmask</td><td class="c">0,0</td><td class="c">0,7</td><td class="c">1,6</td><td class="c"><b>6,5</b></td></tr>
+<tr><td>Combinatorics</td><td class="c">0,7</td><td class="c">1,0</td><td class="c">3,7</td><td class="c"><b>6,3</b></td></tr>
+<tr><td>Ordered Set</td><td class="c">0,7</td><td class="c">1,3</td><td class="c">2,6</td><td class="c"><b>4,8</b></td></tr>
+</tbody></table>
+<div class="box key"><span class="bt">Kết luận về Hard mở đầu</span>
+<p>Trong dải 1.900–2.200, kỹ thuật <b>cốt lõi</b> vẫn chiếm phần lớn: DP (34%), Binary Search (19%), Greedy (17%), Prefix Sum (15%), Heap (11%), Graph (9%). Các cặp kết hợp phổ biến nhất trong Hard ≤ 2.200 gồm: Graph với BFS/DFS, Graph với Heap và Shortest Path (Dijkstra), DP với Greedy, DP với Prefix Sum, Binary Search với Prefix Sum hoặc DP, Graph với Topological Sort, Graph với Union Find, Monotonic Stack, Binary Search với Sliding Window. Phần 3 sẽ chọn một <b>bài kết hợp</b> đại diện cho mỗi tổ hợp trên.</p></div>
+
+<!-- 7 -->
+<h2 id="s7" class="newpage">7. Xu hướng theo thời gian: bài kinh điển và bài mới</h2>
+<p>Repository được chia thành 4 giai đoạn theo ID. ID lớn hơn nghĩa là bài mới hơn (gần đúng theo thời gian ra đề). Bảng dưới ghi tỷ lệ % số bài mang mỗi nhãn trong từng giai đoạn.</p>
+<table class="compact">
+<thead><tr><th>Nhãn</th><th class="c">ID 1–1.000<br>(950 bài)</th><th class="c">ID 1.001–2.000<br>(859 bài)</th><th class="c">ID 2.001–3.000<br>(862 bài)</th><th class="c">ID trên 3.000<br>(1.040 bài)</th><th>Xu hướng</th></tr></thead>
+<tbody>
+<tr><td>Tree</td><td class="c"><b>12,2</b></td><td class="c">7,6</td><td class="c">5,1</td><td class="c">4,5</td><td>Giảm mạnh</td></tr>
+<tr><td>Two Pointers</td><td class="c"><b>10,4</b></td><td class="c">5,9</td><td class="c">6,4</td><td class="c">5,4</td><td>Giảm</td></tr>
+<tr><td>Backtracking</td><td class="c"><b>6,1</b></td><td class="c">3,3</td><td class="c">2,3</td><td class="c">0,8</td><td>Giảm mạnh</td></tr>
+<tr><td>Linked List</td><td class="c"><b>4,9</b></td><td class="c">1,7</td><td class="c">1,5</td><td class="c">0,7</td><td>Giảm mạnh</td></tr>
+<tr><td>Dynamic Programming</td><td class="c">18,1</td><td class="c">18,4</td><td class="c">17,5</td><td class="c">19,4</td><td>Ổn định, luôn ~18%</td></tr>
+<tr><td>Binary Search</td><td class="c">8,1</td><td class="c">9,7</td><td class="c">10,6</td><td class="c">9,5</td><td>Ổn định</td></tr>
+<tr><td>Greedy</td><td class="c">7,9</td><td class="c">14,0</td><td class="c"><b>17,2</b></td><td class="c">13,1</td><td>Tăng</td></tr>
+<tr><td>Prefix Sum</td><td class="c">3,2</td><td class="c">7,2</td><td class="c">8,5</td><td class="c"><b>10,5</b></td><td>Tăng mạnh</td></tr>
+<tr><td>Enumeration</td><td class="c">1,2</td><td class="c">2,1</td><td class="c">6,3</td><td class="c"><b>7,7</b></td><td>Tăng mạnh</td></tr>
+<tr><td>Bit Manipulation</td><td class="c">6,7</td><td class="c">7,3</td><td class="c">8,0</td><td class="c">9,6</td><td>Tăng nhẹ</td></tr>
+<tr><td>Number Theory</td><td class="c">0,6</td><td class="c">1,7</td><td class="c">4,3</td><td class="c">4,6</td><td>Tăng</td></tr>
+<tr><td>Segment Tree</td><td class="c">1,6</td><td class="c">0,8</td><td class="c">2,3</td><td class="c">4,3</td><td>Tăng</td></tr>
+</tbody></table>
+<div class="box dsa"><span class="bt">Hệ quả cho lộ trình</span>
+<ul>
+<li><b>Bài nguyên mẫu nên lấy từ vùng kinh điển</b> (ID thấp). Các bài này có đề ngắn gọn, quen thuộc trong phỏng vấn và có sẵn notebook tiếng Việt.</li>
+<li><b>Bài kiểm tra chuyển giao nên lấy từ vùng mới</b> (ID trên 2.000, có rating). Chuyển giao là khả năng giải được bài chưa gặp. Nhiều khả năng bạn chưa xem lời giải của các bài này, và rating cho biết độ khó chính xác hơn.</li>
+<li><b>Prefix Sum, Greedy, Enumeration</b> xuất hiện ngày càng nhiều trong đề mới, nên cần luyện kỹ hơn mức mà các danh sách phỏng vấn cũ gợi ý.</li>
+</ul></div>
+
+<!-- 8 -->
+<h2 id="s8" class="newpage">8. Độ bao phủ khái niệm theo lộ trình</h2>
+<p>Sau mỗi ngày học, bạn đã có đủ khái niệm cho bao nhiêu bài? Bảng dưới tính, cho từng ngày, tỷ lệ bài trong repository có <i>mọi</i> nhãn đều thuộc phần bạn đã học tính đến hết ngày đó. Thứ tự học theo bản đã chỉnh ở Tài liệu 2.2, Mục 10: quy hoạch động ở ngày 5, đồ thị ở ngày 6.</p>
+<!--#include file="charts/c4_coverage.svg"-->
+<table class="compact">
+<thead><tr><th>Sau ngày</th><th>Khái niệm thêm vào</th><th class="c">Easy</th><th class="c">Medium</th><th class="c">Hard ≤ 2.200</th><th class="c">Hard &gt; 2.200</th><th class="c">Toàn repo</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Mảng, chuỗi, hash, đếm, sắp xếp, toán cơ bản, two pointers, prefix sum</td><td class="c">59,1%</td><td class="c">21,8%</td><td class="c">4,0%</td><td class="c">3,4%</td><td class="c">26,0%</td></tr>
+<tr><td>2</td><td>Sliding window, stack và monotonic stack, binary search, queue</td><td class="c">65,4%</td><td class="c">31,2%</td><td class="c">8,9%</td><td class="c">7,7%</td><td class="c">33,8%</td></tr>
+<tr><td>3</td><td>Đệ quy, linked list, cây, BST, DFS, BFS, memoization</td><td class="c">71,8%</td><td class="c">40,0%</td><td class="c">12,5%</td><td class="c">9,2%</td><td class="c">40,9%</td></tr>
+<tr><td>4</td><td>Backtracking, heap, greedy, thiết kế, chia để trị</td><td class="c">80,9%</td><td class="c">59,4%</td><td class="c">23,0%</td><td class="c">19,5%</td><td class="c">55,8%</td></tr>
+<tr><td>5</td><td>Quy hoạch động (1D, lưới, knapsack, LIS, LCS, DP trên cây)</td><td class="c">82,6%</td><td class="c">73,1%</td><td class="c">51,6%</td><td class="c">40,6%</td><td class="c">69,1%</td></tr>
+<tr><td>6</td><td>Đồ thị, topo sort, union-find, đường ngắn nhất, MST, trie, bit, lý thuyết số cơ bản</td><td class="c"><b>89,9%</b></td><td class="c"><b>85,0%</b></td><td class="c"><b>69,4%</b></td><td class="c">58,3%</td><td class="c"><b>81,2%</b></td></tr>
+</tbody></table>
+<div class="box warn"><span class="bt">Cách hiểu đúng các con số</span><p>Độ bao phủ khái niệm là <b>giới hạn trên</b>. Con số này cho biết bài có đòi hỏi kiến thức chưa học hay không, chứ không cho biết bạn có giải được hay không. Việc giải được còn tùy vào mức độ luyện tập (Phần 4, Phần 5) và chất lượng bộ bài được chọn (Phần 3). Đưa DP lên ngày 5 làm độ bao phủ Hard ≤ 2.200 ở cuối ngày 5 tăng từ 33% lên <b>52%</b> (theo thứ tự dự thảo ở Tài liệu 1.2, Mục 15.3, DP nằm ở ngày 6). Học DP sớm hơn một ngày cũng cho bạn thêm một ngày để ôn DP ngay trong khóa.</p></div>
+
+<!-- 9 -->
+<h2 id="s9" class="newpage">9. Kết luận và đầu vào cho Phần 3</h2>
+<h3 id="s9-1">9.1 Các quyết định rút ra từ dữ liệu</h3>
+<table>
+<thead><tr><th style="width:4%">#</th><th style="width:44%">Quyết định</th><th>Căn cứ dữ liệu</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Định nghĩa “Hard mở đầu” là rating <b>1.900–2.200</b>, gồm cả Medium khó</td><td>Nhãn độ khó chồng lấn; dải này gồm 205 Hard và 173 Medium</td></tr>
+<tr><td>2</td><td>Đưa quy hoạch động lên ngày 5 và dành thời lượng lớn nhất cho nó</td><td>DP chiếm 18% repo và 34% vùng Hard mở đầu</td></tr>
+<tr><td>3</td><td>Loại Segment Tree, BIT, Ordered Set, Bitmask, tổ hợp và số học nâng cao, so khớp chuỗi khỏi lộ trình</td><td>Tập trung ở dải trên 2.200: chiếm 37% dải đó, 20% dải 1.900–2.200 và chỉ 10% dải 1.400–1.900</td></tr>
+<tr><td>4</td><td>Học Linked List nhanh, gộp với đệ quy</td><td>82 bài, rating trung vị 1.428, đang giảm dần trong đề mới</td></tr>
+<tr><td>5</td><td>Tăng thời lượng cho Prefix Sum, Greedy, Binary Search trên đáp án</td><td>Xuất hiện ngày càng nhiều trong đề mới; hay được kết hợp trong vùng Hard mở đầu</td></tr>
+<tr><td>6</td><td>Đan xen các cặp hay đi cùng nhau: Sorting/Greedy, Greedy/Heap, DP/Greedy, Binary Search/Prefix Sum, DFS/BFS/Union-Find</td><td>Ma trận đồng xuất hiện (Mục 4)</td></tr>
+<tr><td>7</td><td>Loại 15 bài Pandas; khi chọn bài, dùng độ khó LeetCode hiện tại cho 19 bài lệch nhãn</td><td>Làm sạch dữ liệu (Mục 1.2)</td></tr>
+</tbody></table>
+
+<h3 id="s9-2">9.2 Tiêu chí chọn bài cho Phần 3</h3>
+<table class="compact">
+<thead><tr><th style="width:20%">Vai trò bài</th><th>Dải rating hoặc độ khó ưu tiên</th><th>Nguồn ưu tiên</th></tr></thead>
+<tbody>
+<tr><td><b>P</b> – Nguyên mẫu</td><td>Easy, hoặc Medium dưới khoảng 1.700</td><td>ID kinh điển, có notebook tiếng Việt, nằm trong các danh sách phỏng vấn phổ biến</td></tr>
+<tr><td><b>I</b> – Đồng cấu</td><td>Medium khoảng 1.400–1.800</td><td>Cùng cách giải nhưng khác bề mặt với P; ưu tiên có notebook</td></tr>
+<tr><td><b>D</b> – Phân biệt</td><td>Medium khoảng 1.500–1.900</td><td>Có tín hiệu giống P nhưng cần kỹ thuật khác</td></tr>
+<tr><td><b>C</b> – Kết hợp</td><td>Rating khoảng 1.900–2.200 (Hard mở đầu)</td><td>Kết hợp các cặp ở Mục 4 và Mục 6</td></tr>
+<tr><td>Bài kiểm tra chuyển giao (Phần 5)</td><td>Theo dải mục tiêu của từng ngày</td><td>ID trên 2.000, có rating, bạn chưa gặp</td></tr>
+</tbody></table>
+
+<h3 id="s9-3">9.3 Bộ dữ liệu đi kèm</h3>
+<p>File <code>_src/data/dsa_3711_tags.csv</code> trong repository giáo trình có đủ 3.711 dòng. Các cột gồm: id, tên bài, độ khó theo danh mục, độ khó LeetCode hiện tại, rating, nguồn cuộc thi, các nhãn, có notebook không, đường dẫn notebook, dòng “Chủ đề” trong notebook. File <code>_src/data/node_stats.json</code> chứa số liệu theo từng nút kiến thức của Tài liệu 2.2. Các script sinh ra số liệu và biểu đồ trong tài liệu này nằm trong <code>_src/scripts/</code>.</p>
+
+</body>
+</html>

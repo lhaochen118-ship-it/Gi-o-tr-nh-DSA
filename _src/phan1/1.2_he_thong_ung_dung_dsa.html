@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hệ thống phương pháp học thần tốc ứng dụng cho lộ trình DSA 7 ngày</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<section class="cover">
+  <div class="top">
+    <div class="series">Lộ trình DSA cấp tốc 7 ngày · Phần 1 – Cơ sở khoa học · Tài liệu 1.2</div>
+    <h1>Hệ thống phương pháp học thần tốc ứng dụng cho lộ trình DSA 7 ngày</h1>
+    <div class="subtitle">Từ nghiên cứu đến cách học từng ngày: mô hình 4 trụ cột, vòng lặp học một dạng bài, giao thức giải bài, thang gợi ý, lịch ôn giãn cách, cách trộn bài đan xen, biểu mẫu và khung 7 ngày ở mức phương pháp.</div>
+  </div>
+  <div class="boxes">
+    <div class="box"><h4>Nội dung tài liệu</h4>
+      <ul>
+        <li>Nên dùng, ghép và bỏ phương pháp nào, kèm lý do</li>
+        <li>Cách chọn bài dựa trên nghiên cứu (đầu vào cho Phần 3)</li>
+        <li>Cách học, giải bài, ôn tập, chi tiết đến từng phút</li>
+        <li>Biểu mẫu: thẻ dạng bài, sổ lỗi, nhật ký ngày, thẻ ghi nhớ</li>
+        <li>Lịch một ngày chuẩn và khung 7 ngày (đầu vào cho Phần 4)</li>
+      </ul></div>
+    <div class="box"><h4>Bạn cần</h4>
+      <ul>
+        <li>Viết được chương trình cơ bản bằng một ngôn ngữ (nên dùng Python, hoặc C++/Java nếu bạn đã quen)</li>
+        <li>Có khoảng 8–9,5 giờ học tập trung mỗi ngày, liền 7 ngày</li>
+        <li>Luyện trên LeetCode; có giấy hoặc bảng để vẽ; có Anki</li>
+      </ul></div>
+    <div class="box"><h4>Liên kết với các phần sau</h4>
+      <ul>
+        <li>Phần 2: Bản đồ kiến thức DSA</li>
+        <li>Phần 3: Danh sách bài trọng điểm</li>
+        <li>Phần 4: Lộ trình chi tiết 7 ngày</li>
+        <li>Phần 5: Chiến lược ôn tập và kiểm tra</li>
+      </ul></div>
+    <div class="box"><h4>Cơ sở</h4>
+      <p style="margin:0">Mọi quy tắc trong tài liệu đều dựa trên các nghiên cứu đã tổng hợp ở <b>Tài liệu 1.1</b>. Tên tác giả và năm trong ngoặc dùng để tra nguồn ở Mục 10 của Tài liệu 1.1. Các ngưỡng số (phút, phần trăm) là <i>tham số thiết kế</i>, được chọn dựa trên nghiên cứu và kinh nghiệm luyện thuật toán. Bạn có thể chỉnh lại theo số liệu học của chính mình.</p></div>
+  </div>
+  <div class="foot">Phiên bản 1.0 · 29/11/2026 · Biên soạn: Claude (Anthropic) theo yêu cầu của người học. Các mã bài LeetCode ở đây chỉ để minh họa phương pháp. Danh sách chính thức sẽ được chốt ở Phần 3 sau khi phân tích kho bài tập (repository).</div>
+</section>
+
+<section class="toc">
+  <h2>Mục lục</h2>
+  <ol id="toc-list"></ol>
+</section>
+
+<!-- ===================== 0 ===================== -->
+<h2 id="s0">0. Toàn cảnh hệ thống: mô hình 4 trụ cột</h2>
+<p class="lead">Trang này tóm tắt toàn bộ hệ thống. Mục tiêu sau 7 ngày là <b>giải được bài chưa từng gặp</b>, không phải giải thật nhiều bài. Mọi việc trong ngày đều phục vụ ít nhất một trong bốn trụ cột dưới đây. Cả bốn trụ cột đều dựa trên những cách học đã được thực nghiệm kiểm chứng, ở mức bằng chứng A hoặc B.</p>
+<div class="pillars">
+  <div class="pillar"><h4><span class="tag">Trụ 1</span>Lược đồ</h4>
+    <ul><li>Dựng bản đồ toàn cảnh trước, đi vào chi tiết sau (Tse và cs., 2007)</li><li>Mỗi dạng được học qua một bộ bài: nguyên mẫu, đồng cấu, phân biệt, kết hợp</li><li>Mỗi dạng được tóm lại trong một thẻ dạng bài, ghi lược đồ của dạng (khung để nhận ra và giải cả loại bài)</li><li>Khái niệm mới thì học qua ví dụ mẫu có nhãn mục tiêu con</li></ul></div>
+  <div class="pillar"><h4><span class="tag">Trụ 2</span>Truy xuất và giãn cách</h4>
+    <ul><li>Ôn bằng cách tự nhớ lại, không nhìn tài liệu: viết lại, giải lại, giải thích lại</li><li>Giãn cách: ôn lại sau 1 ngày, 3 ngày, 6 ngày (D+1, D+3, D+6), rồi tiếp tục ôn sau khóa</li><li>Học lại liên tiếp: một bài chỉ tính là đã nắm khi bạn đạt ở 3 buổi khác nhau</li><li>Thẻ Anki/FSRS cho các mẩu kiến thức nhỏ nhất</li></ul></div>
+  <div class="pillar"><h4><span class="tag">Trụ 3</span>Phân biệt và chuyển giao</h4>
+    <ul><li>Đan xen: trộn lẫn các dạng dễ nhầm, ẩn tên bài và tag</li><li>Bài tập nhận diện dạng trong 60 giây mỗi ngày</li><li>Câu hỏi “nếu… thì…” để xác định ranh giới: dạng này dùng được đến đâu</li><li>Luyện chuyển giao bằng bài chưa gặp, bài Hard mở đầu, mock có bấm giờ</li></ul></div>
+  <div class="pillar"><h4><span class="tag">Trụ 4</span>Nền tảng sinh học</h4>
+    <ul><li>Ngủ 7,5–9 giờ, giờ giấc cố định, không thức trắng</li><li>Block 50/10 (học 50 phút, nghỉ 10 phút), lúc nghỉ không nhìn màn hình</li><li>Vận động 25–35 phút, khoảng 4 giờ sau block sáng</li><li>Mỗi lúc chỉ làm một việc, điện thoại để ngoài phòng</li></ul></div>
+</div>
+<div class="crossbar"><b>Hai yếu tố có mặt ở cả bốn trụ: siêu nhận thức và hỗ trợ giảm dần.</b> Siêu nhận thức là tự theo dõi xem mình có đang đi đúng hướng không. Bạn giải mọi bài theo giao thức UMPIRE+ (Mục 5) và thang gợi ý 5 cấp. Sổ lỗi ghi cả độ tự tin của bạn. Tiến bộ được đo bằng kết quả làm bài thật: giải bài chưa gặp, có bấm giờ, chấm vào hôm sau. Hỗ trợ giảm dần: ngày 1–2 học qua ví dụ mẫu, ngày 3–5 tự thử trước trong thời gian giới hạn, ngày 6–7 tự giải hoàn toàn.</div>
+
+<div class="box key"><span class="bt">Ba quy trình dùng hằng ngày (mỗi quy trình có một mục riêng)</span>
+<ol style="margin-bottom:0">
+<li><b>Vòng lặp 7 bước</b> để học một dạng mới (Mục 4): khoảng 50–100 phút cho mỗi dạng.</li>
+<li><b>Giao thức UMPIRE+</b> để giải một bài bất kỳ (Mục 5), kèm <b>thang gợi ý 5 cấp</b> và giới hạn thời gian (Mục 6).</li>
+<li><b>Hàng đợi ôn tập</b> theo lịch giãn cách và học lại liên tiếp (Mục 7), đi cùng <b>bộ bài trộn</b> đan xen (Mục 8).</li>
+</ol></div>
+
+<!-- ===================== 1 ===================== -->
+<h2 id="s1" class="newpage">1. Những khó khăn khi học DSA dưới góc nhìn khoa học học tập</h2>
+<h3 id="s1-1">1.1 Bốn năng lực cần đạt</h3>
+<table>
+<thead><tr><th style="width:15%">Năng lực</th><th style="width:19%">Về mặt nhận thức</th><th style="width:22%">Dấu hiệu đã đạt</th><th style="width:24%">Cách luyện chính</th><th>Cách kiểm tra</th></tr></thead>
+<tbody>
+<tr><td><b>K1</b> Hiểu bản chất cấu trúc dữ liệu và thuật toán</td><td>Mô hình tinh thần (hình dung được bên trong chạy ra sao), kiến thức khái niệm</td><td>Giải thích được bất biến (điều luôn đúng sau mỗi bước), trade-off (đánh đổi) và vì sao độ phức tạp lại như vậy</td><td>Ví dụ mẫu, trực quan hóa có tương tác, tự giải thích, dạy lại</td><td>Câu hỏi “vì sao”, “nếu… thì…”; chạy tay trên ví dụ</td></tr>
+<tr><td><b>K2</b> Ghi nhớ thuật toán và template</td><td>Kiến thức thủ tục, đóng khối (nhớ cả cụm code như một mẩu)</td><td>Viết đúng template trong 3–5 phút, không cần tra</td><td>Truy xuất (tự nhớ lại, không nhìn tài liệu), giãn cách, drill từng phần, bài Parsons</td><td>Viết từ trang trắng có bấm giờ</td></tr>
+<tr><td><b>K3</b> Nhận diện dạng bài</td><td>Phân loại theo cấu trúc sâu (theo cách giải, không theo câu chữ của đề)</td><td>Đọc đề trong 1–2 phút là nêu được dạng và tín hiệu nhận diện</td><td>Đan xen, so sánh bộ bài, luyện phân loại</td><td>Bài tập nhận diện dạng trong 60 giây</td></tr>
+<tr><td><b>K4</b> Vận dụng vào bài chưa gặp</td><td>Chuyển giao gần và trung bình (giải được bài mới hơi khác hoặc khá khác bài đã học), chiến lược giải bài</td><td>Giải bài chưa gặp trong giới hạn thời gian</td><td>UMPIRE+, thử trước, bài kết hợp, mock</td><td>Giải bài chưa gặp, không dùng gợi ý từ cấp 3 trở lên</td></tr>
+</tbody></table>
+
+<h3 id="s1-2">1.2 Thang 6 cấp kỹ năng trong mỗi dạng bài</h3>
+<p>Thang này cho biết bạn đang ở mức nào với từng dạng. Thang dựa trên lý thuyết dạy lập trình của Xie và cộng sự (2019): đọc code trước rồi mới viết, hiểu code làm gì rồi mới học template. Hai cấp cuối (phân biệt, kết hợp) được bổ sung dựa trên nghiên cứu về so sánh tình huống và chuyển giao.</p>
+<table class="compact">
+<thead><tr><th style="width:8%">Cấp</th><th style="width:24%">Tên</th><th>Bạn làm được</th><th style="width:24%">Cách luyện</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>Đọc và chạy tay</td><td>Dự đoán đúng trạng thái từng bước khi chạy lời giải mẫu trên ví dụ nhỏ</td><td>Chạy tay, vẽ trạng thái</td></tr>
+<tr><td class="c">2</td><td>Giải thích</td><td>Nói được ý tưởng trong 1–2 câu, nêu bất biến và độ phức tạp</td><td>Tự trả lời 4 câu hỏi giải thích</td></tr>
+<tr><td class="c">3</td><td>Tái tạo template</td><td>Viết lại lời giải hoặc template từ trang trắng</td><td>Đóng tài liệu rồi viết lại; drill</td></tr>
+<tr><td class="c">4</td><td>Áp dụng vào bài đồng cấu</td><td>Giải bài khác bề ngoài nhưng cùng bản chất, không cần gợi ý</td><td>Bài đồng cấu, so sánh với nguyên mẫu</td></tr>
+<tr><td class="c">5</td><td>Phân biệt</td><td>Biết khi nào <i>không</i> dùng dạng này và chuyển sang dạng khác</td><td>Bài phân biệt, bộ bài trộn, nhận diện dạng</td></tr>
+<tr><td class="c">6</td><td>Kết hợp</td><td>Ghép 2–3 dạng trong một bài (Hard mở đầu)</td><td>Bài kết hợp, mock</td></tr>
+</tbody></table>
+<p><b>Mục tiêu cuối ngày 7:</b> đạt cấp 5 ở mọi dạng cốt lõi và cấp 6 ở một số dạng.</p>
+
+<h3 id="s1-3">1.3 Bảy khó khăn thường gặp của người mới học DSA và cách khắc phục</h3>
+<table>
+<thead><tr><th style="width:24%">Khó khăn</th><th style="width:30%">Nguyên nhân</th><th>Cách khắc phục trong hệ thống</th></tr></thead>
+<tbody>
+<tr><td>“Đọc lời giải thì hiểu nhưng không tự nghĩ ra được”</td><td>Lời giải đọc thấy trôi chảy nên bạn tưởng mình đã hiểu. Thực ra bạn chưa từng tự nghĩ ra lời giải và cũng chưa luyện nhớ lại (Koriat &amp; Bjork, 2005)</td><td>Thử trước; đóng lời giải rồi viết lại; giải lại vào D+1</td></tr>
+<tr><td>“Không biết bài này dùng kỹ thuật gì”</td><td>Bạn xếp loại bài theo bề ngoài (Chi và cs., 1981). Do chỉ làm liền nhiều bài cùng dạng (học khối), bạn chưa bao giờ phải tự chọn kỹ thuật</td><td>Đan xen; bảng tín hiệu nhận diện; bài tập nhận diện dạng 60 giây</td></tr>
+<tr><td>“Học xong vài ngày là quên”</td><td>Không ôn rải ra nhiều ngày (giãn cách), không tự nhớ lại (truy xuất)</td><td>Hàng đợi D+1, D+3, D+6; Anki/FSRS</td></tr>
+<tr><td>“Hay sai off-by-one, sai trường hợp biên”</td><td>Chưa nắm rõ bất biến; template chưa thuộc thành một khối</td><td>Template kèm bất biến; checklist test biên; drill</td></tr>
+<tr><td>“Bí đệ quy và quy hoạch động”</td><td>Bản thân nội dung đã khó (tải nội tại cao), và bạn chưa hình dung được bên trong chạy ra sao (chưa có mô hình tinh thần)</td><td>Ví dụ mẫu có nhãn mục tiêu con; vẽ cây đệ quy; học theo thứ tự đệ quy, rồi memo, rồi bảng</td></tr>
+<tr><td>“Kẹt một bài quá lâu”</td><td>Bạn không tự theo dõi xem cách làm có hiệu quả không để kịp đổi hướng (thiếu kiểm soát siêu nhận thức; Schoenfeld, 1985)</td><td>Giới hạn thời gian; thang gợi ý; cứ 10 phút dừng ở một điểm kiểm soát để tự hỏi</td></tr>
+<tr><td>“Thuộc code nhưng đổi đề một chút là chịu”</td><td>Nhớ từng dòng code thay vì nhớ kế hoạch giải (Soloway &amp; Ehrlich, 1984)</td><td>4 câu hỏi bản chất; bài phân biệt; câu hỏi “nếu… thì…”</td></tr>
+</tbody></table>
+
+<!-- ===================== 2 ===================== -->
+<h2 id="s2" class="newpage">2. Chọn và kết hợp các phương pháp</h2>
+<h3 id="s2-1">2.1 Các phương pháp chính</h3>
+<table>
+<thead><tr><th style="width:22%">Phương pháp</th><th style="width:40%">Vì sao hợp với DSA</th><th>Dùng ở đâu trong hệ thống</th></tr></thead>
+<tbody>
+<tr><td>Luyện truy xuất <span class="badge A">A</span></td><td>Tự nhớ lại mà không nhìn tài liệu. Hiệu quả nhất với K2 và K4. LeetCode chấm ngay nên bạn biết đúng sai liền</td><td>Khởi động sáng, bước 5 của vòng lặp, giải lại, Anki</td></tr>
+<tr><td>Giãn cách, học lại liên tiếp <span class="badge A">A</span></td><td>Ôn rải ra nhiều ngày thay vì dồn một lúc. Cách này giúp nhớ lâu những gì học trong 7 ngày, và các lần ôn sau tốn ít thời gian hơn</td><td>Hàng đợi ôn D+1, D+3, D+6; tiêu chí 3 buổi đạt</td></tr>
+<tr><td>Ví dụ mẫu và giảm dần hỗ trợ <span class="badge A">A</span></td><td>Rút ngắn thời gian làm quen với các khái niệm khó: đệ quy, quy hoạch động, đồ thị</td><td>Bước 3 của vòng lặp; mức hỗ trợ giảm theo ngày</td></tr>
+<tr><td>Tự giải thích <span class="badge A">A</span></td><td>Cho thấy bạn hiểu bản chất hay chỉ thuộc lời giải (K1)</td><td>Bốn câu hỏi bắt buộc ở bước 4</td></tr>
+<tr><td>So sánh tình huống <span class="badge AB">A/B</span></td><td>Một bài chưa đủ để chuyển giao (giải được bài lạ). Cần đặt từng cặp bài cạnh nhau để so sánh (Gick &amp; Holyoak, 1983)</td><td>Bộ bài nguyên mẫu, đồng cấu, phân biệt, kết hợp (Mục 3)</td></tr>
+<tr><td>Đan xen <span class="badge AB">A/B</span></td><td>Các dạng bị trộn lẫn nên bạn phải tự chọn kỹ thuật cho từng bài (K3). Hiệu quả nhất khi trộn các dạng dễ nhầm</td><td>Bộ bài trộn hằng ngày từ ngày 2 (Mục 8)</td></tr>
+<tr><td>Dạy rõ chiến lược giải bài <span class="badge B">B</span></td><td>Người mới thường giải hỏng vì không tự kiểm soát được quá trình giải (Loksa và cs., 2016)</td><td>Giao thức UMPIRE+ (Mục 5)</td></tr>
+<tr><td>Luyện tập có chủ đích, học đến thành thạo <span class="badge AB">A/B</span></td><td>Tập trung vào điểm yếu. Phải đạt tiêu chí rõ ràng rồi mới học tiếp chủ đề dựa trên nó</td><td>Sổ lỗi, block 5 dành cho điểm yếu, ngưỡng chỉ số (Mục 16)</td></tr>
+<tr><td>Ngủ, nghỉ, vận động <span class="badge A">A</span>/<span class="badge B">B</span></td><td>Trí nhớ được củng cố trong lúc nghỉ và lúc ngủ. Thiếu ngủ làm giảm rõ khả năng ghi nhận kiến thức mới (mã hóa)</td><td>Lịch ngày chuẩn (Mục 14)</td></tr>
+</tbody></table>
+
+<h3 id="s2-2">2.2 Phương pháp chỉ dùng khi đủ điều kiện</h3>
+<table class="compact">
+<thead><tr><th style="width:24%">Phương pháp</th><th>Chỉ dùng khi</th><th style="width:34%">Vì sao phải giới hạn</th></tr></thead>
+<tbody>
+<tr><td>Thử trước, thất bại có ích</td><td>Dạng bài suy ra được từ kiến thức đã học; thời gian thử có giới hạn</td><td>Với khái niệm hoàn toàn mới, tự mò mà không có hướng dẫn rất tốn thời gian (Kirschner và cs., 2006)</td></tr>
+<tr><td>Ví dụ mẫu đầy đủ</td><td>Dạng mới hoặc khi tỷ lệ dùng gợi ý cấp 3 trở lên vượt 40%</td><td>Khi đã có nền, đọc ví dụ mẫu đầy đủ lại kém hiệu quả hơn (hiệu ứng đảo ngược chuyên môn; Kalyuga và cs., 2003)</td></tr>
+<tr><td>Trực quan hóa, công cụ mô phỏng</td><td>Cấu trúc dữ liệu mới; chỉ dùng theo cách tự dự đoán trước rồi mới bấm chạy</td><td>Chỉ ngồi xem thì gần như không có tác dụng (Hundhausen và cs., 2002)</td></tr>
+<tr><td>Pomodoro 25/5</td><td>Nội dung rất khó hoặc khi mất tập trung; mặc định dùng 50/10</td><td>Các nghiên cứu cho kết quả chưa thống nhất (Biwer và cs., 2023; Smits và cs., 2025)</td></tr>
+<tr><td>AI tạo sinh</td><td>AI làm gia sư, chỉ gợi ý, không đưa lời giải (Mục 13)</td><td>Nếu dùng không giới hạn, người học thực tế học được ít hơn (Bastani và cs., 2025)</td></tr>
+</tbody></table>
+
+<h3 id="s2-3">2.3 Những cách học bị loại và lý do</h3>
+<ul>
+<li><b>Đọc lại, tô đậm, xem lại video bài giảng</b> khi dùng làm cách ôn: ít tác dụng, lại dễ khiến bạn tưởng mình đã nắm vững (ảo tưởng năng lực; Dunlosky và cs., 2013).</li>
+<li><b>Giải nhiều bài trùng bản chất:</b> không giúp bạn giải bài lạ tốt hơn, lại lấy mất thời gian của bài phân biệt và bài kết hợp.</li>
+<li><b>Học khối kéo dài cả ngày cho một chủ đề:</b> lúc luyện thì làm đúng nhiều, nhưng về sau chọn kỹ thuật kém đi rõ rệt (Rohrer &amp; Taylor, 2007).</li>
+<li><b>Thức khuya bù giờ:</b> hôm sau bạn học bài mới kém đi (Yoo và cs., 2007).</li>
+<li><b>Học theo “phong cách học”</b> và <b>trò chơi luyện não</b>: không có bằng chứng (Pashler và cs., 2008; Simons và cs., 2016).</li>
+</ul>
+
+<h3 id="s2-4">2.4 Các phương pháp bổ trợ và xung đột nhau</h3>
+<div class="grid2">
+<div class="card"><h5>Các cặp bổ trợ nhau</h5><ul>
+<li><b>Truy xuất × giãn cách</b> ghép lại thành học lại liên tiếp, giúp nhớ lâu hơn dùng riêng từng cách.</li>
+<li><b>Đan xen × so sánh</b> giúp bạn thấy rõ ranh giới giữa các dạng.</li>
+<li><b>Ví dụ mẫu × nhãn mục tiêu con × chạy tay</b> giúp hiểu nhanh mà vẫn phải tự suy nghĩ.</li>
+<li><b>Thử trước × lỗi dự đoán × sổ lỗi</b> giúp mỗi lần sai đều được ghi lại và nhớ lâu.</li>
+<li><b>Ủ bài khó × giấc ngủ:</b> tối đọc đề, sáng hôm sau dễ tìm ra lời giải hơn.</li>
+</ul></div>
+<div class="card"><h5>Chỗ xung đột và cách xử lý</h5><ul>
+<li><b>Ví dụ mẫu hay thử trước?</b> Tùy <i>độ mới</i> của dạng: mới hoàn toàn thì xem ví dụ mẫu trước; suy ra được từ kiến thức cũ thì thử trước.</li>
+<li><b>Học khối hay đan xen?</b> Tùy <i>giai đoạn</i>: mới học thì làm liền 2–3 bài cùng dạng (học khối), sau đó chuyển sang đan xen.</li>
+<li><b>Tốc độ hay độ sâu?</b> Dùng giới hạn thời gian và thang gợi ý: học sâu nhưng trong khung thời gian cố định.</li>
+<li><b>Học mới hay ôn?</b> Ôn trước, học mới sau (phần khởi động buổi sáng luôn dành cho ôn), vì ôn là việc dễ bị bỏ qua nhất.</li>
+</ul></div>
+</div>
+
+<!-- ===================== 3 ===================== -->
+<h2 id="s3" class="newpage">3. Nguyên tắc chọn bài cho mỗi dạng (đầu vào cho Phần 3)</h2>
+<p>Mỗi dạng cần một bộ bài chứ không chỉ một bài. Ý “học sâu một bài để nắm cả dạng” chỉ đúng một phần. Nghiên cứu về mã hóa loại suy (Gick &amp; Holyoak, 1983; Gentner và cs., 2003; Alfieri và cs., 2013) cho thấy người học chỉ rút ra được lược đồ khái quát (khung giải chung cho cả dạng) khi <b>so sánh ít nhất hai trường hợp</b>. Ranh giới áp dụng thì học qua <b>ví dụ gần trúng</b>: bài giống bề ngoài nhưng khác bản chất (Winston, 1970). Vì vậy mỗi dạng được học qua một bộ bài gồm bốn vai trò:</p>
+<table>
+<thead><tr><th style="width:15%">Vai trò</th><th style="width:30%">Giúp bạn điều gì</th><th style="width:30%">Tiêu chí chọn</th><th>Tương ứng yêu cầu ban đầu</th></tr></thead>
+<tbody>
+<tr><td><b>P</b> – Nguyên mẫu</td><td>Dựng lược đồ; thấy rõ cơ chế khi ít thứ gây nhiễu nhất</td><td>Cấu trúc gọn; bất biến dễ thấy; có sẵn lời giải brute force tự nhiên để so sánh; template dùng lại được; độ khó Easy đến Medium; hay gặp</td><td>Bài trọng điểm (học kiến thức mới)</td></tr>
+<tr><td><b>I</b> – Đồng cấu</td><td>So sánh để rút ra cái chung, tách bản chất khỏi bề ngoài</td><td>Khác bề ngoài (ngữ cảnh, kiểu dữ liệu) nhưng cùng cấu trúc sâu; template chỉ khác đúng một điểm</td><td>Bài tương tự để củng cố</td></tr>
+<tr><td><b>D</b> – Phân biệt</td><td>Thấy ranh giới: khi nào dùng được, khi nào không</td><td>Giống bề ngoài nhưng phải dùng kỹ thuật khác, hoặc không thỏa điều kiện áp dụng của P</td><td>Bài biến thể để mở rộng vận dụng</td></tr>
+<tr><td><b>C</b> – Kết hợp</td><td>Ghép các kỹ thuật với nhau; luyện chuyển giao xa hơn</td><td>Kết hợp 2–3 kỹ thuật đã học; không cần kiến thức chuyên sâu; lời giải dưới khoảng 40 dòng</td><td>Bài nâng cao, Hard mở đầu</td></tr>
+</tbody></table>
+
+<h3 id="s3-1">3.1 Quy tắc tránh giải bài trùng</h3>
+<p>Hai bài <b>trùng bản chất</b> khi giống nhau ở cả bốn điểm: kỹ thuật, bất biến, template và điều kiện áp dụng, chỉ khác phần vỏ bên ngoài. Lộ trình chính chỉ giữ <b>một</b> bài cho mỗi nhóm trùng bản chất (thường làm bài I). Các bài còn lại chuyển vào kho luyện thêm để bạn dùng sau khóa học.</p>
+
+<h3 id="s3-2">3.2 Hai bộ bài mẫu</h3>
+<table class="compact">
+<thead><tr><th style="width:12%">Dạng</th><th style="width:22%">P – Nguyên mẫu</th><th style="width:22%">I – Đồng cấu</th><th style="width:22%">D – Phân biệt</th><th>C – Kết hợp</th></tr></thead>
+<tbody>
+<tr><td><b>Sliding window</b></td><td>LC 3 Longest Substring Without Repeating Characters: cửa sổ co giãn, điều kiện hợp lệ đơn điệu</td><td>LC 424 Longest Repeating Character Replacement: cùng khung, điều kiện hợp lệ khác</td><td>LC 560 Subarray Sum Equals K: có số âm nên mất tính đơn điệu; phải dùng prefix sum và hash map</td><td>LC 76 Minimum Window Substring (Hard): cửa sổ kết hợp bảng đếm, cần tìm cửa sổ ngắn nhất</td></tr>
+<tr><td><b>Binary search</b></td><td>LC 704 Binary Search: bất biến của khoảng [lo, hi]</td><td>LC 74 Search a 2D Matrix: bề ngoài là ma trận, bản chất là mảng 1D đã sắp xếp</td><td>LC 33 Search in Rotated Sorted Array: cả mảng không còn sắp xếp, phải tìm nửa còn sắp xếp; LC 875 Koko Eating Bananas: đề không nhắc tới tìm kiếm nhị phân nhưng phải tìm nhị phân trên miền đáp án</td><td>LC 410 Split Array Largest Sum (Hard): tìm kiếm nhị phân trên đáp án kết hợp kiểm tra tham lam</td></tr>
+</tbody></table>
+<p class="small">Các mã bài ở trên chỉ minh họa phương pháp. Danh sách chính thức sẽ được chốt ở Phần 3 sau khi phân tích repository.</p>
+
+<!-- ===================== 4 ===================== -->
+<h2 id="s4" class="newpage">4. Vòng lặp 7 bước để học một dạng bài mới</h2>
+<p>Mỗi khi học một dạng mới, bạn đi theo bảy bước dưới đây. Mỗi dạng cốt lõi mất khoảng 50–100 phút. Mỗi bước đều có căn cứ khoa học riêng. Các bước được xếp để bạn chuyển dần từ <i>học có hướng dẫn</i> sang <i>tự làm</i>.</p>
+<table>
+<thead><tr><th style="width:17%">Bước</th><th style="width:9%">Thời lượng</th><th style="width:48%">Bạn làm gì</th><th>Cơ sở khoa học</th></tr></thead>
+<tbody>
+<tr><td><span class="num">1</span><b>Gợi tò mò và đoán</b></td><td>5–10′</td><td>Đọc đề bài nguyên mẫu P. Viết lời giải brute force kèm độ phức tạp. Chỉ ra <i>nút thắt</i>: phần tính toán bị lặp lại không cần thiết. Tự hỏi “làm sao nhanh hơn?” và ghi dự đoán của bạn ra giấy.</td><td>Tò mò (Gruber và cs., 2014); kiểm tra trước (Richland và cs., 2009); lỗi dự đoán</td></tr>
+<tr><td><span class="num">2</span><b>Thử có giới hạn</b></td><td>0–15′</td><td>Chỉ làm bước này khi dạng bài suy ra được từ kiến thức cũ. Gặp khái niệm hoàn toàn mới (đệ quy, quy hoạch động, đồ thị) thì bỏ qua, sang luôn bước 3.</td><td>Thất bại có ích (Sinha &amp; Kapur, 2021), chỉ dùng khi đủ điều kiện</td></tr>
+<tr><td><span class="num">3</span><b>Học ví dụ mẫu có nhãn mục tiêu con</b></td><td>10–15′</td><td>Đọc lời giải chuẩn. Chia lời giải thành 3–6 mục tiêu con, đặt cho mỗi phần một tên nói rõ việc nó làm, ví dụ “mở rộng cửa sổ”, “co khi vi phạm”. <b>Chạy tay</b> trên một ví dụ nhỏ và vẽ trạng thái sau mỗi bước.</td><td>Ví dụ mẫu; nhãn mục tiêu con (Margulieux và cs., 2012); đọc trước, viết sau (Xie và cs., 2019); mã hóa kép</td></tr>
+<tr><td><span class="num">4</span><b>Tự giải thích 4 câu hỏi</b></td><td>5–10′</td><td>Viết tối đa 5 dòng trả lời: (1) bất biến (điều gì luôn đúng sau mỗi vòng lặp); (2) vì sao đúng; (3) vì sao nhanh; (4) khi nào lời giải không dùng được.</td><td>Tự giải thích (Chi và cs., 1989; Bisra và cs., 2018)</td></tr>
+<tr><td><span class="num">5</span><b>Đóng tài liệu và viết lại</b></td><td>10–15′</td><td>Gập hết tài liệu, viết lại lời giải trên trang trắng rồi nộp lên LeetCode. Nếu sai, chỉ lật lại đúng chỗ sai, gập lại rồi viết lại từ đầu.</td><td>Truy xuất; tạo sinh; phản hồi (Butler &amp; Roediger, 2008)</td></tr>
+<tr><td><span class="num">6</span><b>Bài đồng cấu và so sánh</b></td><td>15–25′</td><td>Giải bài I theo giao thức UMPIRE+, không xem lời giải. Xong thì trả lời hai câu: “P và I giống nhau ở cấu trúc sâu nào? Khác nhau ở điểm nào?” Nếu còn thời gian, làm luôn bài D; nếu không, dời D sang bộ bài trộn. Với bài D, cần trả lời: “Vì sao kỹ thuật của P không dùng được ở bài này?”</td><td>Mã hóa loại suy (Gentner và cs., 2003); ví dụ gần trúng</td></tr>
+<tr><td><span class="num">7</span><b>Tổng kết và lên lịch</b></td><td>5–10′</td><td>Viết <b>thẻ dạng bài</b> (Mục 12.1). Tạo 3–5 thẻ Anki. Xếp lịch: giải lại P vào D+1, giải I hoặc D vào D+3, giải C vào D+6 hoặc ngày tích hợp.</td><td>Lược đồ; giãn cách; học lại liên tiếp</td></tr>
+</tbody></table>
+
+<h3 id="s4-1">4.1 Vòng lặp thay đổi theo từng giai đoạn (giảm dần hỗ trợ)</h3>
+<table class="compact">
+<thead><tr><th style="width:16%">Giai đoạn</th><th>Bước 2 (thử trước)</th><th>Bước 3 (ví dụ mẫu)</th><th>Bước 6</th></tr></thead>
+<tbody>
+<tr><td>Ngày 1–2</td><td>0–10′, hoặc bỏ qua</td><td>Đầy đủ, chi tiết, có nhãn mục tiêu con</td><td>Chỉ làm bài I; bài D để sang ngày hôm sau</td></tr>
+<tr><td>Ngày 3–5</td><td>10–25′</td><td>Chỉ xem sau khi đã thử, và chỉ xem phần đang thiếu</td><td>Làm cả I và D</td></tr>
+<tr><td>Ngày 6–7</td><td>Tự thử trọn vẹn 25–40′</td><td>Không xem lời giải ngay; chỉ dùng thang gợi ý</td><td>Ưu tiên bài kết hợp C</td></tr>
+</tbody></table>
+
+<!-- ===================== 5 ===================== -->
+<h2 id="s5" class="newpage">5. Giao thức giải bài UMPIRE+</h2>
+<p>UMPIRE+ là quy trình cố định để giải bất kỳ bài nào. Quy trình dựa trên khung UMPIRE (CodePath) và thêm hai phần. Thứ nhất là các điểm kiểm soát siêu nhận thức (Schoenfeld, 1985; Loksa và cs., 2016): những lúc dừng lại tự hỏi mình có đang đi đúng hướng không. Thứ hai là bước ghi độ tự tin, giúp bạn tự đánh giá mình sát thực tế hơn. Thời lượng dưới đây tính cho một bài Medium làm trong khoảng 30–45 phút.</p>
+<table>
+<thead><tr><th style="width:15%">Bước</th><th style="width:8%">Thời lượng</th><th>Bạn làm gì</th></tr></thead>
+<tbody>
+<tr><td><b>U</b> – Hiểu đề</td><td>3–5′</td><td>Đọc đề hai lần. Viết lại đề bằng lời của bạn. Xác định rõ đầu vào, đầu ra. Tự đặt 2–3 ví dụ, trong đó có trường hợp biên. Từ <b>ràng buộc</b> suy ra độ phức tạp mục tiêu (bảng 5.1).</td></tr>
+<tr><td><b>M</b> – Khớp dạng</td><td>2–5′</td><td>Gạch chân các tín hiệu trong đề. Nêu ít nhất 2 dạng có thể dùng. Chọn dạng khớp với độ phức tạp mục tiêu và nói rõ vì sao loại các dạng còn lại.</td></tr>
+<tr><td><b>P</b> – Lập kế hoạch</td><td>5–10′</td><td>Viết giả mã, chốt bất biến và cấu trúc dữ liệu. <b>Chạy tay trên ví dụ trước khi code.</b></td></tr>
+<tr><td><b>I</b> – Cài đặt</td><td>10–15′</td><td>Viết code gọn, đặt tên biến có nghĩa, tách mỗi mục tiêu con thành một hàm phụ.</td></tr>
+<tr><td><b>R</b> – Rà soát</td><td>3–5′</td><td>Chạy tay một ví dụ trên chính code vừa viết. Rà checklist trường hợp biên (bảng 5.2). <b>Ghi độ tự tin (1–5) trước khi nộp.</b></td></tr>
+<tr><td><b>E</b> – Đánh giá</td><td>3–5′</td><td>Ghi độ phức tạp thời gian và bộ nhớ. Nghĩ xem còn cách nào tốt hơn không. Đối chiếu với lời giải tối ưu. Cập nhật thẻ dạng bài và sổ lỗi.</td></tr>
+<tr><td><b>+</b> Điểm kiểm soát</td><td>Tại phút 10, 20, 30</td><td>Tự hỏi 3 câu: (1) Hướng đang đi có tiến triển gì không? (2) Bạn đã thử đủ ví dụ, kể cả ví dụ biên chưa? (3) Ràng buộc của đề có loại trừ hướng này không? Nếu cả ba câu đều trả lời bất lợi, hãy đổi hướng hoặc dùng gợi ý cấp tiếp theo.</td></tr>
+</tbody></table>
+
+<div class="grid2">
+<div>
+<h3 id="s5-1">5.1 Từ ràng buộc suy ra độ phức tạp mục tiêu</h3>
+<table class="compact">
+<thead><tr><th>Ràng buộc n</th><th>Độ phức tạp mục tiêu</th><th>Kỹ thuật thường gặp</th></tr></thead>
+<tbody>
+<tr><td>≤ 10–12</td><td>O(n!)</td><td>Hoán vị, vét cạn</td></tr>
+<tr><td>≤ 20–25</td><td>O(2<sup>n</sup>·n)</td><td>Backtracking, bitmask</td></tr>
+<tr><td>≤ 100–500</td><td>O(n<sup>3</sup>)</td><td>DP khoảng, Floyd</td></tr>
+<tr><td>≤ 10<sup>3</sup>–5·10<sup>3</sup></td><td>O(n<sup>2</sup>)</td><td>DP 2 chiều, duyệt cặp</td></tr>
+<tr><td>≤ 10<sup>5</sup>–10<sup>6</sup></td><td>O(n log n), O(n)</td><td>Sắp xếp, heap, hai con trỏ, cửa sổ trượt, hash</td></tr>
+<tr><td>Giá trị đến 10<sup>9</sup> trở lên</td><td>O(log V), O(1)</td><td>Tìm kiếm nhị phân trên đáp án, toán</td></tr>
+</tbody></table>
+<p class="small">Ước lượng theo kinh nghiệm: mỗi giây máy xử lý được khoảng 10<sup>7</sup>–10<sup>8</sup> phép tính đơn giản.</p>
+</div>
+<div>
+<h3 id="s5-2">5.2 Checklist trường hợp biên</h3>
+<ul>
+<li>Đầu vào rỗng; một phần tử; hai phần tử</li>
+<li>Tất cả phần tử giống nhau; có phần tử trùng</li>
+<li>Đã sắp xếp tăng; sắp xếp giảm</li>
+<li>Số âm, số 0, giá trị cực trị, tràn số</li>
+<li>Chuỗi một ký tự; ký tự đặc biệt</li>
+<li>Đồ thị không liên thông; có chu trình; tự khuyên</li>
+<li>Cây chỉ có một nhánh (suy biến thành danh sách)</li>
+<li>k = 0, k = n, k lớn hơn n</li>
+<li>Không có đáp án hợp lệ thì trả về gì?</li>
+</ul>
+</div>
+</div>
+
+<h3 id="s5-3">5.3 Tín hiệu trong đề và dạng bài tương ứng (bảng mẫu cho bước M)</h3>
+<table class="compact">
+<thead><tr><th style="width:42%">Tín hiệu trong đề</th><th style="width:28%">Dạng nên nghĩ tới</th><th>Câu hỏi để kiểm tra lại</th></tr></thead>
+<tbody>
+<tr><td>Mảng đã sắp xếp; tìm cặp hoặc bộ ba thỏa điều kiện</td><td>Two pointers</td><td>Di chuyển con trỏ có làm đại lượng thay đổi đơn điệu không?</td></tr>
+<tr><td>Đoạn con hoặc chuỗi con liên tiếp dài nhất, ngắn nhất thỏa điều kiện</td><td>Sliding window</td><td>Điều kiện hợp lệ có đơn điệu khi mở rộng và thu hẹp cửa sổ không?</td></tr>
+<tr><td>Tổng hoặc đếm đoạn con, có số âm</td><td>Prefix sum + hash map</td><td>Có thể viết đáp án thành hiệu của hai tổng tiền tố không?</td></tr>
+<tr><td>“Phần tử lớn hơn hoặc nhỏ hơn gần nhất”</td><td>Monotonic stack</td><td>Có phần tử nào bị một phần tử khác lấn át và từ đó không bao giờ là đáp án nữa không?</td></tr>
+<tr><td>“Giá trị lớn nhất nhỏ nhất có thể”, “có làm được với X hay không”</td><td>Tìm kiếm nhị phân trên đáp án</td><td>Hàm kiểm tra có đơn điệu theo X không?</td></tr>
+<tr><td>Top-K, phần tử lớn thứ k, gộp k danh sách</td><td>Heap</td><td>K có nhỏ so với n không? Dữ liệu có đến theo luồng không?</td></tr>
+<tr><td>Đường đi ngắn nhất, số bước ít nhất, đồ thị không trọng số</td><td>BFS</td><td>Mọi cạnh có cùng chi phí không?</td></tr>
+<tr><td>Quan hệ phụ thuộc, thứ tự thực hiện</td><td>Sắp xếp tô-pô</td><td>Có chu trình không?</td></tr>
+<tr><td>Gộp nhóm, kết nối động, đếm thành phần</td><td>Union-Find</td><td>Có thao tác gộp xen kẽ với truy vấn không?</td></tr>
+<tr><td>Liệt kê mọi tổ hợp, hoán vị, cách chia</td><td>Backtracking</td><td>n có nhỏ không (≤ 20)?</td></tr>
+<tr><td>Đếm số cách, tìm giá trị tối ưu, có bài toán con chồng lặp</td><td>Quy hoạch động</td><td>Trạng thái gồm những gì? Công thức chuyển ra sao?</td></tr>
+<tr><td>Chọn khoảng, xếp lịch, “ít nhất bao nhiêu lần”</td><td>Tham lam sau khi sắp xếp</td><td>Có phản ví dụ cho lựa chọn tham lam không?</td></tr>
+</tbody></table>
+<p class="small">Bảng đầy đủ sẽ được lập ở Phần 2 (Bản đồ kiến thức DSA).</p>
+
+<!-- ===================== 6 ===================== -->
+<h2 id="s6" class="newpage">6. Khi nào nên xem gợi ý: giới hạn thời gian và thang gợi ý 5 cấp</h2>
+<p>Giới hạn thời gian cho biết khi nào nên tự giải tiếp, khi nào nên mở gợi ý. Thang gợi ý giữ được lợi ích của việc tự loay hoay với bài (Kapur, 2016) mà không để bạn bế tắc quá lâu, vừa mất thời gian vừa mất động lực (Kirschner và cs., 2006).</p>
+<table>
+<thead><tr><th style="width:20%">Độ khó</th><th>Thời gian tự thử tối thiểu trước gợi ý cấp 1</th><th>Thời gian thêm cho mỗi cấp tiếp theo</th><th>Tối đa (quá mức này thì xem gợi ý cấp 4)</th></tr></thead>
+<tbody>
+<tr><td>Easy</td><td>10–15′</td><td>+5′</td><td>30′</td></tr>
+<tr><td>Medium</td><td>20–25′</td><td>+7′</td><td>50′</td></tr>
+<tr><td>Hard mở đầu</td><td>30–40′</td><td>+10′</td><td>75′</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th style="width:12%">Cấp</th><th style="width:38%">Gợi ý gồm gì</th><th>Việc bắt buộc làm sau đó</th></tr></thead>
+<tbody>
+<tr><td><b>0</b> Tự gỡ</td><td>Đọc lại đề; thêm ví dụ; xem lại ràng buộc; viết brute force; vẽ hình</td><td>Không có. Bước này luôn làm trước tiên.</td></tr>
+<tr><td><b>1</b></td><td>Tên dạng hoặc chủ đề (ví dụ “monotonic stack”)</td><td>Nếu bạn đã đoán sai dạng, ghi vào sổ lỗi với loại lỗi “nhận diện”</td></tr>
+<tr><td><b>2</b></td><td>Một câu nêu ý tưởng then chốt</td><td>Tự làm nốt phần còn lại</td></tr>
+<tr><td><b>3</b></td><td>Khung giả mã hoặc cấu trúc lời giải, chưa có chi tiết</td><td>Đưa bài vào hàng đợi giải lại D+1</td></tr>
+<tr><td><b>4</b></td><td>Lời giải đầy đủ</td><td><b>Gập lời giải lại, viết lại trong tối đa 30′</b>, ghi sổ lỗi, đưa vào hàng đợi D+1 và D+3</td></tr>
+</tbody></table>
+<p><b>Nguồn gợi ý, theo thứ tự ưu tiên:</b> phần Hints của LeetCode; đọc <i>từng đoạn</i> của lời giải chính thức (editorial); AI với prompt chỉ cho gợi ý, không đưa lời giải (Mục 13). Mỗi lần dùng gợi ý đều ghi lại để tính chỉ số “mức phụ thuộc gợi ý” (Mục 16).</p>
+
+<!-- ===================== 7 ===================== -->
+<h2 id="s7" class="newpage">7. Lịch ôn giãn cách và học lại liên tiếp trong 7 ngày</h2>
+<h3 id="s7-1">7.1 Các mốc ôn</h3>
+<ul>
+<li><b>E0, ôn ngay trong ngày học:</b> buổi tối viết lại template; ôn thẻ dạng bài bằng cách tự nhớ nội dung trước rồi mới lật thẻ ra đối chiếu; dạy lại.</li>
+<li><b>Ôn 1, D+1:</b> buổi sáng giải lại bài nguyên mẫu P từ trang trắng, có bấm giờ.</li>
+<li><b>Ôn 2, D+3</b> (hoặc D+2 nếu sát cuối khóa): giải một bài <i>chưa gặp</i> cùng dạng (I hoặc D) trong bộ bài trộn.</li>
+<li><b>Ôn 3:</b> ngày 7 (tích hợp và kiểm tra cuối khóa), sau đó ôn tiếp sau khóa.</li>
+</ul>
+<p>Cơ sở của giãn cách: muốn nhớ được khoảng 1 tuần thì các lần ôn nên cách nhau chừng 1 ngày (Cepeda và cs., 2008). Học lại liên tiếp qua nhiều buổi giúp nhớ bền, và buổi sau tốn ít thời gian hơn buổi trước (Rawson &amp; Dunlosky, 2011).</p>
+
+<h3 id="s7-2">7.2 Bảng lịch ôn</h3>
+<table class="compact">
+<thead><tr><th>Nội dung học vào</th><th class="c">N1</th><th class="c">N2</th><th class="c">N3</th><th class="c">N4</th><th class="c">N5</th><th class="c">N6</th><th class="c">N7</th><th>Sau khóa</th></tr></thead>
+<tbody>
+<tr><td><b>Ngày 1</b></td><td class="c"><b>Học</b> + E0</td><td class="c">Ôn 1</td><td class="c"></td><td class="c">Ôn 2</td><td class="c"></td><td class="c"></td><td class="c">Ôn 3</td><td>Chung</td></tr>
+<tr><td><b>Ngày 2</b></td><td class="c"></td><td class="c"><b>Học</b> + E0</td><td class="c">Ôn 1</td><td class="c"></td><td class="c">Ôn 2</td><td class="c"></td><td class="c">Ôn 3</td><td>Chung</td></tr>
+<tr><td><b>Ngày 3</b></td><td class="c"></td><td class="c"></td><td class="c"><b>Học</b> + E0</td><td class="c">Ôn 1</td><td class="c"></td><td class="c">Ôn 2</td><td class="c">Ôn 3</td><td>Chung</td></tr>
+<tr><td><b>Ngày 4</b></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"><b>Học</b> + E0</td><td class="c">Ôn 1</td><td class="c"></td><td class="c">Ôn 2</td><td>N9 + Chung</td></tr>
+<tr><td><b>Ngày 5</b></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"><b>Học</b> + E0</td><td class="c">Ôn 1</td><td class="c">Ôn 2</td><td>N9 + Chung</td></tr>
+<tr><td><b>Ngày 6</b></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"><b>Học</b> + E0</td><td class="c">Ôn 1</td><td>N9 + Chung</td></tr>
+<tr><td><b>Ngày 7</b></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"><b>Tích hợp</b></td><td>N8 + Chung</td></tr>
+</tbody></table>
+<p class="small"><b>Chung</b> = các buổi ôn sau khóa vào ngày N10, N14, N21, N30 (nên thêm N60). Nội dung nửa cuối khóa có thêm một buổi ôn sớm (N8 hoặc N9), vì trong khóa các lần ôn phần này bị xếp sát nhau.</p>
+<div class="box warn"><span class="bt">Đừng bỏ phần ôn sau khóa</span><p>Bài học ở ngày 5–6 chỉ được ôn 1–2 lần trong khóa, vì không còn đủ ngày để giãn cách. Vì thế phần <b>ôn sau khóa không phải tùy chọn</b>: nếu bỏ, kiến thức nửa sau khóa sẽ bị quên nhanh nhất. Cũng vì lý do này, các chủ đề nặng nhất được học trước một phần từ ngày 3: memoization chuẩn bị cho quy hoạch động, BFS trên cây chuẩn bị cho đồ thị. Nhờ vậy bạn gặp mỗi chủ đề thêm một lần.</p></div>
+
+<h3 id="s7-3">7.3 Khi nào một bài được coi là đã nắm (tiêu chí học lại liên tiếp)</h3>
+<table class="compact">
+<thead><tr><th style="width:20%">Trạng thái</th><th>Điều kiện</th><th>Bạn làm gì</th></tr></thead>
+<tbody>
+<tr><td><b style="color:#1f7a3f">Xanh</b> – đã nắm</td><td>Đạt ở 3 buổi khác nhau. Một buổi “đạt” nghĩa là giải đúng, không gợi ý, trong thời gian chuẩn: Easy 10′, Medium 20′, Hard mở đầu 35′</td><td>Chỉ ôn lại ở các mốc sau khóa</td></tr>
+<tr><td><b style="color:#c98a00">Vàng</b> – đang củng cố</td><td>Đã đạt 1–2 buổi, hoặc đạt nhưng vượt thời gian chuẩn</td><td>Giữ nguyên lịch</td></tr>
+<tr><td><b style="color:#a12a2a">Đỏ</b> – chưa nắm</td><td>Không đạt ở lần ôn gần nhất</td><td>Đưa vào hàng đợi của ngày hôm sau; xem lại thẻ dạng bài; làm thêm bài I</td></tr>
+</tbody></table>
+<p><b>Ôn sau khóa:</b> mỗi buổi 60–90 phút, mỗi dạng làm một bài <i>chưa gặp</i> lấy từ kho luyện thêm. Ngoài ra, ôn Anki 10–15 phút mỗi ngày.</p>
+
+<!-- ===================== 8 ===================== -->
+<h2 id="s8" class="newpage">8. Trộn bài đan xen và luyện nhận diện dạng</h2>
+<h3 id="s8-1">8.1 Ba giai đoạn đan xen</h3>
+<div class="grid3">
+<div class="card"><h5>Giai đoạn 1: Khối ngắn</h5><p style="margin:0">Khi mới học một dạng, làm liền 2–3 bài cùng dạng (P, I) để dựng lược đồ ban đầu (Carvalho &amp; Goldstone, 2014).</p></div>
+<div class="card"><h5>Giai đoạn 2: Trộn trong họ</h5><p style="margin:0">Bắt đầu trộn lẫn bài của nhiều dạng, trước hết là các dạng cùng họ, dễ nhầm với nhau. Ví dụ: two pointers, sliding window và prefix sum trong cùng một bộ bài.</p></div>
+<div class="card"><h5>Giai đoạn 3: Trộn giữa các họ</h5><p style="margin:0">Trộn mọi dạng đã học, ẩn tên bài và tag, xếp thứ tự ngẫu nhiên. Cách này giống phỏng vấn thật nhất: không ai báo trước bài thuộc dạng gì.</p></div>
+</div>
+
+<h3 id="s8-2">8.2 Các nhóm dạng dễ nhầm cần đan xen</h3>
+<table class="compact">
+<thead><tr><th style="width:34%">Nhóm dễ nhầm</th><th>Câu hỏi để phân biệt</th></tr></thead>
+<tbody>
+<tr><td>Two pointers / Sliding window / Prefix sum + hash</td><td>Mảng đã sắp xếp chưa? Điều kiện của cửa sổ có đơn điệu không (có số âm không)? Đề hỏi về cặp phần tử hay về đoạn con?</td></tr>
+<tr><td>Tìm kiếm nhị phân trên chỉ số / trên đáp án</td><td>Có tồn tại một hàm kiểm tra đơn điệu theo giá trị đáp án không?</td></tr>
+<tr><td>Stack / Monotonic stack / Heap / Deque</td><td>Cần phần tử gần nhất lớn hơn hoặc nhỏ hơn? Cần min/max động? Cần max trong cửa sổ trượt?</td></tr>
+<tr><td>BFS / DFS / Dijkstra / Sắp xếp tô-pô</td><td>Tìm đường ngắn nhất trên đồ thị không trọng số? Trọng số đều không âm? Có quan hệ phụ thuộc về thứ tự?</td></tr>
+<tr><td>Union-Find / Duyệt thành phần liên thông</td><td>Các kết nối có được thêm dần theo thời gian, xen với truy vấn không?</td></tr>
+<tr><td>Tham lam / Quy hoạch động</td><td>Chọn phương án tốt nhất ở từng bước có bao giờ dẫn tới kết quả sai không? Có tìm được phản ví dụ không?</td></tr>
+<tr><td>Backtracking / Quy hoạch động</td><td>Cần liệt kê tất cả lời giải hay chỉ cần đếm hoặc tìm giá trị tối ưu? Các bài toán con có chồng lặp không?</td></tr>
+<tr><td>Heap top-K / Sắp xếp / Bucket</td><td>K có nhỏ so với n không? Dữ liệu có đến theo luồng không? Miền giá trị có nhỏ không?</td></tr>
+</tbody></table>
+
+<h3 id="s8-3">8.3 Bài tập nhận diện dạng trong 60 giây</h3>
+<p>Mục tiêu của bài tập là đọc đề xong gọi được ngay tên dạng. Cách luyện này giống người chơi cờ vua giải thế cờ chiến thuật: không đánh hết ván, chỉ nhìn thế cờ và tìm nước then chốt. Bài tập rèn trực tiếp kỹ năng xếp loại bài theo cách giải (cấu trúc sâu) chứ không theo câu chữ của đề (Chi và cs., 1981; Quilici &amp; Mayer, 1996).</p>
+<ul>
+<li><b>Cách làm:</b> lấy 10–15 đề bài; chỉ đọc đề và ràng buộc, không giải. Mỗi đề tối đa 60–90 giây. Ghi ra (a) dạng bài, (b) tín hiệu nhận diện, (c) độ phức tạp mục tiêu.</li>
+<li><b>Chấm điểm:</b> so với đáp án. Mỗi lần nhận sai dạng, ghi vào sổ lỗi loại E2 (nhận diện sai dạng, Mục 12.2) và trả lời câu “mình đã bỏ sót tín hiệu nào?”.</li>
+<li><b>Tần suất:</b> làm hằng ngày từ ngày 2, mỗi lần 10–15 phút, vào đầu block 4.</li>
+<li><b>Mục tiêu tham khảo:</b> độ chính xác ≥ 70% vào ngày 3, ≥ 80% vào ngày 5, ≥ 90% vào ngày 7.</li>
+</ul>
+
+<h3 id="s8-4">8.4 Cách chuẩn bị bộ bài trộn</h3>
+<ul>
+<li>Lập sẵn danh sách mã bài trong một bảng tính, có một cột ghi dạng bài; khi luyện thì <b>ẩn</b> cột này đi. Xếp các bài theo thứ tự ngẫu nhiên.</li>
+<li>Mở bài trực tiếp bằng đường dẫn. Không mở mục “Topics” hay “Similar Questions” trên trang đề, vì hai mục này để lộ dạng bài.</li>
+<li>Thời gian cho bộ bài trộn trong ngày tăng dần theo bảng 15.2. Mỗi bộ gồm khoảng 40% bài đến hạn ôn D+3, 40% bài chưa gặp của các dạng cũ và 20% bài phân biệt của dạng mới học.</li>
+</ul>
+
+<!-- ===================== 9 ===================== -->
+<h2 id="s9">9. Các cách luyện truy xuất (tự nhớ lại) cho DSA</h2>
+<table>
+<thead><tr><th style="width:4%">#</th><th style="width:18%">Cách</th><th style="width:40%">Ví dụ</th><th style="width:20%">Dùng lúc nào</th><th>Thời lượng</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>Trang trắng</b></td><td>“Viết lower_bound (tìm vị trí đầu tiên có giá trị ≥ x) dạng nửa mở [lo, hi)”; “Viết BFS trên lưới 4 hướng”</td><td>Khởi động sáng; bước 5</td><td>3–5′ mỗi template</td></tr>
+<tr><td>2</td><td><b>Chạy tay, dự đoán trạng thái</b></td><td>“Trong LC 239 Sliding Window Maximum, deque chứa gì sau bước i = 4?”</td><td>Khi học cấu trúc dữ liệu mới</td><td>2–5′</td></tr>
+<tr><td>3</td><td><b>Giải thích bằng một câu</b></td><td>“LC 739 Daily Temperatures làm gì và vì sao chạy trong O(n)?”</td><td>Cuối ngày; khi ôn thẻ</td><td>1′</td></tr>
+<tr><td>4</td><td><b>Nhận diện dạng 60 giây</b></td><td>Đọc đề, nêu dạng, tín hiệu và độ phức tạp mục tiêu</td><td>Hằng ngày từ ngày 2</td><td>10–15′</td></tr>
+<tr><td>5</td><td><b>Ràng buộc → độ phức tạp</b></td><td>“n ≤ 2·10<sup>5</sup>, giá trị ≤ 10<sup>9</sup>: cần độ phức tạp nào?”</td><td>Bước U</td><td>30″</td></tr>
+<tr><td>6</td><td><b>Câu hỏi “nếu… thì…”</b></td><td>“Nếu mảng có số âm thì sao? Nếu cần trả về chỉ số? Nếu dữ liệu đến theo luồng?”</td><td>Bước 4; khi ôn</td><td>3–5′</td></tr>
+<tr><td>7</td><td><b>Bài Parsons, điền khuyết</b></td><td>Sắp xếp lại các dòng code bị xáo trộn của Dijkstra; điền điều kiện vòng lặp của tìm kiếm nhị phân</td><td>Khởi động; template khó</td><td>2–4′</td></tr>
+<tr><td>8</td><td><b>Tìm lỗi</b></td><td>Cho đoạn code tìm kiếm nhị phân bị lặp vô hạn khi chỉ còn 2 phần tử; tìm lỗi và sửa</td><td>Sau khi gặp lỗi E5</td><td>3–5′</td></tr>
+<tr><td>9</td><td><b>Giải lại</b></td><td>Giải lại bài đã học, không xem, có bấm giờ</td><td>D+1, D+3</td><td>10–35′</td></tr>
+<tr><td>10</td><td><b>Dạy lại</b></td><td>Giảng 3–5 phút về một dạng như đang trả lời người phỏng vấn, có ghi âm</td><td>Cuối ngày</td><td>3–5′ mỗi dạng</td></tr>
+<tr><td>11</td><td><b>Ghi lại những gì còn nhớ</b> (brain dump)</td><td>Trong 3 phút, viết ra giấy mọi thứ bạn nhớ về một chủ đề, rồi đối chiếu với bản đồ kiến thức</td><td>Khởi động sáng</td><td>3–5′</td></tr>
+</tbody></table>
+
+<!-- ===================== 10 ===================== -->
+<h2 id="s10" class="newpage">10. Thẻ ghi nhớ (Anki/FSRS) cho DSA</h2>
+<h3 id="s10-1">10.1 Cách làm thẻ</h3>
+<ul>
+<li><b>Thông tin tối thiểu:</b> mỗi thẻ chỉ một ý (Wozniak, 1999). Ưu tiên thẻ hỏi “vì sao”, “khi nào” hơn thẻ hỏi “là gì”.</li>
+<li><b>Tự soạn thẻ sau khi giải bài</b>, vì tự viết ra thì nhớ tốt hơn (hiệu ứng tạo sinh). Không dùng bộ thẻ tải sẵn làm nguồn chính.</li>
+<li><b>Khối lượng:</b> 10–30 thẻ mới mỗi ngày (khoảng 3–5 thẻ cho mỗi dạng). Ôn buổi sáng 10–15 phút và buổi tối 5–10 phút.</li>
+<li><b>Cài đặt:</b> bật FSRS với tỷ lệ nhớ mong muốn (desired retention) 0,90. Giữ các tham số khác ở mặc định.</li>
+<li><b>Không làm thẻ cho:</b> toàn văn một lời giải dài; cú pháp ít khi dùng. Kỹ năng giải bài chỉ giữ được bằng cách giải lại; thẻ không thay thế được.</li>
+</ul>
+<h3 id="s10-2">10.2 Sáu loại thẻ</h3>
+<table class="compact">
+<thead><tr><th style="width:16%">Loại thẻ</th><th style="width:40%">Mặt trước</th><th>Mặt sau</th></tr></thead>
+<tbody>
+<tr><td>Tín hiệu → dạng</td><td>Mảng đã sắp xếp, tìm cặp có tổng bằng target, yêu cầu bộ nhớ O(1)?</td><td>Two pointers từ hai đầu. Mảng đã sắp xếp nên tổng thay đổi đơn điệu theo hướng di chuyển của con trỏ.</td></tr>
+<tr><td>Bất biến</td><td>Bất biến của lower_bound dạng nửa mở [lo, hi)?</td><td>Mọi i &lt; lo có a[i] &lt; x; mọi i ≥ hi có a[i] ≥ x. Dừng khi lo == hi, khi đó lo là đáp án.</td></tr>
+<tr><td>Điền khuyết template</td><td>BFS: <code>while q: u = q.popleft(); for v in g[u]: if v not in seen: ____ ; ____</code></td><td><code>seen.add(v); q.append(v)</code>. Đánh dấu ngay khi đẩy vào hàng đợi để một đỉnh không bị thêm vào nhiều lần.</td></tr>
+<tr><td>Khi nào không dùng được</td><td>Vì sao sliding window không dùng được để đếm đoạn con có tổng bằng k khi mảng có số âm?</td><td>Tổng cửa sổ không còn đơn điệu khi mở rộng hay co lại, nên không biết khi nào cần co. Cách đúng: prefix sum kết hợp hash map đếm.</td></tr>
+<tr><td>Độ phức tạp</td><td>Độ phức tạp của việc xây heap từ một mảng n phần tử?</td><td>O(n) bằng heapify từ dưới lên, không phải O(n log n).</td></tr>
+<tr><td>Phân biệt</td><td>Khi nào Dijkstra cho kết quả sai?</td><td>Khi đồ thị có cạnh trọng số âm. Lúc đó dùng Bellman-Ford.</td></tr>
+</tbody></table>
+
+<!-- ===================== 11 ===================== -->
+<h2 id="s11">11. Mã hóa kép: hình cần vẽ cho từng chủ đề</h2>
+<p>Mã hóa kép là học bằng cả chữ lẫn hình, để có hai đường gợi nhớ. Luôn vẽ ra giấy hoặc bảng <b>trước khi code</b>. Khi dùng VisuAlgo hoặc Python Tutor, hãy tự đoán bước tiếp theo rồi mới bấm (Naps và cs., 2002).</p>
+<table class="compact">
+<thead><tr><th style="width:20%">Chủ đề</th><th style="width:36%">Hình cần vẽ</th><th>Câu hỏi dự đoán khi chạy tay</th></tr></thead>
+<tbody>
+<tr><td>Mảng, two pointers</td><td>Dãy ô có mũi tên L và R</td><td>Con trỏ nào di chuyển, và vì sao?</td></tr>
+<tr><td>Sliding window</td><td>Dấu ngoặc khoanh cửa sổ, kèm bảng đếm</td><td>Khi nào phải co cửa sổ lại?</td></tr>
+<tr><td>Prefix sum</td><td>Mảng P đặt dưới mảng gốc</td><td>P[j] − P[i] là tổng của đoạn nào?</td></tr>
+<tr><td>Linked list</td><td>Hộp và mũi tên; các con trỏ prev, curr, next</td><td>Sau bước này, nút nào trỏ tới nút nào?</td></tr>
+<tr><td>Stack, monotonic stack</td><td>Chồng ô xếp dọc</td><td>Phần tử nào bị pop ra, và vì sao?</td></tr>
+<tr><td>Tìm kiếm nhị phân</td><td>Dải [lo, hi] thu hẹp dần</td><td>mid rơi vào nửa nào? Bất biến có còn đúng không?</td></tr>
+<tr><td>Cây, DFS</td><td>Cây kèm ngăn xếp lời gọi đệ quy</td><td>Các nút được thăm theo thứ tự nào? Mỗi nút con trả về giá trị gì?</td></tr>
+<tr><td>BFS</td><td>Các lớp theo khoảng cách</td><td>Hàng đợi sau khi xử lý xong lớp k chứa gì?</td></tr>
+<tr><td>Heap</td><td>Cây và mảng tương ứng, vẽ cạnh nhau</td><td>Sift up, sift down đi theo đường nào?</td></tr>
+<tr><td>Union-Find</td><td>Rừng cây, mỗi nút có mũi tên trỏ lên cha</td><td>find(x) trả về gì sau khi nén đường?</td></tr>
+<tr><td>Backtracking</td><td>Cây quyết định</td><td>Nhánh nào bị cắt, và vì sao?</td></tr>
+<tr><td>Quy hoạch động</td><td>Bảng kèm mũi tên phụ thuộc</td><td>Ô này phụ thuộc vào những ô nào? Điền bảng theo thứ tự nào?</td></tr>
+</tbody></table>
+
+<!-- ===================== 12 ===================== -->
+<h2 id="s12" class="newpage">12. Biểu mẫu</h2>
+<h3 id="s12-1">12.1 Thẻ dạng bài, kèm ví dụ đã điền</h3>
+<div class="schema">
+  <div class="hd">THẺ DẠNG BÀI · Sliding window (cửa sổ co giãn) · Họ: Mảng/Chuỗi, mở rộng từ two pointers</div>
+  <div class="row"><div>Tín hiệu nhận diện</div><div>Đoạn con hoặc chuỗi con <i>liên tiếp</i>; tìm dài nhất hoặc ngắn nhất thỏa điều kiện; điều kiện hợp lệ <i>đơn điệu</i> (cửa sổ đã không hợp lệ thì mở rộng thêm vẫn không hợp lệ, cửa sổ hợp lệ thì co lại vẫn hợp lệ); n ≤ 10<sup>5</sup></div></div>
+  <div class="row"><div>Ý tưởng cốt lõi</div><div>Mỗi chỉ số được thêm vào và bỏ ra khỏi cửa sổ tối đa một lần, nên chỉ mất O(n) thay vì O(n<sup>2</sup>).</div></div>
+  <div class="row"><div>Bất biến</div><div>Sau mỗi vòng lặp, s[left..right] là cửa sổ hợp lệ dài nhất kết thúc tại right.</div></div>
+  <div class="row"><div>Template</div><div><pre>def longest_valid(s):
+    count, left, best = {}, 0, 0
+    for right, ch in enumerate(s):   # (1) mở rộng
+        count[ch] = count.get(ch, 0) + 1
+        while not is_valid(count):   # (2) co khi vi phạm
+            count[s[left]] -= 1
+            left += 1
+        best = max(best, right - left + 1)  # (3) cập nhật
+    return best</pre></div></div>
+  <div class="row"><div>Độ phức tạp</div><div>Thời gian O(n). Bộ nhớ O(k), với k là kích thước bảng chữ cái hoặc số giá trị khác nhau.</div></div>
+  <div class="row"><div>Biến thể</div><div>Cửa sổ cố định kích thước k; tìm cửa sổ ngắn nhất (cập nhật kết quả <i>bên trong</i> vòng while); đếm số đoạn con thỏa điều kiện “<i>đúng</i> k” (ví dụ đúng k giá trị khác nhau): at_most(k) − at_most(k−1)</div></div>
+  <div class="row"><div>Khi nào không dùng được, dạng dễ nhầm</div><div>Có số âm (tổng mất tính đơn điệu): dùng prefix sum kết hợp hash map. Cần max/min của cửa sổ: thêm monotonic deque.</div></div>
+  <div class="row"><div>Bẫy, test biên</div><div>Chuỗi rỗng; tất cả ký tự giống nhau; quên giảm bộ đếm khi co; cập nhật kết quả sai vị trí (trong hay ngoài vòng while)</div></div>
+  <div class="row"><div>Bộ bài</div><div>P: LC 3 · I: LC 424 · D: LC 560 · C: LC 76</div></div>
+</div>
+
+<h3 id="s12-2">12.2 Sổ lỗi</h3>
+<table class="compact">
+<thead><tr><th>Ngày</th><th>Bài</th><th>Loại lỗi</th><th>Tự tin (1–5)</th><th>Mô tả ngắn</th><th>Nguyên nhân gốc</th><th>Quy tắc rút ra</th><th>Giải lại</th><th>Trạng thái</th></tr></thead>
+<tbody>
+<tr><td>N2</td><td>LC 560</td><td>E2 ★</td><td>4</td><td>Dùng sliding window, sai khi có số âm</td><td>Không kiểm tra tính đơn điệu</td><td>“Có số âm và hỏi tổng đoạn con thì nghĩ tới prefix sum”</td><td>N3, N5</td><td>Vàng</td></tr>
+</tbody></table>
+<p><b>Phân loại lỗi:</b> <b>E1</b> đọc hiểu đề · <b>E2</b> nhận diện sai dạng · <b>E3</b> thiếu ý tưởng then chốt · <b>E4</b> sai bất biến hoặc logic · <b>E5</b> trường hợp biên, off-by-one · <b>E6</b> độ phức tạp (TLE, MLE) · <b>E7</b> cú pháp, API. Lỗi có <b>độ tự tin ≥ 4</b> được đánh dấu ★. Lỗi mắc khi đang rất tự tin, một khi đã sửa, lại được nhớ lâu nhất (hiệu ứng siêu sửa sai; Butterfield &amp; Metcalfe, 2001). Vì vậy hãy ưu tiên giải lại và làm thẻ cho các lỗi này.</p>
+
+<h3 id="s12-3">12.3 Nhật ký ngày</h3>
+<table class="compact">
+<thead><tr><th style="width:36%">Chỉ số</th><th>Ghi chép</th></tr></thead>
+<tbody>
+<tr><td>Số giờ ngủ đêm qua; chất lượng giấc ngủ (1–5)</td><td></td></tr>
+<tr><td>Số block hoàn thành; tổng giờ học tập trung</td><td></td></tr>
+<tr><td>Dạng mới đã học; bài P, I, D, C đã làm</td><td></td></tr>
+<tr><td>Giải lại: số bài đạt trên tổng số (D+1, D+3)</td><td></td></tr>
+<tr><td>Nhận diện dạng 60 giây: tỷ lệ đúng</td><td></td></tr>
+<tr><td>Số bài phải dùng gợi ý cấp 3 trở lên trên tổng số bài</td><td></td></tr>
+<tr><td>Độ tự tin trung bình so với kết quả thực tế</td><td></td></tr>
+<tr><td>3 điều học được hôm nay (tự nhớ ra, không xem lại)</td><td></td></tr>
+<tr><td>1 điều sẽ làm khác đi vào ngày mai (ý định thực hiện: “Nếu… thì…”)</td><td></td></tr>
+</tbody></table>
+
+<!-- ===================== 13 ===================== -->
+<h2 id="s13">13. Quy tắc dùng AI tạo sinh</h2>
+<div class="grid2">
+<div class="box dsa" style="margin-top:0"><span class="bt">Nên dùng</span><ul style="margin-bottom:0">
+<li>Làm gia sư gợi ý theo đúng thang 5 cấp</li>
+<li>Tạo test biên cho lời giải của chính bạn</li>
+<li>Tạo bài đồng cấu và bài phân biệt cho một dạng</li>
+<li>Đặt câu hỏi vặn sau phần dạy lại: “Vì sao không dùng heap?”</li>
+<li>Tạo đề cho bài tập nhận diện dạng 60 giây</li>
+<li>Giải thích lỗi <i>sau khi</i> đã tự debug khoảng 10 phút</li>
+</ul></div>
+<div class="box bad" style="margin-top:0"><span class="bt">Không dùng</span><ul style="margin-bottom:0">
+<li>Dán đề vào để xin code trước khi tự thử đủ thời gian tối thiểu</li>
+<li>Bật gợi ý code tự động (Copilot và các công cụ tương tự) khi luyện</li>
+<li>Nhờ AI giải thích lời giải thay cho bước tự giải thích</li>
+<li>Nhờ AI đánh giá bạn đã hiểu chưa; chỉ giải bài chưa gặp mới trả lời được câu hỏi này</li>
+</ul></div>
+</div>
+<h3 id="s13-1">13.1 Prompt mẫu cho gia sư AI chỉ gợi ý, không đưa lời giải</h3>
+<pre>Bạn là gia sư thuật toán theo phương pháp Socrates. Tôi đang giải bài [số/tên bài].
+Quy tắc bắt buộc:
+1. KHÔNG đưa code hoặc lời giải đầy đủ, trừ khi tôi gõ "CẤP 4".
+2. "CẤP 1": chỉ nói tên dạng/chủ đề. "CẤP 2": một câu nêu ý tưởng then chốt.
+   "CẤP 3": khung giả mã, không có chi tiết cài đặt.
+3. Trước mỗi gợi ý, hãy hỏi tôi đã thử gì và đang kẹt ở đâu.
+4. Khi tôi giải xong, hỏi tôi 3 câu: bất biến là gì, độ phức tạp bao nhiêu,
+   và khi nào lời giải không dùng được. Chỉ nhận xét sau khi tôi đã trả lời.</pre>
+<p class="small">Cơ sở: Tài liệu 1.1, Mục 5. Dùng AI không giới hạn làm điểm kiểm tra giảm khoảng 17%. Phiên bản AI chỉ gợi ý tránh được phần lớn mức giảm đó (Bastani và cs., 2025). Người học yếu dùng AI dễ tưởng mình đã nắm bài (ảo tưởng năng lực; Prather và cs., 2024). Gia sư AI thiết kế theo nguyên lý sư phạm giúp người học tiến bộ rõ rệt (Kestin và cs., 2025).</p>
+
+<!-- ===================== 14 ===================== -->
+<h2 id="s14" class="newpage">14. Lịch một ngày học chuẩn</h2>
+<p>Dưới đây là lịch mẫu theo từng giờ. <b>Buổi sáng</b> đầu óc tỉnh táo nhất nên dành cho dạng mới; <b>buổi chiều</b> luyện tập có chủ đích và làm bộ bài trộn; <b>buổi tối</b> tổng kết bằng dạy lại, ôn nhẹ, ủ bài khó, rồi đi ngủ. Ký hiệu cường độ: <span class="int hi">CAO</span> <span class="int md">VỪA</span> <span class="int lo">NHẸ</span> <span class="int rest">NGHỈ</span>.</p>
+<table class="tl compact">
+<thead><tr><th style="width:13%">Giờ</th><th style="width:9%">Cường độ</th><th style="width:30%">Hoạt động</th><th>Chi tiết và cơ sở</th></tr></thead>
+<tbody>
+<tr><td>06:30–07:00</td><td><span class="int rest">NGHỈ</span></td><td>Thức dậy, vận động nhẹ</td><td>Ra ngoài trời đón nắng sớm, uống nước, ăn sáng; dậy đúng giờ cố định</td></tr>
+<tr><td>07:00–07:30</td><td><span class="int md">VỪA</span></td><td>Khởi động truy xuất</td><td>Ghi lại những gì còn nhớ về nội dung hôm qua (5′); Anki (10–15′); viết lại 1–2 template từ trang trắng (10′)</td></tr>
+<tr><td>07:30–09:20</td><td><span class="int hi">CAO</span></td><td>Block 1: Dạng mới thứ nhất</td><td>Vòng lặp 7 bước; 50′ học, 10′ nghỉ, 50′ học</td></tr>
+<tr><td>09:20–09:40</td><td><span class="int rest">NGHỈ</span></td><td>Nghỉ yên tĩnh</td><td>Đi bộ, nhìn xa, không nhìn màn hình (Dewar và cs., 2012; Bönstrup và cs., 2019)</td></tr>
+<tr><td>09:40–11:30</td><td><span class="int hi">CAO</span></td><td>Block 2: Dạng mới thứ hai</td><td>Vòng lặp 7 bước</td></tr>
+<tr><td>11:30–12:00</td><td><span class="int md">VỪA</span></td><td>Giải lại D+1</td><td>Giải lại các bài P của hôm qua từ trang trắng, có bấm giờ</td></tr>
+<tr><td>12:00–13:30</td><td><span class="int rest">NGHỈ</span></td><td>Ăn trưa, ngủ trưa 10–20′</td><td>Ngủ trưa giúp củng cố trí nhớ (Mednick và cs., 2003; Lahl và cs., 2008)</td></tr>
+<tr><td>13:30–15:20</td><td><span class="int md">VỪA</span>–<span class="int hi">CAO</span></td><td>Block 3: Luyện tập có chủ đích</td><td>Làm bài I và D của các dạng học buổi sáng; học dạng mới thứ ba nếu lịch có; tự thử trước rồi mới dùng thang gợi ý</td></tr>
+<tr><td>15:20–16:00</td><td><span class="int rest">NGHỈ</span></td><td>Vận động 25–35′</td><td>Cường độ vừa đến cao, khoảng 4 giờ sau khi kết thúc block 2 (van Dongen và cs., 2016)</td></tr>
+<tr><td>16:00–17:30</td><td><span class="int md">VỪA</span></td><td>Block 4: Bộ bài trộn</td><td>Nhận diện dạng 60 giây (15′); bài đến hạn D+3 và bài chưa gặp, ẩn tag</td></tr>
+<tr><td>17:30–19:00</td><td><span class="int rest">NGHỈ</span></td><td>Ăn tối, nghỉ hoàn toàn</td><td>Không học</td></tr>
+<tr><td>19:00–20:00</td><td><span class="int hi">CAO</span></td><td>Block 5: Thử thách hoặc điểm yếu</td><td>Bài Hard mở đầu hoặc mock (từ ngày 4); hoặc làm lại các bài có lỗi ★ trong sổ lỗi</td></tr>
+<tr><td>20:00–20:40</td><td><span class="int lo">NHẸ</span></td><td>Tổng kết và dạy lại</td><td>Viết thẻ dạng bài, thẻ Anki, sổ lỗi, nhật ký; dạy lại mỗi dạng 3–5′</td></tr>
+<tr><td>20:40–21:00</td><td><span class="int lo">NHẸ</span></td><td>Ủ bài</td><td>Đọc đề một bài khó của ngày mai, không giải (Sio &amp; Ormerod, 2009; Wagner và cs., 2004); ôn nhẹ Anki</td></tr>
+<tr><td>21:00–22:30</td><td><span class="int rest">NGHỈ</span></td><td>Thư giãn</td><td>Tránh màn hình sáng từ 22:00; không dùng caffeine sau 14:00 (Drake và cs., 2013)</td></tr>
+<tr><td>22:30–06:30</td><td><span class="int rest">NGỦ</span></td><td>Ngủ 8 giờ</td><td>Trong lúc ngủ, não củng cố và phát lại những gì đã học trong ngày (Diekelmann &amp; Born, 2010)</td></tr>
+</tbody></table>
+<p><b>Tổng thời gian học tập trung:</b> khoảng 9,5 giờ. Trong đó khoảng 4–4,5 giờ ở cường độ cao, gần bằng mức luyện tập có chủ đích một người duy trì được mỗi ngày trong thời gian dài (Ericsson và cs., 1993). Ngày 7 nhẹ hơn. Cả tuần khoảng 55–63 giờ.</p>
+<div class="box info"><span class="bt">Nếu bạn chỉ có 4–5 giờ mỗi ngày</span><p>Giữ nguyên cấu trúc, nhưng <b>giãn lộ trình ra 12–14 ngày</b>. Mỗi ngày gồm: khởi động truy xuất (20′), một dạng mới (vòng lặp 7 bước), giải lại D+1 (30′), một block bộ bài trộn (60′), tổng kết (20′). Đừng dồn nội dung 7 ngày vào những ngày chỉ có 4–5 giờ. Làm vậy bạn sẽ phải cắt phần ôn và phần đan xen, trong khi đây chính là hai phần giúp nhớ lâu.</p></div>
+
+<!-- ===================== 15 ===================== -->
+<h2 id="s15" class="newpage">15. Khung 7 ngày: cách học của từng ngày</h2>
+<h3 id="s15-1">15.1 Ba giai đoạn</h3>
+<div class="grid3">
+<div class="card"><h5>Giai đoạn A · Ngày 1–2 · Xây lược đồ</h5><ul><li>Dựng bản đồ toàn cảnh vào sáng ngày 1</li><li>Dùng nhiều ví dụ mẫu; học khối ngắn</li><li>Các dạng nền: mảng, hash, two pointers, prefix sum, sliding window, stack, tìm kiếm nhị phân</li></ul></div>
+<div class="card"><h5>Giai đoạn B · Ngày 3–5 · Mở rộng và phân biệt</h5><ul><li>Thử trước 10–25′</li><li>Đan xen tăng từ 30% lên 50%</li><li>Đệ quy, cây, backtracking, heap, tham lam, đồ thị</li><li>Mock giữa khóa vào ngày 4</li></ul></div>
+<div class="card"><h5>Giai đoạn C · Ngày 6–7 · Tích hợp và chuyển giao</h5><ul><li>Quy hoạch động; bài kết hợp; Hard mở đầu</li><li>Đan xen 70–100%; mock</li><li>Bài kiểm tra chuyển giao cuối khóa; kế hoạch ôn sau khóa</li></ul></div>
+</div>
+
+<h3 id="s15-2">15.2 Các thông số theo từng ngày</h3>
+<table class="compact">
+<thead><tr><th>Ngày</th><th>Giai đoạn</th><th class="c">% kiến thức mới</th><th class="c">% ôn và đan xen</th><th>Mức hỗ trợ</th><th class="c">Thử trước</th><th>Đan xen</th><th class="c">Số bài Hard mở đầu</th><th>Kiểm tra</th></tr></thead>
+<tbody>
+<tr><td><b>1</b></td><td>A</td><td class="c">70</td><td class="c">30</td><td>Cao: ví dụ mẫu trước</td><td class="c">0–5′</td><td>Khối ngắn</td><td class="c">0</td><td>Dạy lại buổi tối</td></tr>
+<tr><td><b>2</b></td><td>A</td><td class="c">65</td><td class="c">35</td><td>Cao đến vừa</td><td class="c">5–10′</td><td>Trộn trong họ</td><td class="c">0–1</td><td>Nhận diện dạng lần đầu</td></tr>
+<tr><td><b>3</b></td><td>B</td><td class="c">55</td><td class="c">45</td><td>Vừa</td><td class="c">10–20′</td><td>Giữa các họ ~30%</td><td class="c">1</td><td>Nhận diện dạng</td></tr>
+<tr><td><b>4</b></td><td>B</td><td class="c">45</td><td class="c">55</td><td>Vừa đến thấp</td><td class="c">15–25′</td><td>40–50%</td><td class="c">1–2</td><td><b>Mock giữa khóa</b> (2 bài, 60′)</td></tr>
+<tr><td><b>5</b></td><td>B</td><td class="c">45</td><td class="c">55</td><td>Thấp</td><td class="c">20–25′</td><td>~50%</td><td class="c">2</td><td>Nhận diện dạng</td></tr>
+<tr><td><b>6</b></td><td>C</td><td class="c">30</td><td class="c">70</td><td>Rất thấp</td><td class="c">25–30′</td><td>~70%</td><td class="c">2–3</td><td>Mock</td></tr>
+<tr><td><b>7</b></td><td>C</td><td class="c">10</td><td class="c">90</td><td>Không hỗ trợ</td><td class="c">30–40′</td><td>100%</td><td class="c">3</td><td><b>Kiểm tra chuyển giao cuối khóa</b></td></tr>
+</tbody></table>
+
+<h3 id="s15-3">15.3 Thứ tự chủ đề dự kiến: kiến thức nền trước, kiến thức phụ thuộc sau</h3>
+<p class="small">Đây là bản dự thảo, chỉ để minh họa cách áp dụng phương pháp vào nội dung cụ thể. Trình tự chính thức sẽ được điều chỉnh ở Phần 2 và Phần 4 sau khi phân tích repository.</p>
+<table class="compact">
+<thead><tr><th style="width:9%">Ngày</th><th style="width:48%">Chủ đề (dự thảo)</th><th>Vì sao xếp như vậy</th></tr></thead>
+<tbody>
+<tr><td><b>1</b></td><td>Bản đồ DSA; độ phức tạp và ước lượng từ ràng buộc; mảng, chuỗi, hash map và set; two pointers; prefix sum</td><td>Nền cho mọi dạng khác; hash map là tiền đề của prefix sum dạng đếm</td></tr>
+<tr><td><b>2</b></td><td>Sliding window; stack và monotonic stack; tìm kiếm nhị phân (trên chỉ số và trên đáp án)</td><td>Sliding window phát triển từ two pointers; các dạng này dễ nhầm với nhau nên cần học sớm để đan xen</td></tr>
+<tr><td><b>3</b></td><td>Linked list (con trỏ nhanh, chậm); đệ quy; cây nhị phân (DFS, BFS), BST; làm quen memoization</td><td>Phải nắm đệ quy rồi mới học được cây, backtracking và quy hoạch động; học trước memo để gặp quy hoạch động thêm một lần</td></tr>
+<tr><td><b>4</b></td><td>Backtracking; heap và top-K; sắp xếp, khoảng (intervals) và tham lam; <i>mock giữa khóa</i></td><td>Backtracking cần đệ quy; heap là cây lưu trong mảng; tham lam thường đi kèm sắp xếp</td></tr>
+<tr><td><b>5</b></td><td>Đồ thị: BFS, DFS trên lưới và đồ thị; sắp xếp tô-pô; union-find; Dijkstra</td><td>BFS trên đồ thị là dạng tổng quát của BFS trên cây; Dijkstra cần BFS và heap</td></tr>
+<tr><td><b>6</b></td><td>Quy hoạch động: 1 chiều, 2 chiều trên lưới, knapsack, LIS, quy hoạch động trên chuỗi; học nhẹ: trie, thao tác bit</td><td>Cần đệ quy, memo (ngày 3) và cách tư duy theo trạng thái; trie và bit là nhánh phụ</td></tr>
+<tr><td><b>7</b></td><td>Tích hợp: bài Hard mở đầu kết hợp nhiều kỹ thuật; mock; kiểm tra chuyển giao; lập lịch ôn sau khóa</td><td>Luyện truy xuất ở mức khó nhất; đo năng lực K4</td></tr>
+</tbody></table>
+
+<!-- ===================== 16 ===================== -->
+<h2 id="s16">16. Đo tiến bộ và tự điều chỉnh</h2>
+<h3 id="s16-1">16.1 Những chỉ số cần theo dõi</h3>
+<table class="compact">
+<thead><tr><th style="width:30%">Chỉ số</th><th style="width:30%">Cách đo</th><th class="c">Mục tiêu ngày 4</th><th class="c">Mục tiêu ngày 7</th></tr></thead>
+<tbody>
+<tr><td>Tỷ lệ giải lại đạt (D+1, D+3)</td><td>Số bài đạt trên tổng số, theo tiêu chí Mục 7.3</td><td class="c">≥ 75%</td><td class="c">≥ 85%</td></tr>
+<tr><td>Độ chính xác nhận diện dạng</td><td>Bài tập 60 giây</td><td class="c">≥ 75%</td><td class="c">≥ 90%</td></tr>
+<tr><td>Giải Medium chưa gặp</td><td>Trong 35′, không dùng gợi ý cấp 3 trở lên</td><td class="c">≥ 50%</td><td class="c">≥ 70%</td></tr>
+<tr><td>Giải Hard mở đầu chưa gặp</td><td>Trong 60′, dùng gợi ý tối đa cấp 1</td><td class="c">—</td><td class="c">≥ 30–40%</td></tr>
+<tr><td>Thời gian nghĩ ra ý tưởng khả thi đầu tiên</td><td>Số phút tính từ lúc mở đề</td><td class="c">≤ 12′</td><td class="c">≤ 8′</td></tr>
+<tr><td>Mức phụ thuộc gợi ý</td><td>% bài phải dùng gợi ý cấp 3 trở lên</td><td class="c">≤ 35%</td><td class="c">≤ 20%</td></tr>
+<tr><td>Độ trôi chảy của template</td><td>% template viết đúng trong 5′</td><td class="c">≥ 80%</td><td class="c">100%</td></tr>
+<tr><td>Độ chính xác khi tự đánh giá</td><td>Tỷ lệ bài có độ tự tin ≥ 4 nhưng sai</td><td class="c">Giảm dần</td><td class="c">≤ 15%</td></tr>
+</tbody></table>
+<p class="small">Đây là các mục tiêu tham khảo do lộ trình đặt ra, không phải chuẩn rút từ nghiên cứu. Bộ bài kiểm tra cụ thể sẽ được thiết kế ở Phần 5.</p>
+
+<h3 id="s16-2">16.2 Quy tắc tự điều chỉnh dạng “Nếu… thì…”</h3>
+<table class="compact">
+<thead><tr><th style="width:40%">Nếu</th><th>Thì</th></tr></thead>
+<tbody>
+<tr><td>Tỷ lệ giải lại đạt dưới 70%</td><td>Ngày mai bớt một dạng mới, thêm 45′ học lại các bài ở trạng thái đỏ</td></tr>
+<tr><td>Độ chính xác nhận diện dạng dưới 70%</td><td>Thêm một lượt bài tập 60 giây vào buổi chiều; tăng tỷ lệ đan xen; ôn lại bảng tín hiệu</td></tr>
+<tr><td>Trên 40% số bài phải dùng gợi ý cấp 3 trở lên</td><td>Quay lại dùng ví dụ mẫu cho dạng đó (tăng hỗ trợ); rút ngắn thời gian thử trước</td></tr>
+<tr><td>Ngủ dưới 6,5 giờ</td><td>Buổi sáng chỉ ôn và luyện, không học dạng mới khó; ngủ trưa 60–90′</td></tr>
+<tr><td>Kẹt một bài vượt thời gian tối đa</td><td>Dừng lại, dùng gợi ý cấp 4, đưa bài vào hàng đợi D+1. Không cố kéo dài thêm.</td></tr>
+<tr><td>Chậm hơn kế hoạch từ một dạng trở lên</td><td>Cắt các nhánh phụ (trie, bit), giữ các chủ đề chính</td></tr>
+<tr><td>Kết quả giảm hai ngày liên tiếp hoặc thấy kiệt sức</td><td>Dành nửa ngày học nhẹ: chỉ ôn, vận động, ngủ bù</td></tr>
+</tbody></table>
+
+<!-- ===================== 17 ===================== -->
+<h2 id="s17">17. Rủi ro thường gặp và cách phòng tránh</h2>
+<table class="compact">
+<thead><tr><th style="width:20%">Rủi ro</th><th style="width:34%">Dấu hiệu</th><th>Cách phòng tránh</th></tr></thead>
+<tbody>
+<tr><td>Ảo tưởng năng lực</td><td>Đọc lời giải thấy dễ nhưng tự giải lại thì sai</td><td>Chỉ tính là tiến bộ khi bạn giải lại được hoặc giải được bài chưa gặp</td></tr>
+<tr><td>Bỏ ôn vì thấy mất thời gian</td><td>Hàng đợi ôn dồn lại; nhiều bài chuyển sang đỏ</td><td>Ôn trước, học mới sau; phần khởi động buổi sáng luôn dành cho ôn</td></tr>
+<tr><td>Kiệt sức</td><td>Ngủ kém, cáu kỉnh, đọc đề nhiều lần không hiểu</td><td>Giữ giấc ngủ và vận động; dành nửa ngày học nhẹ</td></tr>
+<tr><td>Phụ thuộc template</td><td>Đổi đề một chút là bế tắc</td><td>Câu hỏi “nếu… thì…”; bài phân biệt; viết bất biến trước khi viết code</td></tr>
+<tr><td>Cầu toàn</td><td>Kẹt một bài 2 giờ</td><td>Giới hạn thời gian và thang gợi ý</td></tr>
+<tr><td>Phụ thuộc AI</td><td>Xin code sớm; gợi ý code tự động đang bật</td><td>Quy tắc ở Mục 13; prompt giới hạn AI chỉ được gợi ý</td></tr>
+<tr><td>Học khối quá lâu</td><td>Lúc luyện theo khối thì đúng nhiều, nhưng sang bộ bài trộn thì sai</td><td>Tăng đan xen theo bảng 15.2</td></tr>
+<tr><td>Đếm số bài thay vì đo năng lực</td><td>So sánh số bài đã giải với người khác</td><td>Theo dõi các chỉ số ở Mục 16</td></tr>
+</tbody></table>
+
+<!-- ===================== 18 ===================== -->
+<h2 id="s18" class="newpage">18. Tóm tắt một trang: 15 quy tắc chính</h2>
+<div class="box key" style="font-size:9.8pt">
+<ol style="margin-bottom:0">
+<li><b>Dựng bản đồ toàn cảnh trước, học chi tiết sau.</b> Mỗi dạng mới phải gắn được vào bản đồ.</li>
+<li><b>Ôn bài cũ trước khi học bài mới.</b> Mỗi ngày bắt đầu bằng 30 phút luyện truy xuất.</li>
+<li><b>Ôn bằng cách tự làm</b>, không đọc lại: viết lại, giải lại, giải thích lại.</li>
+<li><b>Ôn mỗi chủ đề ít nhất 3 lần</b>: D+1, D+3, D+6, và tiếp tục ôn sau khóa.</li>
+<li><b>Học theo bộ bài, không học từng bài riêng lẻ</b>: nguyên mẫu, đồng cấu, phân biệt, kết hợp; luôn đặt các bài cạnh nhau để so.</li>
+<li><b>Dạng mới hoàn toàn thì học ví dụ mẫu trước; dạng suy ra được thì tự thử trước.</b></li>
+<li><b>Trả lời bốn câu hỏi bản chất cho mọi lời giải</b>: bất biến, vì sao đúng, vì sao nhanh, khi nào không dùng được.</li>
+<li><b>Gập lời giải rồi viết lại từ trang trắng</b>, xong mới coi là đã học.</li>
+<li><b>Viết brute force trước</b>, tìm nút thắt, rồi mới tối ưu.</li>
+<li><b>Từ ngày 2, trộn các dạng dễ nhầm và ẩn tag.</b> Luyện nhận diện dạng 60 giây mỗi ngày.</li>
+<li><b>Dùng UMPIRE+ cho mọi bài</b>; tự hỏi ở các điểm kiểm soát phút 10, 20, 30.</li>
+<li><b>Giữ đúng giới hạn thời gian và thang gợi ý</b>; nếu đã xem lời giải thì phải viết lại và giải lại vào hôm sau.</li>
+<li><b>Ghi độ tự tin trước khi nộp</b>; lỗi mắc khi đang rất tự tin là lỗi đáng học nhất.</li>
+<li><b>Ngủ 7,5–9 giờ, nghỉ không nhìn màn hình, vận động mỗi ngày.</b> Không thức trắng.</li>
+<li><b>Đánh giá tiến bộ bằng kết quả làm bài thực tế</b>: giải bài chưa gặp, có bấm giờ, chấm vào hôm sau. AI chỉ là gia sư gợi ý.</li>
+</ol></div>
+<p class="small">Tài liệu tiếp theo trong chuỗi: <b>Phần 2 – Bản đồ kiến thức DSA</b>. Phần này phân tích repository khoảng 3.700 bài LeetCode, rồi sắp xếp các dạng bài, cấu trúc dữ liệu, thuật toán và quan hệ phụ thuộc giữa chúng thành một hệ thống.</p>
+
+</body>
+</html>
