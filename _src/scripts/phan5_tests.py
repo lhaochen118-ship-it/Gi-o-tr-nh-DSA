@@ -5,18 +5,18 @@ SPRINT: (lượt, ngày, phạm vi, [(id, nút, tín hiệu → cách làm)])
 """
 
 TESTS = [
- ('KT1', 'Kiểm tra nhanh cuối ngày 2', 'Tối ngày 2 (thay phần tổng kết và dạy lại, 20:00) hoặc sáng sớm ngày 3, trước buổi khởi động; không bắt buộc', 45, [
+ ('KT1', 'Kiểm tra nhanh cuối ngày 2', 'Tối ngày 2 lúc 20:00 (thay phần tổng kết và dạy lại), hoặc sáng sớm ngày 3 trước buổi khởi động. Không bắt buộc', 45, [
    (1248, 'Bài 1', 'A2 / A3', 'Số đoạn có đúng k số lẻ = at_most(k) − at_most(k − 1), mỗi hàm là một cửa sổ co giãn. Cách khác: prefix đếm số lẻ, kết hợp hash đếm (như 560).', 'O(n)'),
    (1870, 'Bài 2', 'A4b', 'Binary search trên tốc độ s trong [1, 10⁷]: tìm s nhỏ nhất để tổng thời gian ≤ hour. Mỗi chặng trừ chặng cuối tốn ceil(dᵢ / s), chặng cuối tốn d_cuối / s. Nếu cả s = 10⁷ cũng không kịp thì trả −1.', 'O(n log V)'),
  ]),
- ('KT2', 'Mock giữa khóa · đề dự phòng', 'Ngày 4, 19:00; dùng khi bạn đã từng gặp 1004 hoặc 236', 60, [
+ ('KT2', 'Mock giữa khóa · đề dự phòng', 'Ngày 4, 19:00. Dùng đề này nếu bạn đã gặp 1004 hoặc 236', 60, [
    (2958, 'Bài 1', 'A2', 'Cửa sổ co giãn kèm bảng đếm. Phần tử vừa thêm mà xuất hiện quá k lần thì co bên trái cho tới khi hết vi phạm, rồi cập nhật độ dài lớn nhất.', 'O(n)'),
    (1110, 'Bài 2', 'S3', 'DFS hậu tự (xử lý hai con trước rồi mới tới nút), kèm set các giá trị cần xóa. Gặp nút bị xóa thì đưa các con khác rỗng vào danh sách gốc và trả None lên cha. Gốc ban đầu, nếu không bị xóa, cũng là gốc của một cây.', 'O(n)'),
  ]),
  ('KT3', 'Kiểm tra chuyển giao cuối khóa · đề A', 'Ngày 7, 16:00–17:30', 90, [
-   (1254, 'Bài 1 · Medium cốt lõi', 'G1', 'Loang (DFS/BFS) từ mọi ô đất trên biên để đánh dấu các đảo chạm biên (không “đóng”), rồi đếm số đảo còn lại.', 'O(mn)'),
+   (1254, 'Bài 1 · Medium cốt lõi', 'G1', 'Loang (DFS/BFS) từ mọi ô đất trên biên để đánh dấu các đảo chạm biên (không khép kín), rồi đếm số đảo còn lại.', 'O(mn)'),
    (2140, 'Bài 2 · Medium', 'D2', 'DP từ phải sang trái: dp[i] = max(dp[i + 1], points[i] + dp[i + brainpower[i] + 1]).', 'O(n)'),
-   (1353, 'Bài 3 · Hard mở đầu', 'A7 + S2 + A6', 'Sắp theo ngày bắt đầu, rồi đi qua từng ngày d. Mỗi ngày: đẩy hạn chót của các sự kiện bắt đầu ở d vào min-heap, bỏ các sự kiện đã quá hạn (hạn chót < d), rồi tham dự sự kiện có hạn chót sớm nhất. D là ngày lớn nhất.', 'O(n log n + D)'),
+   (1353, 'Bài 3 · Hard mở đầu', 'A7 + S2 + A6', 'Sắp theo ngày bắt đầu, rồi đi qua từng ngày d. Mỗi ngày, đẩy hạn chót của các sự kiện bắt đầu ở d vào min-heap, bỏ các sự kiện đã quá hạn (hạn chót < d), rồi tham dự sự kiện có hạn chót sớm nhất. D là ngày lớn nhất.', 'O(n log n + D)'),
  ]),
  ('KT4', 'Kiểm tra chuyển giao cuối khóa · đề B (dự phòng)', 'Ngày 7 nếu đã gặp đề A, hoặc ngày 8', 90, [
    (1129, 'Bài 1 · Medium', 'G2', 'BFS trên trạng thái (đỉnh, màu cạnh vừa đi), xuất phát cùng lúc từ hai trạng thái (0, đỏ) và (0, xanh). Lần đầu BFS chạm tới đỉnh v cho ra khoảng cách của v.', 'O(V + E)'),
@@ -24,8 +24,8 @@ TESTS = [
    (1648, 'Bài 3 · Hard mở đầu', 'A4b + A7', 'Binary search tìm ngưỡng T nhỏ nhất sao cho tổng max(0, a − T) ≤ orders. Bán hết các quả bóng có giá trên T (tiền thu là tổng cấp số cộng từ T + 1 đến a), số đơn còn thiếu bán với giá T; lấy mod 10⁹ + 7.', 'O(n log V)'),
  ]),
  ('KT5', 'Mock sau khóa (ngày 30 hoặc 60)', 'Buổi ôn sau khóa, không ôn trước', 90, [
-   (2055, 'Bài 1 · Medium', 'A3 + A4', 'Dùng prefix đếm đĩa. Tính sẵn, với mỗi vị trí, cây nến gần nhất bên phải và bên trái (hoặc bisect trên danh sách vị trí nến). Với truy vấn [l, r]: lấy nến đầu tiên ≥ l và nến cuối cùng ≤ r; đáp án là hiệu prefix giữa hai nến đó.', 'O(n + q)'),
-   (2385, 'Bài 2 · Medium', 'S3 → G2', 'Chuyển cây thành đồ thị vô hướng (thêm cạnh lên cha), BFS từ nút start; đáp án là khoảng cách xa nhất, tức số tầng BFS trừ 1.', 'O(n)'),
+   (2055, 'Bài 1 · Medium', 'A3 + A4', 'Dùng prefix đếm đĩa. Với mỗi vị trí, tính sẵn cây nến gần nhất bên phải và bên trái (hoặc bisect trên danh sách vị trí nến). Với truy vấn [l, r], lấy nến đầu tiên ≥ l và nến cuối cùng ≤ r; đáp án là hiệu prefix giữa hai nến đó.', 'O(n + q)'),
+   (2385, 'Bài 2 · Medium', 'S3 → G2', 'Chuyển cây thành đồ thị vô hướng (thêm cạnh lên cha), BFS từ nút start; đáp án là khoảng cách xa nhất, bằng số tầng BFS trừ 1.', 'O(n)'),
    (1553, 'Bài 3 · Hard mở đầu', 'D1', 'Memo: f(n) = 1 + min(n % 2 + f(n // 2), n % 3 + f(n // 3)), f(0) = 0, f(1) = 1 (ăn từng quả một chỉ để đưa n về bội của 2 hoặc 3). Chỉ có O(log² n) trạng thái, đều có dạng n // (2ᵃ · 3ᵇ).', 'O(log² n)'),
  ]),
 ]
@@ -43,13 +43,13 @@ SPRINTS = [
    (3453, 'A4b', 'Đường ngang chia đôi diện tích → binary search trên số thực'),
    (1019, 'A5m', 'Nút lớn hơn kế tiếp → monotonic stack (chuyển danh sách thành mảng)'),
    (2104, 'A5m', 'Tổng (max − min) của mọi đoạn → tính đóng góp của từng phần tử bằng monotonic stack; n ≤ 1.000 nên O(n²) cũng đạt'),
-   (1893, 'A3', 'Mọi số trong [left, right] đều được phủ → mảng hiệu (miền nhỏ thì duyệt trực tiếp cũng được)'),
+   (1893, 'A3', 'Mọi số trong [left, right] đều được phủ → mảng hiệu (miền giá trị nhỏ nên duyệt trực tiếp cũng được)'),
  ]),
  (2, 'Ngày 3 (block 4)', 'Thêm đệ quy, linked list, cây, BST', [
    (2415, 'S3', 'Đảo giá trị các tầng lẻ → BFS theo tầng (hoặc DFS theo cặp đối xứng)'),
    (1008, 'S4', 'Dựng BST từ preorder → truyền khoảng (low, high), hoặc stack đơn điệu'),
    (1361, 'S3 / G1', 'Kiểm tra cây hợp lệ → bậc vào ≤ 1, đúng một gốc, liên thông'),
-   (1376, 'S3', 'Thời gian thông báo cho toàn công ty → DFS trên cây quản lý, lấy tổng thời gian lớn nhất dọc một đường từ gốc'),
+   (1376, 'S3', 'Thời gian thông báo cho toàn công ty → DFS trên cây quản lý, lấy tổng thời gian lớn nhất trên các đường đi từ gốc'),
    (1443, 'S3', 'Thời gian nhặt táo → DFS từ dưới lên, cạnh tính 2 lần nếu cây con có táo'),
    (3255, 'A2', 'Sức mạnh của mọi đoạn cỡ k → cửa sổ cố định, theo dõi độ dài đoạn liên tiếp tăng đúng 1 đơn vị (a[i] = a[i − 1] + 1)'),
    (1664, 'A3', 'Xóa một phần tử để tổng vị trí chẵn = tổng vị trí lẻ → prefix theo chẵn lẻ; xóa xong thì các phần tử phía sau đổi từ vị trí chẵn sang lẻ và ngược lại'),
