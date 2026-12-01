@@ -8,6 +8,48 @@ from pypdf import PdfReader, PdfWriter
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 OUT = os.path.join(ROOT, 'Giao_Trinh_DSA_7_Ngay_Tron_Bo.pdf')
+GOTO = 'https://goto.invalid/page/'  # liên kết tạm trong mục lục chung, đổi thành liên kết nội bộ khi gộp
+
+
+def fix_links(w, first, n, dests):
+    """Đổi liên kết của các trang w.pages[first:first+n] thành liên kết nội bộ tới trang trong file gộp.
+    dests: tên đích (của tài liệu nguồn) -> (chỉ số trang trong tài liệu nguồn, tọa độ y)."""
+    from pypdf.generic import ArrayObject, NameObject, NumberObject, NullObject, DictionaryObject
+    for page in w.pages[first:first + n]:
+        for ref in page.get('/Annots') or []:
+            a = ref.get_object()
+            if a.get('/Subtype') != '/Link':
+                continue
+            target = None
+            d = a.get('/Dest')
+            if isinstance(d, str) and d in dests:
+                idx, y = dests[d]
+                target = (first + idx, y)
+            act = a.get('/A')
+            if act is not None:
+                uri = act.get_object().get('/URI')
+                if uri and str(uri).startswith(GOTO):
+                    target = (int(str(uri)[len(GOTO):]) - 1, None)
+            if target is None:
+                continue
+            pidx, y = target
+            dest = ArrayObject([w.pages[pidx].indirect_reference, NameObject('/XYZ'), NullObject(),
+                                NumberObject(int(y)) if y is not None else NullObject(), NullObject()])
+            a[NameObject('/Dest')] = dest
+            if '/A' in a:
+                del a['/A']
+
+
+def named_dests(r):
+    out = {}
+    for name, d in (r.trailer['/Root'].get('/Dests') or {}).items():
+        d = d.get_object()
+        arr = d['/D'] if isinstance(d, dict) else d
+        y = arr[3] if len(arr) > 3 and arr[3] is not None else None
+        out[name] = (r.get_page_number(arr[0].get_object()), y)
+    return out
+
+
 def doc_label(f):
     code = os.path.basename(f).split('_')[0]
     return 'Phụ lục' if code == 'PL' else f'Tài liệu {code}'
@@ -60,13 +102,14 @@ def front_html(offsets):
             last_part = ptitle
         start = offsets[i] if offsets else 0
         code = doc_label(f)
-        rows += (f'<li class="l2"><span class="t">{e(code)} · {e(title)}</span><span class="dots"></span>'
-                 f'<span class="pg">{start}</span></li>')
+        rows += (f'<li class="l2"><a href="{GOTO}{start}"><span class="t">{e(code)} · {e(title)}</span><span class="dots"></span>'
+                 f'<span class="pg">{start}</span></a></li>')
         # mục cấp 1 (h2) của tài liệu, bỏ trang bìa và mục lục
         for lvl, t, p in ol:
             if lvl == 0:
-                rows += (f'<li class="l3"><span class="t">{e(t)}</span><span class="dots"></span>'
-                         f'<span class="pg">{(start + p) if offsets else 0}</span></li>')
+                pg = (start + p) if offsets else 0
+                rows += (f'<li class="l3"><a href="{GOTO}{pg}"><span class="t">{e(t)}</span><span class="dots"></span>'
+                         f'<span class="pg">{pg}</span></a></li>')
     total = sum(len(d[3].pages) for d in docs)
     return f'''<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Giáo trình DSA cấp tốc 7 ngày – Trọn bộ</title>
 <link rel="stylesheet" href="style.css">
@@ -137,7 +180,9 @@ with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as tmp:
             stack[lvl] = w.add_outline_item(t, page_base + p, parent=parent)
             for k in [k for k in stack if k > lvl]:
                 del stack[k]
+        fix_links(w, page_base, len(r.pages), named_dests(r))
         page_base += len(r.pages)
+    fix_links(w, 0, nfront, {})
     w.add_metadata({'/Title': 'Giáo trình DSA cấp tốc 7 ngày dựa trên khoa học thần kinh – Trọn bộ', '/Author': 'Claude (Anthropic)'})
     w.page_mode = '/UseOutlines'
     with open(OUT, 'wb') as fo:
